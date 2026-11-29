@@ -1213,6 +1213,14 @@ details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
 .ad-reset-list li { display: grid; grid-template-columns: minmax(84px, auto) 1fr; gap: 0 8px; font: 400 12px/1.35 var(--font-body); color: var(--ink); }
 .ad-reset-list li b { font-weight: 600; grid-row: span 2; }
 .ad-reset-list li .to { color: var(--ink-3); font-size: 11.5px; }
+#place-section .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#place-section .row-between .lbl { margin: 0; }
+#place-section .ad-reset-box { margin-top: 2px; }
+#place-section .ad-reset-box[hidden] { display: none; }
+.ad-reset-box .btn.danger { border-color: var(--line-strong); color: var(--ink); font-weight: 500; }
+.ad-reset-box .btn.danger:hover { color: var(--section); border-color: var(--section); background: var(--surface-solid); }
+.ad-reset-box .btn.danger[data-armed="1"] { color: var(--section); border-color: var(--section); }
+.ad-reset-list li.more { display: block; color: var(--ink-3); font-size: 11.5px; }
 
 </style>
 </head>
@@ -10012,7 +10020,7 @@ async function ensureGizmo() {
   tc.addEventListener('change', () => invalidate());
   tc.addEventListener('dragging-changed', (e) => {
     controls.enabled = !e.value;
-    if (!e.value) { const p = tc.object && tc.object.userData.part; if (p && p.placed) { recordFromPose(p); persist(); renderDetails(); } }
+    if (!e.value) { const p = tc.object && tc.object.userData.part; if (p && p.placed) { recordFromPose(p); persist(); renderDetails(); syncPlaceReset(); } }
   });
   tc.addEventListener('mouseDown', () => { tcEat = true; });
   tc.addEventListener('objectChange', () => { const p = tc.object && tc.object.userData.part; if (p && p.placed) { recordFromPose(p); fillPlacedFields(p); } });
@@ -10093,14 +10101,14 @@ function setPlacedField(k, val) {
     const o = d.toInches(V(0, 0, 0)), ux = d.toInches(V(1, 0, 0)).x - o.x;
     p.placed.pos = [(cur.x - o.x) / ux, (cur.y - o.y) / ux, (cur.z - o.z) / ux];
   }
-  poseFromRecord(p); persist(); fillPlacedFields(p); invalidate();
+  poseFromRecord(p); persist(); fillPlacedFields(p); invalidate(); syncPlaceReset();
 }
 function turnSelected(deg) {
   const p = state.selected && partById.get(state.selected);
   if (!p || !p.placed) return false;
   p.placed.moved = true;
   p.placed.rot = (p.placed.rot || 0) + THREE.MathUtils.degToRad(deg);
-  poseFromRecord(p); persist(); fillPlacedFields(p); invalidate();
+  poseFromRecord(p); persist(); fillPlacedFields(p); invalidate(); syncPlaceReset();
   return true;
 }
 function deleteSelectedPiece() {
@@ -10134,6 +10142,86 @@ async function openPieceFile(file) {
   } catch (err) { toast(`Couldn't open that piece: ${String(err.message || err).slice(0, 120)}`); }
 }
 const placeOpen = new Set();
+// ---- reset for placed pieces: back to their usual spots, or take off the ones added here
+// works out where each built piece would go if it were placed again now, in the order it was added
+function rehomePlan(apply = false) {
+  if (state.mode === 'imported') return [];
+  const recs = state.placed.filter((r) => partById.has(r.id) && r.piece !== 'file' && PIECE[r.piece] && (AD.gearSpec(r.piece) || usualSpots(r.piece, r.side || '').length));
+  const saved = recs.map((r) => [r.pos.slice(), r.rot || 0]);
+  const done = new Set(), out = [], tol = 0.05 * unitK();
+  for (const r of recs) {
+    const obs = obstacles((q) => q === r || (recs.includes(q) && !done.has(q.id)));
+    const f = freeSpot(r.piece, r.side || '', obs);
+    let sp = f.spot;
+    if (!sp && AD.gearSpec(r.piece)) { const h = gearHome(r.piece, r.side || ''); sp = { pos: h.pos, rot: h.rot }; }
+    done.add(r.id);
+    if (!sp) continue;
+    const dr = Math.abs(Math.atan2(Math.sin((r.rot || 0) - sp.rot), Math.cos((r.rot || 0) - sp.rot)));
+    if (r.pos.some((v, i) => Math.abs(v - sp.pos[i]) > tol) || dr > 1e-3) { out.push({ r, label: sp.label }); r.pos = sp.pos.slice(); r.rot = sp.rot; }
+  }
+  if (apply) for (const r of recs) delete r.moved;
+  else recs.forEach((r, i) => { r.pos = saved[i][0]; r.rot = saved[i][1]; });
+  return out;
+}
+function rehomePieces() {
+  const plan = rehomePlan(true);
+  if (!plan.length) { toast('Every piece is already at its usual spot.'); return; }
+  for (const { r } of plan) { const part = partById.get(r.id); if (part) poseFromRecord(part); }
+  persist(); invalidate();
+  const sel = state.selected && partById.get(state.selected);
+  if (sel && sel.placed) fillPlacedFields(sel);
+  renderBuild();
+  toast(plan.length === 1 ? `${plan[0].r.name || PIECE[plan[0].r.piece].name} is back at its usual spot.` : `${plan.length} pieces are back at their usual spots.`);
+}
+const addedHere = () => state.placed.filter((r) => !r.from);
+function clearAddedPieces(b) {
+  const list = addedHere();
+  if (!list.length) return;
+  if (b && b.dataset.armed !== '1') {
+    b.dataset.armed = '1'; b.lastChild.textContent = `Press again to remove ${list.length === 1 ? 'it' : `all ${list.length}`}`;
+    setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.lastChild.textContent = clearLabel(list.length); } }, 3000);
+    return;
+  }
+  cancelPlacing(); detachGizmo();
+  const gone = new Set(list.map((r) => r.id));
+  state.placed = state.placed.filter((r) => !gone.has(r.id));
+  if (state.selected && gone.has(state.selected)) selectPart(null);
+  persist(); rebuild({ keepSelection: true }); renderBuild();
+  toast(list.length === 1 ? `Removed the ${list[0].name || PIECE[list[0].piece]?.name || 'piece'}.` : `Removed the ${list.length} pieces you placed.`);
+}
+const clearLabel = (n) => (n === 1 ? 'Remove the piece you placed' : `Remove the ${n} pieces you placed`);
+function placeStateText(plan) {
+  const n = state.placed.filter((r) => partById.has(r.id)).length;
+  if (!n) return 'None placed';
+  return plan.length ? `${n} placed, ${plan.length} moved` : `${n} placed`;
+}
+function placeResetBox(plan) {
+  const built = state.placed.filter((r) => partById.has(r.id));
+  const box = el('div', { class: 'ad-reset-box' + (plan.length ? ' changed' : ''), id: 'pl-reset-box', hidden: built.length ? null : true });
+  if (!built.length) return box;
+  const nm = (r) => r.name || PIECE[r.piece]?.name || 'Piece';
+  const shown = plan.slice(0, 5);
+  const list = plan.length ? el('ul', { class: 'ad-reset-list' }, ...shown.map(({ r, label }) => el('li', {}, el('b', { text: nm(r) }), el('span', { text: 'Moved from its usual spot' }), el('span', { class: 'to', text: `Goes back to ${label || 'its usual spot'}` }))),
+    plan.length > shown.length ? el('li', { class: 'more' }, el('span', { text: `and ${plan.length - shown.length} more` })) : null) : null;
+  const home = el('button', { type: 'button', class: 'btn outline', id: 'pl-rehome', disabled: plan.length ? null : true, onclick: () => rehomePieces() },
+    icon('reset'), plan.length ? 'Move pieces back to their usual spots' : 'Pieces are at their usual spots');
+  const n = addedHere().filter((r) => partById.has(r.id)).length;
+  const clr = n ? el('button', { type: 'button', class: 'btn outline danger', id: 'pl-clear' }, icon('trash'), clearLabel(n)) : null;
+  if (clr) clr.addEventListener('click', () => clearAddedPieces(clr));
+  const fromOrder = built.some((r) => r.from);
+  box.append(home, list, clr, el('p', { class: 'note', text: fromOrder ? 'Pieces from your order stay on the truck. Take them off in Order.' : 'Removing only takes off pieces you placed here.' }));
+  return box;
+}
+let _plSync = 0;
+function syncPlaceReset() {
+  clearTimeout(_plSync);
+  _plSync = setTimeout(() => {
+    const b = $('pl-reset-box'); if (!b) return;
+    const plan = rehomePlan();
+    b.replaceWith(placeResetBox(plan));
+    const st = $('pl-state'); if (st) { st.textContent = placeStateText(plan); st.classList.toggle('changed', plan.length > 0); }
+  }, 120);
+}
 window.__placeSection = () => {
   const fileIn = el('input', { type: 'file', accept: '.glb,model/gltf-binary', hidden: true, id: 'piece-file' });
   fileIn.addEventListener('change', () => { const f = fileIn.files[0]; fileIn.value = ''; if (f) openPieceFile(f); });
@@ -10149,9 +10237,13 @@ window.__placeSection = () => {
   const hc = el('input', { type: 'checkbox', id: 'chk-place-hand' }); hc.checked = placeByHand;
   hc.addEventListener('change', () => { placeByHand = hc.checked; renderBuild(); });
   const hand = el('label', { class: 'opt pl-hand', for: 'chk-place-hand', style: 'grid-template-columns:20px 1fr' }, hc, el('div', {}, el('b', { text: 'Pick the spot myself' }), el('span', { text: 'Click on the model where each new piece goes' })));
+  const plan = rehomePlan();
   return el('div', { class: 'section', id: 'place-section' },
-    el('span', { class: 'lbl', text: 'Place pieces' }), grid, fileIn, hand,
-    el('p', { class: 'note', style: 'margin:0', text: `${placeByHand ? 'Pick a piece, then click the spot on the model. It sits upright on whatever it lands on, so you can stack pieces too.' : 'Pick a piece and it goes where service trucks usually carry it, around what is already there.'} Click a placed piece to move, turn or delete it.${n ? ` ${n} placed.` : ''}${fileModels.size || state.placed.some((p) => p.piece === 'file') ? ' Pieces from your own files last until you reload.' : ''}` }));
+    el('div', { class: 'row-between' }, el('span', { class: 'lbl', text: 'Place pieces' }),
+      el('span', { class: 'ad-state' + (plan.length ? ' changed' : ''), id: 'pl-state', text: placeStateText(plan) })),
+    grid, fileIn, hand,
+    el('p', { class: 'note', style: 'margin:0', text: `${placeByHand ? 'Pick a piece, then click the spot on the model. It sits upright on whatever it lands on, so you can stack pieces too.' : 'Pick a piece and it goes where service trucks usually carry it, around what is already there.'} Click a placed piece to move, turn or delete it.${n ? ` ${n} placed.` : ''}${fileModels.size || state.placed.some((p) => p.piece === 'file') ? ' Pieces from your own files last until you reload.' : ''}` }),
+    placeResetBox(plan));
 };
 
 // ---- canvas, keys and gizmo housekeeping --------------------------------
