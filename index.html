@@ -1200,6 +1200,20 @@ details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
   #modal-buildsheet .modal-foot .btn { flex: 1 1 40%; }
 }
 
+/* ---- add-ons: what changed, and the reset ---- */
+.ad-state { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); font: 600 11.5px/1 var(--font-body); white-space: nowrap; }
+.ad-state.changed { border-color: var(--accent-ring); background: var(--accent-soft); color: var(--accent-ink); }
+.ad-reset-box { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+.ad-reset-box.changed { border-color: var(--accent-ring); background: var(--surface-solid); }
+.ad-reset-box .btn { width: 100%; height: 36px; font-size: 13px; font-weight: 600; }
+.ad-reset-box.changed .btn { border-color: var(--accent); color: var(--accent-ink); }
+.ad-reset-box.changed .btn:hover { background: var(--accent-soft); }
+.ad-reset-box .note { margin: 0; }
+.ad-reset-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ad-reset-list li { display: grid; grid-template-columns: minmax(84px, auto) 1fr; gap: 0 8px; font: 400 12px/1.35 var(--font-body); color: var(--ink); }
+.ad-reset-list li b { font-weight: 600; grid-row: span 2; }
+.ad-reset-list li .to { color: var(--ink-3); font-size: 11.5px; }
+
 </style>
 </head>
 <body>
@@ -8410,7 +8424,7 @@ let dragAddon = null;
 window.__addonSection = () => {
   const sec = el('div', { class: 'section', id: 'addons' },
     el('div', { class: 'row-between' }, el('span', { class: 'lbl', text: 'Add-ons' }),
-      AD.isDefault(state.addons) ? null : el('button', { type: 'button', class: 'btn ghost sm', id: 'ad-reset', onclick: () => resetAddons() }, icon('reset'), 'Standard')),
+      el('span', { class: 'ad-state' + (AD.isDefault(state.addons) ? '' : ' changed'), id: 'ad-state', text: addonStateText() })),
     el('p', { class: 'note', style: 'margin:0', text: canDrag() ? 'Click a piece to fit it, or drag it onto the truck.' : 'Tap a piece to fit it.' }));
   for (const slot of AD.SLOTS) {
     const cards = el('div', { class: 'ad-opts', role: 'radiogroup', 'aria-label': slot.label });
@@ -8437,17 +8451,48 @@ window.__addonSection = () => {
   cw.addEventListener('change', () => setCraneWork(cw.checked));
   sec.append(el('label', { class: 'opt', for: 'chk-crane-work', style: 'grid-template-columns:20px 1fr', hidden: state.addons.crane === 'none' ? true : null },
     cw, el('div', {}, el('b', { text: 'Show the crane working' }), el('span', { text: 'Outrigger down, boom raised, swung out and extended with the hook lowered' }))));
+  sec.append(addonResetBox());
   return sec;
 };
+// what differs from the standard truck, one short name per slot
+function addonChanges(a = state.addons) {
+  return AD.SLOTS.filter((s) => a[s.id] !== AD.DEFAULTS[s.id]).map((s) => ({ slot: s, now: AD.option(s.id, a[s.id]), std: AD.option(s.id, AD.DEFAULTS[s.id]) }));
+}
+function addonStateText() {
+  const n = addonChanges().length;
+  return n ? `${n} changed` : 'Standard';
+}
+function addonResetBox() {
+  const STD_LINE = 'Standard is the step bumper, drop tailgate and overhead ladder rack, with no crane.';
+  const ch = addonChanges();
+  const box = el('div', { class: 'ad-reset-box' + (ch.length ? ' changed' : ''), id: 'ad-reset-box' });
+  const btn = el('button', { type: 'button', class: 'btn outline', id: 'ad-reset', disabled: ch.length ? null : true, onclick: () => resetAddons() },
+    icon('reset'), ch.length ? 'Reset add-ons to standard' : 'Add-ons are standard');
+  const list = ch.length ? el('ul', { class: 'ad-reset-list' }, ...ch.map((c) => el('li', {}, el('b', { text: c.slot.label }),
+    el('span', { text: c.now.name }), el('span', { class: 'to', text: `Resets to ${c.std.id === 'none' ? 'no crane' : c.std.name.charAt(0).toLowerCase() + c.std.name.slice(1)}` })))) : null;
+  box.append(btn, list, el('p', { class: 'note', text: ch.length ? `${STD_LINE} Pieces you placed under Place pieces stay where they are.` : STD_LINE }));
+  return box;
+}
+function syncAddonReset() {
+  const b = $('ad-reset-box'); if (b) b.replaceWith(addonResetBox());
+  const st = $('ad-state'); if (st) { st.textContent = addonStateText(); st.classList.toggle('changed', !AD.isDefault(state.addons)); }
+}
 function syncAddonUI() {
   for (const c of document.querySelectorAll('.ad-card')) c.setAttribute('aria-checked', String(state.addons[c.dataset.slot] === c.dataset.opt));
   const cw = $('chk-crane-work'); if (cw) cw.checked = state.craneWork;
   const dc = $('det-crane-work'); if (dc) { dc.setAttribute('aria-pressed', String(state.craneWork)); dc.lastChild.textContent = state.craneWork ? 'Stow the crane' : 'Show it working'; }
+  syncAddonReset();
 }
 function resetAddons() {
+  const ch = addonChanges();
+  if (!ch.length) { toast('The add-ons are already standard.'); return; }
   state.addons = { ...AD.DEFAULTS }; state.craneWork = false; craneCur = 0;
+  // the order follows, so it doesn't put the old pieces back
+  if (window.__orderFromAddons) for (const c of ch) window.__orderFromAddons(c.slot.id, AD.DEFAULTS[c.slot.id]);
   persist(); rebuild({ keepSelection: true });
-  toast('Back to the standard bumper, tailgate and ladder rack');
+  if (state.selected && !partById.has(state.selected)) selectPart(null);
+  syncAddonUI();
+  toast(`Add-ons are back to standard: ${ch.map((c) => c.slot.label.toLowerCase()).join(', ')} reset.`);
 }
 
 // ---- details panel: swap from the part itself ------------------------------------
