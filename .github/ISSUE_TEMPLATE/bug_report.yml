@@ -1,0 +1,34 @@
+name: Report a problem
+description: Something in the Service Body Inspector doesn't work or looks wrong.
+title: "Problem: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. A short description and the steps to see it are enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: The steps that lead to it, for example "Build tab, pick the crane, open Present".
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: For example iPhone 15 with Safari, or Windows laptop with Chrome
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshot
+      description: Paste or drag a screenshot here if you have one.
