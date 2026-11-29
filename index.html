@@ -6033,14 +6033,15 @@ function colorLUTs() {
 }
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const bakeCache = new Map(), texCache = new Map();
+let texMax = 2048;
 function bakedPaintMap(tex, which) {
   const col = PAINT_U[which].color.value;
-  const key = `${tex.uuid}|${col.getHexString()}`;
+  const key = `${tex.uuid}|${col.getHexString()}|${texMax}`;
   if (bakeCache.has(key)) return bakeCache.get(key);
   const img = tex.image;
   if (!img || !img.width) return tex;
   colorLUTs();
-  const sc = Math.min(1, 2048 / Math.max(img.width, img.height));
+  const sc = Math.min(1, texMax / Math.max(img.width, img.height));
   const W = Math.round(img.width * sc), H = Math.round(img.height * sc);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d', { willReadFrequently: true });
@@ -6128,7 +6129,9 @@ function buildExportRoot() {
 let glbBusy = false;
 async function exportGLB(maxTex = 2048) {
   const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
-  const root = buildExportRoot();
+  const prev = texMax; texMax = maxTex;
+  let root;
+  try { root = buildExportRoot(); } finally { texMax = prev; }
   // the exporter narrates every attribute it converts; keep the console clean
   const warn = console.warn, log = console.log;
   console.warn = () => {}; console.log = () => {};
@@ -6151,9 +6154,9 @@ async function downloadGLB() {
   } finally { glbBusy = false; b.disabled = false; b.lastChild.textContent = 'Download .glb'; }
 }
 
-// AR: Quick Look on iPhone and iPad, WebXR on Android, through model-viewer
+// AR: Quick Look on iPhone and iPad (a USDZ file built here), WebXR or Scene Viewer on Android (through model-viewer)
 const quickLook = (() => { try { const a = document.createElement('a'); return !!(a.relList && a.relList.supports && a.relList.supports('ar')); } catch { return false; } })();
-let arOK = false, arViewer = null, arUrl = '';
+let arOK = false, arViewer = null, arUrl = '', arKind = '';
 async function detectAR() {
   let ok = quickLook;
   if (!ok) { try { ok = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-ar')); } catch { ok = false; } }
@@ -6161,15 +6164,75 @@ async function detectAR() {
   document.body.classList.toggle('ar-ok', ok);
   renderARPane();
 }
+const withTimeout = (p, ms, tag) => {
+  let t;
+  return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(tag)), ms); })]).finally(() => clearTimeout(t));
+};
+// Safari hands toBlob a null when it runs out of canvas memory, and both three.js exporters then wait forever.
+// Turn that into an error, and give the whole build a deadline, so AR never sits on "Preparing".
+async function guardCanvas(run, ms) {
+  const P = HTMLCanvasElement.prototype, orig = P.toBlob;
+  let fail = () => {};
+  const failed = new Promise((_, rej) => { fail = rej; });
+  if (orig) P.toBlob = function (cb, ...a) { return orig.call(this, (b) => { if (b) cb(b); else fail(new Error('canvas')); }, ...a); };
+  try { return await withTimeout(Promise.race([run(), failed]), ms, 'timeout'); }
+  finally { if (orig) P.toBlob = orig; }
+}
 function loadModelViewer() {
   if (customElements.get('model-viewer')) return Promise.resolve();
   return new Promise((res, rej) => {
     const s = document.createElement('script');
     s.type = 'module';
     s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
-    s.onload = () => customElements.whenDefined('model-viewer').then(res); s.onerror = rej;
+    s.onload = () => customElements.whenDefined('model-viewer').then(res); s.onerror = () => rej(new Error('script'));
     document.head.append(s);
   });
+}
+// one material per mesh, Standard materials only, normals present: what the USDZ writer and Quick Look expect
+function usdzReady(root) {
+  const subset = (g, gr) => {
+    const out = new THREE.BufferGeometry();
+    for (const [n, a] of Object.entries(g.attributes)) out.setAttribute(n, a);
+    const idx = g.index ? Array.from(g.index.array.subarray(gr.start, gr.start + gr.count))
+      : Array.from({ length: gr.count }, (_, i) => gr.start + i);
+    out.setIndex(idx);
+    return out;
+  };
+  const std = (m) => {
+    if (m.isMeshStandardMaterial) return m;
+    const s = new THREE.MeshStandardMaterial({ color: m.color ? m.color.clone() : 0xffffff, map: m.map || null, transparent: !!m.transparent, opacity: m.opacity ?? 1, side: m.side });
+    s.roughness = 0.8; s.metalness = 0;
+    return s;
+  };
+  for (const m of root.children.slice()) {
+    if (!m.isMesh) continue;
+    let g = m.geometry;
+    if (!g.attributes.normal) { g = g.clone(); g.computeVertexNormals(); m.geometry = g; }
+    if (Array.isArray(m.material)) {
+      const groups = g.groups.length ? g.groups : [{ start: 0, count: g.index ? g.index.count : g.attributes.position.count, materialIndex: 0 }];
+      for (const gr of groups) {
+        const mat = m.material[gr.materialIndex];
+        if (!mat) continue;
+        const part = new THREE.Mesh(subset(g, gr), std(mat));
+        part.name = m.name; part.matrixAutoUpdate = false; part.matrix.copy(m.matrix);
+        root.add(part);
+      }
+      root.remove(m);
+    } else m.material = std(m.material);
+  }
+  root.updateMatrixWorld(true);
+  return root;
+}
+async function exportUSDZ(maxTex = 1024) {
+  const { USDZExporter } = await import('three/addons/exporters/USDZExporter.js');
+  const prev = texMax; texMax = maxTex;
+  const warn = console.warn, log = console.log;
+  try {
+    const root = usdzReady(buildExportRoot());
+    console.warn = () => {}; console.log = () => {};
+    const bytes = await new USDZExporter().parseAsync(root, { quickLookCompatible: true, maxTextureSize: maxTex, includeAnchoringProperties: true });
+    return new Blob([bytes], { type: 'model/vnd.usdz+zip' });
+  } finally { console.warn = warn; console.log = log; texMax = prev; }
 }
 function renderARPane() {
   const st = $('ar-state'); if (!st) return;
@@ -6179,41 +6242,81 @@ function renderARPane() {
     st.textContent = 'Open this page on a phone or tablet with AR (iPhone or iPad in Safari, or Android in Chrome) to stand the truck in your driveway or shop at full size. You can still download the 3D model below.';
   } else st.textContent = 'Places the truck at full size, as it is set up now: paint, doors and hidden parts.';
 }
+const arSay = (t) => { $('ar-state').textContent = t; };
+async function prepareQuickLook() {
+  arSay('Building the 3D model for AR. This takes a few seconds.');
+  let blob;
+  try { blob = await guardCanvas(() => exportUSDZ(1024), 60000); }
+  catch (err) {
+    // short on memory: try once more with smaller textures
+    arSay('Building a lighter 3D model for AR.');
+    blob = await guardCanvas(() => exportUSDZ(512), 60000);
+  }
+  if (!blob || !blob.size) throw new Error('empty');
+  if (arUrl) URL.revokeObjectURL(arUrl);
+  arUrl = URL.createObjectURL(blob);
+  arKind = 'quicklook';
+}
+async function prepareModelViewer() {
+  arSay('Building the 3D model for AR. This takes a few seconds.');
+  const [blob] = await Promise.all([
+    guardCanvas(() => exportGLB(1024), 60000),
+    withTimeout(loadModelViewer(), 30000, 'script'),
+  ]);
+  if (!arViewer) {
+    arViewer = document.createElement('model-viewer');
+    arViewer.setAttribute('ar', '');
+    arViewer.setAttribute('ar-modes', 'webxr scene-viewer');
+    arViewer.setAttribute('ar-scale', 'fixed');
+    arViewer.setAttribute('ar-placement', 'floor');
+    arViewer.setAttribute('loading', 'eager');
+    arViewer.setAttribute('reveal', 'auto');
+    arViewer.setAttribute('alt', $('tb-title').textContent);
+    // kept on screen (one transparent pixel) so the viewer doesn't wait to be scrolled into view before loading
+    arViewer.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;z-index:-1';
+    document.body.append(arViewer);
+  }
+  if (arUrl) URL.revokeObjectURL(arUrl);
+  arUrl = URL.createObjectURL(blob);
+  const loaded = new Promise((res, rej) => {
+    arViewer.addEventListener('load', res, { once: true });
+    arViewer.addEventListener('error', () => rej(new Error('load')), { once: true });
+  });
+  arSay('Loading the model into the AR viewer.');
+  arViewer.src = arUrl;
+  await withTimeout(loaded, 30000, 'timeout');
+  if (!arViewer.canActivateAR) throw new Error('no-ar');
+  arKind = 'viewer';
+}
 async function prepareAR() {
   const btn = $('ar-prep');
   btn.disabled = true; btn.lastChild.textContent = 'Preparing…';
-  $('ar-state').textContent = 'Building the 3D model for AR. This takes a few seconds.';
   try {
-    const [blob] = await Promise.all([exportGLB(1024), loadModelViewer()]);
-    if (!arViewer) {
-      arViewer = document.createElement('model-viewer');
-      arViewer.setAttribute('ar', '');
-      arViewer.setAttribute('ar-modes', 'webxr quick-look scene-viewer');
-      arViewer.setAttribute('ar-scale', 'fixed');
-      arViewer.setAttribute('ar-placement', 'floor');
-      arViewer.setAttribute('alt', $('tb-title').textContent);
-      arViewer.style.cssText = 'position:fixed;left:-4px;top:-4px;width:2px;height:2px;opacity:0;pointer-events:none';
-      document.body.append(arViewer);
-    }
-    if (arUrl) URL.revokeObjectURL(arUrl);
-    arUrl = URL.createObjectURL(blob);
-    const loaded = new Promise((res, rej) => {
-      const t = setTimeout(() => rej(new Error('timeout')), 30000);
-      arViewer.addEventListener('load', () => { clearTimeout(t); res(); }, { once: true });
-      arViewer.addEventListener('error', () => { clearTimeout(t); rej(new Error('load')); }, { once: true });
-    });
-    arViewer.src = arUrl;
-    await loaded;
-    if (!arViewer.canActivateAR) throw new Error('no-ar');
+    if (quickLook) await prepareQuickLook(); else await prepareModelViewer();
     btn.hidden = true;
     $('ar-go').hidden = false;
-    $('ar-state').textContent = 'Ready. Point your camera at the ground, then tap to place the truck.';
+    arSay(arKind === 'quicklook' ? 'Ready. Tap Place the truck, then point your camera at the ground.' : 'Ready. Point your camera at the ground, then tap to place the truck.');
     $('ar-go').focus();
   } catch (err) {
-    $('ar-state').textContent = String(err && err.message) === 'no-ar'
-      ? 'AR is not available in this window. If this page is inside another site, open it on its own and try again.'
-      : 'AR could not start on this device. Download the 3D model instead.';
+    const m = String(err && err.message);
+    arSay(m === 'no-ar' ? 'AR is not available in this window. If this page is inside another site, open it on its own and try again.'
+      : m === 'script' ? 'The AR viewer could not load. Check your connection and try again.'
+      : m === 'canvas' ? 'This device ran short of memory building the AR model. Close other tabs and try again, or download the 3D model instead.'
+      : 'AR could not start on this device. Try again, or download the 3D model instead.');
   } finally { btn.disabled = false; btn.lastChild.textContent = 'Prepare AR'; }
+}
+function launchAR() {
+  try {
+    if (arKind === 'quicklook' && arUrl) {
+      // Quick Look opens from a rel="ar" link that holds an image; it must be clicked inside the tap
+      const a = document.createElement('a');
+      a.rel = 'ar';
+      a.href = `${arUrl}#allowsContentScaling=0`;
+      a.append(document.createElement('img'));
+      a.click();
+    } else if (arViewer) arViewer.activateAR();
+    else throw new Error('not-ready');
+  } catch { toast('AR could not start on this device.'); }
 }
 function openARModal() {
   if (!parts.length) return;
@@ -6224,7 +6327,7 @@ function openARModal() {
 $('btn-ar').addEventListener('click', openARModal);
 $('btn-ar-float').addEventListener('click', openARModal);
 $('ar-prep').addEventListener('click', prepareAR);
-$('ar-go').addEventListener('click', () => { try { arViewer.activateAR(); } catch { toast('AR could not start on this device.'); } });
+$('ar-go').addEventListener('click', launchAR);
 $('glb-download').addEventListener('click', downloadGLB);
 detectAR();
 
