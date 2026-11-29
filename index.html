@@ -6156,11 +6156,17 @@ async function downloadGLB() {
 
 // AR: Quick Look on iPhone and iPad (a USDZ file built here), WebXR or Scene Viewer on Android (through model-viewer)
 const quickLook = (() => { try { const a = document.createElement('a'); return !!(a.relList && a.relList.supports && a.relList.supports('ar')); } catch { return false; } })();
-let arOK = false, arViewer = null, arUrl = '', arKind = '';
+let arOK = false, arViewer = null, arUrl = '', arKind = '', arPrebuilt = false;
+// a ready-made Quick Look file of the standard truck sits next to the page when it is hosted
+const AR_FILE = 'truck-ar.usdz';
+const usePrebuilt = () => quickLook && arPrebuilt && state.mode !== 'imported';
 async function detectAR() {
   let ok = quickLook;
   if (!ok) { try { ok = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-ar')); } catch { ok = false; } }
   arOK = ok;
+  if (quickLook && /^https?:$/.test(location.protocol)) {
+    try { const r = await withTimeout(fetch(AR_FILE, { method: 'HEAD', cache: 'no-store' }), 8000, 'timeout'); arPrebuilt = r.ok; } catch { arPrebuilt = false; }
+  }
   document.body.classList.toggle('ar-ok', ok);
   renderARPane();
 }
@@ -6236,9 +6242,15 @@ async function exportUSDZ(maxTex = 1024) {
 }
 function renderARPane() {
   const st = $('ar-state'); if (!st) return;
-  $('ar-go').hidden = true;
-  $('ar-prep').hidden = !arOK;
-  if (!arOK) {
+  const prep = $('ar-prep');
+  $('ar-go').hidden = !(arOK && usePrebuilt());
+  prep.hidden = !arOK;
+  prep.classList.toggle('primary', !usePrebuilt()); prep.classList.toggle('outline', usePrebuilt());
+  prep.lastChild.textContent = usePrebuilt() ? 'Use my setup' : 'Prepare AR';
+  arKind = usePrebuilt() ? 'prebuilt' : '';
+  if (arOK && usePrebuilt()) {
+    st.textContent = 'Places the truck at full size with standard paint and the doors shut. Use my setup builds it with your paint and doors instead, which takes longer.';
+  } else if (!arOK) {
     st.textContent = 'Open this page on a phone or tablet with AR (iPhone or iPad in Safari, or Android in Chrome) to stand the truck in your driveway or shop at full size. You can still download the 3D model below.';
   } else st.textContent = 'Places the truck at full size, as it is set up now: paint, doors and hidden parts.';
 }
@@ -6303,15 +6315,15 @@ async function prepareAR() {
       : m === 'script' ? 'The AR viewer could not load. Check your connection and try again.'
       : m === 'canvas' ? 'This device ran short of memory building the AR model. Close other tabs and try again, or download the 3D model instead.'
       : 'AR could not start on this device. Try again, or download the 3D model instead.');
-  } finally { btn.disabled = false; btn.lastChild.textContent = 'Prepare AR'; }
+  } finally { btn.disabled = false; btn.lastChild.textContent = usePrebuilt() ? 'Use my setup' : 'Prepare AR'; }
 }
 function launchAR() {
   try {
-    if (arKind === 'quicklook' && arUrl) {
+    if ((arKind === 'quicklook' && arUrl) || (arKind === 'prebuilt' && usePrebuilt())) {
       // Quick Look opens from a rel="ar" link that holds an image; it must be clicked inside the tap
       const a = document.createElement('a');
       a.rel = 'ar';
-      a.href = `${arUrl}#allowsContentScaling=0`;
+      a.href = `${arKind === 'prebuilt' ? new URL(AR_FILE, location.href).href : arUrl}#allowsContentScaling=0`;
       a.append(document.createElement('img'));
       a.click();
     } else if (arViewer) arViewer.activateAR();
