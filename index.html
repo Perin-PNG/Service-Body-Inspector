@@ -23,6 +23,8 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/ConvexGeometry.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/math/ConvexHull.js">
 <style>
 /* Layout: app header across the top, docked parts sidebar (left) and inspector (right),
    the 3D viewport in between with a floating tool dock, view cube and a status bar. */
@@ -61,6 +63,7 @@
   --sys-chassis: #8a8f96;
   --sys-custom: #c06f00;
   --sys-imported: #4c7a3a;
+  --sys-equip: #a0477f;
   --font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -89,7 +92,7 @@
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -12px rgba(0, 0, 0, 0.7);
     --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.4);
     --sys-structure: #8b9bad; --sys-storage: #46b3ba; --sys-doors: #5d9de0; --sys-shelves: #b4ba52;
-    --sys-rack: #a786d6; --sys-rear: #e2776e; --sys-chassis: #9aa0a8; --sys-custom: #f2a93b; --sys-imported: #82b86d;
+    --sys-rack: #a786d6; --sys-rear: #e2776e; --sys-chassis: #9aa0a8; --sys-custom: #f2a93b; --sys-imported: #82b86d; --sys-equip: #d785bd;
     --inv-bg: #eef0f3; --inv-fg: #111827; --inv-kbd: rgba(0,0,0,.08); --inv-kbd-fg: #374151;
     color-scheme: dark;
   }
@@ -103,7 +106,7 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -12px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.4);
   --sys-structure: #8b9bad; --sys-storage: #46b3ba; --sys-doors: #5d9de0; --sys-shelves: #b4ba52;
-  --sys-rack: #a786d6; --sys-rear: #e2776e; --sys-chassis: #9aa0a8; --sys-custom: #f2a93b; --sys-imported: #82b86d;
+  --sys-rack: #a786d6; --sys-rear: #e2776e; --sys-chassis: #9aa0a8; --sys-custom: #f2a93b; --sys-imported: #82b86d; --sys-equip: #d785bd;
   --inv-bg: #eef0f3; --inv-fg: #111827; --inv-kbd: rgba(0,0,0,.08); --inv-kbd-fg: #374151;
   color-scheme: dark;
 }
@@ -722,6 +725,46 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
 @media (prefers-reduced-motion: reduce) { .pin, .pin-pop { transition: none; } }
 @media print { .pin, .pin-pop { display: none !important; } }
 
+/* add-ons: option cards in Build, drop hint over the viewport, swap row in the details panel */
+#addons .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#addons .row-between .lbl { margin: 0; }
+#addons .row-between .btn { height: 26px; padding: 0 9px; font-size: 12px; gap: 5px; }
+.ad-slot { display: flex; flex-direction: column; gap: 6px; }
+.ad-slot-h { font: 600 12px/1.2 var(--font-body); color: var(--ink-2); }
+.ad-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; }
+.ad-card {
+  display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; text-align: left; min-width: 0;
+  padding: 8px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-solid);
+  font: inherit; color: var(--ink); cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.ad-card:hover { border-color: var(--line-strong); }
+.ad-card:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; }
+.ad-card[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.ad-card[draggable="true"] { cursor: grab; }
+.ad-card[draggable="true"]:active { cursor: grabbing; }
+.ad-card.dragging { opacity: .45; }
+.ad-ic { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-2); margin-top: 1px; }
+.ad-card[aria-checked="true"] .ad-ic { color: var(--accent-ink); }
+.ad-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ad-t b { font: 500 12.5px/1.3 var(--font-body); }
+.ad-t span { font: 400 11px/1.35 var(--font-body); color: var(--ink-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ad-drop {
+  position: absolute; left: var(--vp-cx); top: calc(var(--hdr-h) + 14px); transform: translateX(-50%); z-index: 21; pointer-events: none;
+  display: flex; align-items: center; gap: 10px; padding: 9px 14px 9px 11px; border-radius: 12px; border: 1px solid var(--line);
+  transition: left .28s cubic-bezier(.2,.8,.2,1), border-color .15s;
+}
+.ad-drop > svg { width: 22px; height: 22px; fill: none; stroke: var(--accent-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ad-drop b { display: block; font: 600 13px/1.25 var(--font-body); }
+.ad-drop span { display: block; font: 400 12px/1.3 var(--font-body); color: var(--ink-3); }
+.ad-drop.near { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow); }
+.ad-drop.near span { color: var(--accent-ink); }
+#viewport.ad-over { outline: 2px dashed var(--accent); outline-offset: -8px; }
+.det-addon { display: flex; flex-direction: column; gap: 8px; }
+.det-addon .lbl { margin: 0; }
+.det-addon .btn { justify-content: center; }
+.det-addon .btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .ad-card, .ad-drop { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -773,6 +816,13 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></symbol>
   <symbol id="i-ar" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
   <symbol id="i-cube-dl" viewBox="0 0 24 24"><path d="M12 3l7 4v6M5 7l7-4M5 7v9l7 4M5 7l7 4 7-4M12 11v4"/><path d="M18 15v6M15.5 18.5L18 21l2.5-2.5"/></symbol>
+  <symbol id="i-ad-bumper" viewBox="0 0 24 24"><path d="M2.5 9.5h19v4h-19z"/><path d="M5 13.5v2.5M19 13.5v2.5"/><path d="M10.5 13.5v2h3v-2"/><circle cx="12" cy="17.6" r="1.4"/></symbol>
+  <symbol id="i-ad-pintle" viewBox="0 0 24 24"><path d="M2.5 8.5h19v5.5h-19z"/><path d="M8.5 14v5.5h7V14"/><path d="M12 15.6a1.9 1.9 0 1 1-1.9 1.9"/><path d="M5.5 14v1.5M18.5 14v1.5"/></symbol>
+  <symbol id="i-ad-gate" viewBox="0 0 24 24"><path d="M3.5 5v14M20.5 5v14"/><path d="M3.5 13h17v6h-17z"/><path d="M10.5 16h3"/></symbol>
+  <symbol id="i-ad-mesh" viewBox="0 0 24 24"><path d="M3.5 4v16M20.5 4v16"/><rect x="5.5" y="6" width="13" height="13" rx="1"/><path d="M5.5 12.5h13M8 6l-2.5 3M12 6l-6.5 8M16 6l-10.5 13M18.5 7.5L11 19M18.5 12L14.5 19M18.5 16.5l-1.6 2.5"/></symbol>
+  <symbol id="i-ad-crane" viewBox="0 0 24 24"><path d="M3.5 20.5h8"/><path d="M5.5 20.5v-4h4v4"/><path d="M7.5 16.5l12-10"/><path d="M8.5 14.5l3.6-0.4"/><path d="M19.5 6.5v8"/><path d="M18 14.5h3l-1.5 2.4z"/></symbol>
+  <symbol id="i-ad-rack" viewBox="0 0 24 24"><path d="M2.5 8h19M2.5 12h19"/><path d="M5 8v10M19 8v10M12 8v4"/><path d="M3.5 18h3M17.5 18h3"/></symbol>
+  <symbol id="i-ad-none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.4 17.6L17.6 6.4"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/></symbol>
 </svg>
 
@@ -927,6 +977,7 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
     <span class="hint" id="measure-hint">Click a point on the model, then a second point. <b>Esc</b> to stop.</span>
     <button class="btn outline" id="btn-measure-clear"><svg class="i sm"><use href="#i-trash"/></svg>Clear</button>
   </div>
+  <div class="ad-drop panel" id="ad-drop" hidden aria-live="polite"><svg class="i"><use href="#i-ad-crane"/></svg><div><b></b><span></span></div></div>
   <div class="toolbar-float panel" id="pin-bar" hidden>
     <span class="hint">Click the spot on the truck to pin a note. <b>Esc</b> to stop.</span>
     <button class="btn outline" id="btn-pin-done">Done</button>
@@ -1134,6 +1185,7 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
     <div class="modal-head"><h2 id="help-title">How to use it</h2><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="modal-body">
       <p class="desc" style="margin:0">Drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan. Click a part, its balloon or its row in the parts list to inspect it; double-click or double-tap it to zoom in. Press <b>O</b> to open every compartment door, the cab doors and the tailgate; the Build tab lists each compartment with its size and switches between the detailed service truck and the configurable catalog body. Drop a <span class="mono">.glb</span> or <span class="mono">.gltf</span> file anywhere to inspect your own model: each mesh becomes a part, grouped by the model's node names.</p>
+      <p class="desc" style="margin:0"><b>Add-ons:</b> in Build, pick a heavy-duty pintle bumper, a full-height mesh tailgate or a 3,200 lb crane, or take the ladder rack off. Click a piece to fit it, or drag it onto the truck: it shows where it mounts before you let go. A crane takes the ladder rack off, because it sits where the rack's rear upright was.</p>
       <p class="desc" style="margin:0"><b>Notes:</b> press <b>N</b> (or Add note in the Notes tab) and click a spot on the truck to pin a note, then mark it Needs repair, Monitor, Good or Note. Notes are saved in this browser, print on the spec sheet and travel with share links. <b>3D and AR</b> downloads the truck as a .glb file and, on a phone or tablet with AR, stands it in your space at full size.</p>
       <div class="shortcuts">
         <kbd class="k">E</kbd><span>Explode or assemble</span>
@@ -2208,6 +2260,8 @@ AMDAwLmhosDAAAy6oMcMDAwMtUeStgwMAMBINn3AwMDASJG1R8DAAAySy6EMDAwMuZ+iuAwAAACiAAAP
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 // =====================================================================
 // Service Body Inspector
 // Single-file Three.js app: exploded-view inspection of a commercial
@@ -2314,13 +2368,14 @@ const SYSTEMS = {
   storage: { label: 'Compartments & doors', color: '--sys-storage' },
   shelves: { label: 'Shelving', color: '--sys-shelves' },
   rack: { label: 'Overhead rack', color: '--sys-rack' },
+  equip: { label: 'Crane and equipment', color: '--sys-equip' },
   rear: { label: 'Rear & lighting', color: '--sys-rear' },
   chassis: { label: 'Truck (reference)', color: '--sys-chassis' },
   truck: { label: 'Cab & chassis', color: '--sys-chassis' },
   custom: { label: 'Custom parts', color: '--sys-custom' },
   imported: { label: 'Imported model', color: '--sys-imported' }
 };
-const SYSTEM_ORDER = ['storage', 'shelves', 'structure', 'rear', 'rack', 'truck', 'chassis', 'custom', 'imported'];
+const SYSTEM_ORDER = ['storage', 'shelves', 'structure', 'rear', 'rack', 'equip', 'truck', 'chassis', 'custom', 'imported'];
 const sysInfo = (s) => SYSTEMS[s] || { label: s ? s[0].toUpperCase() + s.slice(1) : 'Other', color: '--ink-3' };
 
 
@@ -2421,6 +2476,7 @@ const state = {
   grid: stored.grid !== false,
   pins: stored.pins && typeof stored.pins === 'object' && !Array.isArray(stored.pins) ? stored.pins : {},
   pinsOn: stored.pinsOn !== false,
+  addons: stored.addons || null,
   // session-only
   mode: stored.model === 'body' ? 'body' : 'truck',    // 'truck' | 'body' | 'imported'
   cabOpen: false,
@@ -2445,7 +2501,7 @@ function persist() {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         theme: state.theme, body: state.body, options: state.options, variantSel: state.variantSel, data: state.data,
         custom: state.custom, notes: state.notes, explodeScale: state.explodeScale, views: state.views,
-        showTruck: state.showTruck, callouts: state.callouts, model: state.model, paint: state.paint, env: state.env, grid: state.grid, dims: state.dims, pins: window.__pinsSave ? window.__pinsSave() : state.pins, pinsOn: state.pinsOn
+        showTruck: state.showTruck, callouts: state.callouts, model: state.model, paint: state.paint, env: state.env, grid: state.grid, dims: state.dims, pins: window.__pinsSave ? window.__pinsSave() : state.pins, pinsOn: state.pinsOn, addons: state.addons
       }));
     } catch { /* storage unavailable: keep working without it */ }
   }, 250);
@@ -3308,6 +3364,7 @@ function buildTruckModel() {
   for (const node of truckAsset.root.children) {
     const x = node.userData || {};
     const id = x.id || node.name;
+    if (window.__addonSkip && window.__addonSkip(id)) continue;
     const h = x.hinge;
     const spec = new PartSpec(id, V(...(x.explode || [0, 0, 0])),
       h ? { axis: h.axis, point: V(...h.point), sign: h.sign, max: h.maxDeg * DEG, group: id === 'HOOD' ? 'cab' : 'body' } : null);
@@ -3318,6 +3375,7 @@ function buildTruckModel() {
     part.interior = x.interior || null;
     registerPart(part);
   }
+  if (window.__addonBuild) window.__addonBuild();
   addCustomParts();
   if (window.__hookPaint) window.__hookPaint();
   fitShadowTo(boundsOf(parts.filter((p) => !p.dataOnly)).expandByScalar(30));
@@ -3388,6 +3446,7 @@ function applyAnimatedState() {
       h.obj.rotation[h.axis] = h.sign * h.max * (h.group === 'cab' ? dc : dt);
     }
   }
+  if (window.__addonPose) window.__addonPose();
 }
 
 function partWorldCenter(p, out = new THREE.Vector3()) {
@@ -3844,7 +3903,7 @@ function revealInTree(id) {
   row.scrollIntoView({ block: 'nearest' });
 }
 function kindBadge(p) {
-  return { catalog: ['Catalog item', '--ok'], ref: ['Reference', '--ink-3'], custom: ['Custom', '--sys-custom'], imported: ['From model', '--sys-imported'], data: ['Data only', '--warn'], model: ['3D model part', '--sys-storage'] }[p.kind] || ['Reference', '--ink-3'];
+  return { catalog: ['Catalog item', '--ok'], ref: ['Reference', '--ink-3'], custom: ['Custom', '--sys-custom'], imported: ['From model', '--sys-imported'], data: ['Data only', '--warn'], model: ['3D model part', '--sys-storage'], addon: ['Add-on', '--sys-equip'] }[p.kind] || ['Reference', '--ink-3'];
 }
 function fmtEnvelope(p) {
   if (p.dataOnly) return '—';
@@ -3899,6 +3958,7 @@ function renderDetails() {
   $('part-explode-val').textContent = `${Math.round(k * 100)}%`;
   $('part-notes').value = state.notes[p.id] || '';
   $('act-delete').hidden = !p.custom;
+  if (window.__addonDetails) window.__addonDetails(p);
 }
 $('det-close').addEventListener('click', () => selectPart(null));
 $('det-copy').addEventListener('click', () => copyText($('det-id').textContent, 'Part number copied'));
@@ -4187,6 +4247,7 @@ function renderTruckBuild(box) {
     el('p', { class: 'note', style: 'margin:0', text: `Body about ${TRUCK_INFO.L}" long, ${TRUCK_INFO.W}" wide and ${TRUCK_INFO.H}" tall, with a 50" wide cargo bed between the housings.` })
   ));
   if (window.__paintSection) box.append(window.__paintSection());
+  if (window.__addonSection) box.append(window.__addonSection());
   const tbl = el('div', { class: 'store' },
     el('span', { class: 'hd', 'aria-hidden': 'true', text: 'Compartment' }), el('span', { class: 'hd num', 'aria-hidden': 'true', text: 'Opening' }), el('span', { class: 'hd num', 'aria-hidden': 'true', text: 'ft³' }));
   for (const { p, v } of rows) {
@@ -4898,6 +4959,7 @@ function presentFacts() {
     const n = parts.filter((p) => /^(RS|CS)-C-/.test(p.id)).length;
     if (n) facts.push(['Compartments', String(n)]);
   }
+  { const af = window.__addonFacts && window.__addonFacts(); if (af) facts.push(af); }
   facts.push(['Parts', $('tb-parts').textContent]);
   return facts;
 }
@@ -5137,6 +5199,7 @@ function frame() {
     cabCur = cabTarget > cabCur ? Math.min(cabTarget, cabCur + step) : Math.max(cabTarget, cabCur - step);
     moving = true;
   }
+  if (window.__addonStep && window.__addonStep(dt)) moving = true;
   if (moving) { applyAnimatedState(); invalidate(); }
   if (viewShift !== viewShiftTarget) {
     viewShift = Math.abs(viewShift - viewShiftTarget) < 0.5 ? viewShiftTarget : lerp(viewShift, viewShiftTarget, follow);
@@ -5337,7 +5400,8 @@ function encodeView() {
     e: Math.round(v.explode * 100) / 100, d: v.doors ? 1 : 0, c: state.cabOpen ? 1 : 0, ds: v.display,
     hd: v.hidden.length ? v.hidden : undefined, is: v.isolate || undefined, s: v.selected || undefined,
     pb: state.paint.body, pc: state.paint.cab, hb: state.paint.body === 'custom' ? state.paint.bodyHex : undefined,
-    hc: state.paint.cab === 'custom' ? state.paint.cabHex : undefined, en: state.env, n: currentViewName, pn: window.__pinsShare ? window.__pinsShare() : undefined
+    hc: state.paint.cab === 'custom' ? state.paint.cabHex : undefined, en: state.env, n: currentViewName, pn: window.__pinsShare ? window.__pinsShare() : undefined,
+    ad: window.__addonsShare ? window.__addonsShare() : undefined, cw: state.craneWork ? 1 : undefined
   };
   const json = JSON.stringify(o);
   return btoa(String.fromCharCode(...new TextEncoder().encode(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -5353,7 +5417,7 @@ function copyShareLink() {
   if (!hostedOnWeb()) { copyText(`#view=${encodeView()}`, 'View code copied. Add it to the end of the page address to open this view.'); return; }
   const url = shareUrl();
   try { history.replaceState(null, '', url); } catch { /* sandboxed: the copy still works */ }
-  copyText(url, 'Link copied. It opens this exact view, paint and doors.');
+  copyText(url, 'Link copied. It opens this exact view, with your paint, doors and add-ons.');
 }
 function readSharedView() {
   const m = /[#&]view=([A-Za-z0-9_-]+)/.exec(location.hash || '');
@@ -5366,6 +5430,7 @@ function readSharedView() {
 }
 function applySharedView(o) {
   if (!o || !Array.isArray(o.p) || !Array.isArray(o.t)) return;
+  if (window.__addonsFromShare) window.__addonsFromShare(o);
   const okPaint = (id) => id === 'custom' || PAINTS.some((p) => p.id === id);
   const okHex = (h) => typeof h === 'string' && /^#[0-9a-f]{6}$/i.test(h);
   if (okPaint(o.pb)) { state.paint.body = o.pb; if (okHex(o.hb)) state.paint.bodyHex = o.hb; }
@@ -5423,6 +5488,7 @@ function specSheetHtml(img) {
     facts.push(['Body', `${TRUCK_INFO.L}" L × ${TRUCK_INFO.W}" W × ${TRUCK_INFO.H}" H`], ['Enclosed storage', `${total.toFixed(0)} ft³`],
       ['Compartments', String(rows.length)], ['Shelves', String(parts.filter((p) => p.system === 'shelves').length * 2)],
       ['Body paint', paintName('body')], ['Cab paint', paintName('cab')]);
+    { const af = window.__addonFacts && window.__addonFacts(); if (af) facts.push(af); }
     { const pf = window.__pinFacts && window.__pinFacts(); if (pf) facts.push(pf); }
   } else {
     for (const [k, v] of presentFacts()) facts.push([k, v]);
@@ -6249,7 +6315,9 @@ function renderARPane() {
   prep.lastChild.textContent = usePrebuilt() ? 'Use my setup' : 'Prepare AR';
   arKind = usePrebuilt() ? 'prebuilt' : '';
   if (arOK && usePrebuilt()) {
-    st.textContent = 'Places the truck at full size with standard paint and the doors shut. Use my setup builds it with your paint and doors instead, which takes longer.';
+    st.textContent = window.__addonsStandard && !window.__addonsStandard()
+      ? 'The quick option places the standard truck at full size, without your add-ons. Use my setup builds it with your add-ons, paint and doors, which takes longer.'
+      : 'Places the truck at full size with standard paint and the doors shut. Use my setup builds it with your paint and doors instead, which takes longer.';
   } else if (!arOK) {
     st.textContent = 'Open this page on a phone or tablet with AR (iPhone or iPad in Safari, or Android in Chrome) to stand the truck in your driveway or shop at full size. You can still download the 3D model below.';
   } else st.textContent = 'Places the truck at full size, as it is set up now: paint, doors and hidden parts.';
@@ -6356,6 +6424,1084 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     if (hit) focusPart(hit.object.userData.part); else fitAll();
   } else lastTap = { t: now, x: e.clientX, y: e.clientY };
 });
+
+// ---------------------------------------------------------------------
+// Add-ons: swap the rear bumper and tailgate, fit a crane or take the
+// ladder rack off. Pick a card in Build, or drag it onto the truck.
+// The models are built here, in code, to fit this truck's mounting points.
+// ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
+// Add-on equipment: swappable bumper, tailgate and crane, modelled to fit this truck.
+// Shared by the app and the offline review renders. Inches, +X rear, +Y up, +Z roadside.
+// ---------------------------------------------------------------------
+const AD = (() => {
+  let T3, merge, Convex, makeTex, weld;
+  const api = {};
+  api.init = (o) => { T3 = o.THREE; merge = o.mergeGeometries; Convex = o.ConvexGeometry; makeTex = o.makeTex; weld = o.mergeVertices || null; MATS = null; };
+
+  // ---- slots and options -------------------------------------------------
+  api.SLOTS = [
+    { id: 'bumper', label: 'Rear bumper', options: [
+      { id: 'std', name: 'Standard step bumper', short: 'Standard', desc: 'Step bumper with a 2" receiver and drop ball mount.' },
+      { id: 'hd', name: 'Heavy-duty pintle bumper', short: 'Heavy-duty pintle', desc: 'Plate bumper with a 2-1/2" receiver, pintle hook, D-rings, dock bumpers and a treadplate step.' }
+    ] },
+    { id: 'tailgate', label: 'Tailgate', options: [
+      { id: 'std', name: 'Standard drop tailgate', short: 'Standard', desc: '13" drop-down steel tailgate.' },
+      { id: 'mesh', name: 'Full-height mesh tailgate', short: 'Full-height mesh', desc: 'Tube frame with expanded-metal panels, up to the compartment tops. Drops down on hinges with support cables.' },
+      { id: 'none', name: 'No tailgate', short: 'None', desc: 'Open cargo bed for long material.' }
+    ] },
+    { id: 'crane', label: 'Crane', options: [
+      { id: 'none', name: 'No crane', short: 'None', desc: 'Roadside rear corner left clear.' },
+      { id: 'e32', name: '3,200 lb electric crane', short: '3,200 lb crane', desc: 'Telescopic electric-hydraulic crane on the roadside rear corner, with boom rest, winch, pendant control and a pull-out outrigger.' }
+    ] },
+    { id: 'rack', label: 'Ladder rack', options: [
+      { id: 'on', name: 'Overhead ladder rack', short: 'Fitted', desc: 'Over-cab ladder and material rack.' },
+      { id: 'off', name: 'No ladder rack', short: 'Removed', desc: 'Compartment tops left clear.' }
+    ] }
+  ];
+  api.DEFAULTS = { bumper: 'std', tailgate: 'std', crane: 'none', rack: 'on' };
+  api.slot = (id) => api.SLOTS.find((s) => s.id === id);
+  api.option = (slot, id) => { const s = api.slot(slot); return s && s.options.find((o) => o.id === id); };
+  api.clean = (a) => {
+    const out = { ...api.DEFAULTS };
+    if (a && typeof a === 'object') for (const s of api.SLOTS) if (api.option(s.id, a[s.id])) out[s.id] = a[s.id];
+    if (out.crane !== 'none') out.rack = 'off';
+    return out;
+  };
+  api.isDefault = (a) => api.SLOTS.every((s) => a[s.id] === api.DEFAULTS[s.id]);
+  // compact share code: one letter per slot
+  const CODE = { bumper: { std: 's', hd: 'h' }, tailgate: { std: 's', mesh: 'm', none: 'n' }, crane: { none: 'n', e32: 'c' }, rack: { on: 'r', off: 'n' } };
+  api.encode = (a) => api.SLOTS.map((s) => CODE[s.id][a[s.id]] || '?').join('');
+  api.decode = (str) => {
+    if (typeof str !== 'string') return null;
+    const o = {};
+    api.SLOTS.forEach((s, i) => { const hit = Object.entries(CODE[s.id]).find(([, c]) => c === str[i]); if (hit) o[s.id] = hit[0]; });
+    return api.clean(o);
+  };
+
+  // part metadata for the parts list, details panel and spec sheet
+  api.META = {
+    'BUMPER-HD': { name: 'Heavy-duty pintle bumper', system: 'rear', material: 'Steel plate, black powder coat, treadplate step', desc: 'Full-width plate bumper with a treadplate step, a 2-1/2" receiver and a bolt-on pintle hook on a gusseted centre plate, forged safety-chain D-rings and rubber dock bumpers. Keeps the stop, tail and turn lamps, the plate bracket and the mud flaps.', dimensions: 'About 94" wide, 8-1/2" step depth' },
+    'TAILGATE-MESH': { name: 'Full-height mesh tailgate', system: 'rear', material: 'Steel tube frame, expanded metal, powder coat', desc: 'Tube-frame tailgate with two expanded-metal panels, as tall as the compartment tops so bulk material stays in the bed. Drops flat on two hinges and hangs on support cables. Opens with the doors control.', dimensions: 'About 50" wide by 27-1/2" tall' },
+    'CRANE': { name: '3,200 lb electric crane', system: 'equip', material: 'Steel, powder coat, chrome rod', desc: 'Telescopic electric-hydraulic service crane on a bolted base at the roadside rear corner, over a reinforced compartment. Rotates on a geared slew drive, lifts on a hydraulic cylinder and extends by hand with a pinned inner boom. Electric winch, single-line hook with safety latch, pendant control and a rubber-lined boom rest. Fitting a crane takes the overhead ladder rack off.', dimensions: 'About 8\' 6" reach stowed, 11\' extended' },
+    'OUTRIGGER': { name: 'Crane outrigger', system: 'equip', material: 'Steel tube, powder coat', desc: 'Pull-out stabiliser leg under the roadside rear corner. The beam slides out and the jack leg drops to the ground before a lift; it stows under the body for driving.', dimensions: 'Slides out about 18"' }
+  };
+
+  // ---- deterministic noise and procedural textures ----------------------------
+  function hash(x, y, s) {
+    let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1274126177);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function vnoise(x, y, s, per) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const P = (a, b) => hash(((a % per) + per) % per, ((b % per) + per) % per, s);
+    const a = P(xi, yi), b = P(xi + 1, yi), c = P(xi, yi + 1), d = P(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  function fbm(x, y, s, per, oct = 4) {
+    let a = 0, amp = 0.5, n = 0, f = 1;
+    for (let i = 0; i < oct; i++) { a += amp * vnoise(x * f, y * f, s + i * 31, per * f); n += amp; amp *= 0.5; f *= 2; }
+    return a / n;
+  }
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  function texData(kind, N) {
+    const d = new Uint8ClampedArray(N * N * 4);
+    const put = (i, r, g, b, a = 255) => { d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = a; };
+    // sparse scratches: short bright strokes, tiled
+    const scratch = new Float32Array(N * N);
+    const strokes = (count, len, seed, amt) => {
+      for (let k = 0; k < count; k++) {
+        const x0 = hash(k, 1, seed) * N, y0 = hash(k, 2, seed) * N, a = (hash(k, 3, seed) - 0.5) * 1.2 + (hash(k, 5, seed) > 0.5 ? 0 : Math.PI / 2);
+        const L = len * (0.4 + hash(k, 4, seed));
+        for (let t = 0; t < L; t += 0.5) {
+          const x = Math.round(x0 + Math.cos(a) * t), y = Math.round(y0 + Math.sin(a) * t);
+          const j = (((y % N) + N) % N) * N + (((x % N) + N) % N);
+          scratch[j] = Math.max(scratch[j], amt * (1 - Math.abs(t / L - 0.5)));
+        }
+      }
+    };
+    if (kind === 'black' || kind === 'yellow' || kind === 'paint') strokes(kind === 'paint' ? 26 : kind === 'black' ? 16 : 40, N * 0.07, kind.length, 1);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      // v runs up the image as texture coordinates do (canvas textures are flipped on upload)
+      const i = (y * N + x) * 4, u = x / N, v = 1 - y / N;
+      const g1 = fbm(u * 6, v * 6, 11, 6), g2 = fbm(u * 24, v * 24, 23, 24, 3), sp = hash(x, y, 7);
+      const sc = scratch[y * N + x];
+      if (kind === 'black') {
+        // worn black powder coat: dusty patches, fine speckle, a few bright scratches
+        let l = 30 + 26 * (g1 - 0.5) + 10 * (g2 - 0.5) + (sp > 0.985 ? 14 : 0);
+        l += sc * 18;
+        const dust = clamp01((g1 - 0.55) * 3) * 14;
+        put(i, l + dust * 1.1 + 2, l + dust, l + dust * 0.8 - 1);
+      } else if (kind === 'paint') {
+        // light painted steel: road grime in soft patches, vertical streaks, small chips
+        const streak = fbm(u * 18, v * 2, 41, 18, 3);
+        let l = 232 - 34 * clamp01((g1 - 0.45) * 2.2) - 18 * clamp01((streak - 0.55) * 3) + 8 * (g2 - 0.5);
+        const chip = vnoise(u * 64, v * 64, 59, 64) > 0.9 && g2 > 0.6;
+        if (chip) l = 128;
+        l -= sc * 40;
+        put(i, l, l, l - 3);
+      } else if (kind === 'yellow') {
+        let k = 1 - 0.22 * clamp01((g1 - 0.42) * 2) + 0.05 * (g2 - 0.5);
+        if (vnoise(u * 48, v * 48, 61, 48) > 0.88) k = 0.32;
+        k -= sc * 0.25;
+        put(i, 238 * k, 178 * k, 32 * k);
+      } else if (kind === 'rubber') {
+        const l = 26 + 14 * (g1 - 0.5) + 8 * (g2 - 0.5) + (sp > 0.97 ? 10 : 0);
+        put(i, l + 3, l + 1, l);
+      } else if (kind === 'cable') {
+        // wire rope lay: diagonal strands
+        const s = 0.5 + 0.5 * Math.sin((u * 6 + v * 2) * Math.PI * 2);
+        const l = 86 + 60 * s + 20 * (g2 - 0.5);
+        put(i, l, l, l + 4);
+      } else if (kind === 'treadN') {
+        // diamond plate: raised lugs, alternating ±45°, four lugs per tile edge (tangent space normal map)
+        const h = (px, py) => {
+          let best = 0;
+          const P = 4, gx = px * P, gy = py * P;
+          for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+            const cx = Math.floor(gx) + ox, cy = Math.floor(gy) + oy;
+            for (const [dx, dy, ang] of [[0.25, 0.25, 1], [0.75, 0.75, 1], [0.75, 0.25, -1], [0.25, 0.75, -1]]) {
+              const lx = gx - (cx + dx), ly = gy - (cy + dy);
+              const a = ang * Math.PI / 4, ca = Math.cos(a), sa = Math.sin(a);
+              const p = lx * ca + ly * sa, q = -lx * sa + ly * ca;
+              const r = Math.sqrt((p / 0.19) ** 2 + (q / 0.055) ** 2);
+              best = Math.max(best, r < 1 ? Math.sqrt(1 - r * r) : 0);
+            }
+          }
+          return best;
+        };
+        const e = 1 / N, hx = (h(u + e, v) - h(u - e, v)) / (2 * e), hy = (h(u, v + e) - h(u, v - e)) / (2 * e);
+        const k = 0.006;
+        let nx = -hx * k, ny = -hy * k, nz = 1; const L = Math.hypot(nx, ny, nz); nx /= L; ny /= L; nz /= L;
+        put(i, (nx * 0.5 + 0.5) * 255, (ny * 0.5 + 0.5) * 255, (nz * 0.5 + 0.5) * 255);
+      } else if (kind === 'chart') {
+        // crane load chart decal: yellow plate, black border, header bar, rows of text and a reach diagram
+        const bx = u < 0.025 || u > 0.975 || v < 0.06 || v > 0.94;
+        let ink = bx;
+        if (v > 0.8 && v < 0.92 && u > 0.05 && u < 0.95) ink = true;
+        if (u > 0.06 && u < 0.56 && v > 0.12 && v < 0.74) {
+          const row = Math.floor((v - 0.12) / 0.062), rv = ((v - 0.12) / 0.062) % 1;
+          const w = 0.06 + 0.4 * hash(row, 3, 77);
+          if (rv > 0.35 && rv < 0.7 && u < 0.06 + w && (((u * 60) % 1) > 0.18 || hash(Math.floor(u * 60), row, 9) > 0.3)) ink = true;
+          if (rv > 0.9) ink = true;
+        }
+        if (u > 0.6 && u < 0.94 && v > 0.12 && v < 0.74) {
+          const lx = (u - 0.62) / 0.3, ly = (v - 0.14) / 0.58;
+          for (const a of [0.15, 0.4, 0.65, 0.9]) {
+            const dd = Math.abs(ly - lx * Math.tan(a * 1.2)) * Math.cos(a * 1.2);
+            if (dd < 0.012 && lx > 0 && lx < 1 && ly > 0 && ly < 1) ink = true;
+          }
+          if ((lx < 0.01 && lx > -0.01 && ly > 0 && ly < 1) || (ly < 0.015 && ly > -0.01 && lx > 0 && lx < 1)) ink = true;
+        }
+        const g = 0.92 + 0.08 * g1;
+        if (ink) put(i, 22, 20, 18); else put(i, 242 * g, 196 * g, 40 * g);
+      } else if (kind === 'stripe') {
+        const s = ((u + v) * 6) % 1 < 0.5;
+        const g = 0.9 + 0.1 * g1;
+        if (s) put(i, 236 * g, 182 * g, 34 * g); else put(i, 24, 22, 20);
+      }
+    }
+    return d;
+  }
+  const TEX = {};
+  function tex(kind) {
+    if (TEX[kind]) return TEX[kind];
+    const N = kind === 'treadN' ? 256 : kind === 'chart' ? 512 : 256;
+    const t = makeTex(kind, texData(kind, N), N, kind !== 'treadN');
+    TEX[kind] = t;
+    return t;
+  }
+  api.texData = texData;
+
+  // ---- materials ---------------------------------------------------------------
+  let MATS = null;
+  function mats() {
+    if (MATS) return MATS;
+    const S = (o, tile, extra) => { const m = new T3.MeshStandardMaterial(o); m.userData.tile = tile || 12; Object.assign(m.userData, extra || {}); return m; };
+    MATS = {
+      black: S({ name: 'Black powder coat', color: 0xffffff, map: tex('black'), roughness: 0.62, metalness: 0.3 }, 14),
+      tread: S({ name: 'Black treadplate', color: 0xffffff, map: tex('black'), normalMap: tex('treadN'), roughness: 0.48, metalness: 0.45 }, 6),
+      paint: S({ name: 'Body paint', color: 0xffffff, map: tex('paint'), roughness: 0.42, metalness: 0.06 }, 22, { key: 'body' }),
+      rubber: S({ name: 'Rubber', color: 0xffffff, map: tex('rubber'), roughness: 0.92, metalness: 0 }, 8),
+      chrome: S({ name: 'Chrome', color: 0xdfe3e7, roughness: 0.12, metalness: 1 }),
+      zinc: S({ name: 'Zinc-plated steel', color: 0x8a8e93, roughness: 0.5, metalness: 0.85 }),
+      yellow: S({ name: 'Safety yellow', color: 0xffffff, map: tex('yellow'), roughness: 0.45, metalness: 0.1 }, 10),
+      cable: S({ name: 'Wire rope', color: 0xffffff, map: tex('cable'), roughness: 0.45, metalness: 0.75 }, 1.2),
+      hole: S({ name: 'Shadow', color: 0x0a0a0a, roughness: 1, metalness: 0 }),
+      decal: S({ name: 'Load chart decal', color: 0xffffff, map: tex('chart'), roughness: 0.5, metalness: 0 }),
+      stripe: S({ name: 'Warning stripe', color: 0xffffff, map: tex('stripe'), roughness: 0.5, metalness: 0.05 }, 8)
+    };
+    return MATS;
+  }
+  api.mats = mats;
+
+  // ---- geometry helpers ------------------------------------------------------------
+  // every piece goes through fin(): flat triangle soup, crease-angle normals, world-scaled box UVs
+  function creaseNormals(g, deg = 34) {
+    const p = g.attributes.position.array, nt = p.length / 9;
+    const fn = new Float32Array(nt * 3), fa = new Float32Array(nt * 3);
+    for (let t = 0; t < nt; t++) {
+      const o = t * 9;
+      const ax = p[o + 3] - p[o], ay = p[o + 4] - p[o + 1], az = p[o + 5] - p[o + 2];
+      const bx = p[o + 6] - p[o], by = p[o + 7] - p[o + 1], bz = p[o + 8] - p[o + 2];
+      const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
+      const L = Math.hypot(cx, cy, cz) || 1;
+      fa[t * 3] = cx; fa[t * 3 + 1] = cy; fa[t * 3 + 2] = cz;
+      fn[t * 3] = cx / L; fn[t * 3 + 1] = cy / L; fn[t * 3 + 2] = cz / L;
+    }
+    const key = (i) => `${Math.round(p[i * 3] * 200)},${Math.round(p[i * 3 + 1] * 200)},${Math.round(p[i * 3 + 2] * 200)}`;
+    const groups = new Map();
+    for (let i = 0; i < nt * 3; i++) { const k = key(i); let l = groups.get(k); if (!l) groups.set(k, l = []); l.push(i); }
+    const cos = Math.cos(deg * Math.PI / 180), N = new Float32Array(nt * 9);
+    for (const l of groups.values()) {
+      for (const i of l) {
+        const t = (i / 3) | 0; let x = 0, y = 0, z = 0;
+        for (const j of l) {
+          const s = (j / 3) | 0;
+          if (fn[t * 3] * fn[s * 3] + fn[t * 3 + 1] * fn[s * 3 + 1] + fn[t * 3 + 2] * fn[s * 3 + 2] >= cos) { x += fa[s * 3]; y += fa[s * 3 + 1]; z += fa[s * 3 + 2]; }
+        }
+        const L = Math.hypot(x, y, z) || 1;
+        N[i * 3] = x / L; N[i * 3 + 1] = y / L; N[i * 3 + 2] = z / L;
+      }
+    }
+    g.setAttribute('normal', new T3.BufferAttribute(N, 3));
+  }
+  function boxUV(g, tile) {
+    const p = g.attributes.position.array, n = g.attributes.normal.array, nt = p.length / 9;
+    const uv = new Float32Array(nt * 6);
+    for (let t = 0; t < nt; t++) {
+      // dominant axis of the face normal picks the projection; sides keep v vertical
+      let fx = 0, fy = 0, fz = 0;
+      for (let k = 0; k < 3; k++) { fx += n[t * 9 + k * 3]; fy += n[t * 9 + k * 3 + 1]; fz += n[t * 9 + k * 3 + 2]; }
+      const ax = Math.abs(fx), ay = Math.abs(fy), az = Math.abs(fz);
+      for (let k = 0; k < 3; k++) {
+        const i = t * 3 + k, x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
+        let u, v;
+        if (ay >= ax && ay >= az) { u = x; v = z; } else if (ax >= az) { u = z; v = y; } else { u = x; v = y; }
+        uv[i * 2] = u / tile; uv[i * 2 + 1] = v / tile;
+      }
+    }
+    g.setAttribute('uv', new T3.BufferAttribute(uv, 2));
+  }
+  function fin(g, mat) {
+    let h = g.index ? g.toNonIndexed() : g;
+    const keepUV = g.userData.keepUV && h.attributes.uv;
+    for (const k of Object.keys(h.attributes)) if (k !== 'position' && !(keepUV && k === 'uv')) h.deleteAttribute(k);
+    creaseNormals(h, g.userData.crease || 34);
+    if (!keepUV) boxUV(h, mat.userData.tile || 12);
+    h.clearGroups();
+    return h;
+  }
+  class Bucket {
+    constructor() { this.m = new Map(); }
+    add(mat, g) { if (!this.m.has(mat)) this.m.set(mat, []); this.m.get(mat).push(g); return g; }
+    group(name) {
+      const M = mats(), out = new T3.Group();
+      out.name = name;
+      for (const [k, list] of this.m) {
+        let geo = merge(list.map((g) => fin(g, M[k])), false);
+        // share corners that agree on position, normal and uv: about half the vertices, a lighter AR file
+        if (weld) geo = weld(geo, 1e-4);
+        const me = new T3.Mesh(geo, M[k]);
+        me.name = `${name} ${M[k].name}`;
+        out.add(me);
+      }
+      return out;
+    }
+  }
+  const V3 = (x, y, z) => new T3.Vector3(x, y, z);
+  // box with every edge chamfered by b (catches a highlight the way welded plate does)
+  function cbox(sx, sy, sz, b, x = 0, y = 0, z = 0) {
+    const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+    b = Math.min(b, hx * 0.45, hy * 0.45, hz * 0.45);
+    let g;
+    if (b <= 0.001) g = new T3.BoxGeometry(sx, sy, sz);
+    else {
+      const pts = [];
+      for (const a of [-1, 1]) for (const c of [-1, 1]) for (const e of [-1, 1]) {
+        pts.push(V3(a * hx, c * (hy - b), e * (hz - b)), V3(a * (hx - b), c * hy, e * (hz - b)), V3(a * (hx - b), c * (hy - b), e * hz));
+      }
+      g = new Convex(pts);
+    }
+    return g.translate(x, y, z);
+  }
+  function cyl(r, h, axis, x, y, z, seg = 20, r2 = r) {
+    const g = new T3.CylinderGeometry(r2, r, h, seg);
+    if (axis === 'x') g.rotateZ(-Math.PI / 2);
+    if (axis === 'z') g.rotateX(Math.PI / 2);
+    return g.translate(x, y, z);
+  }
+  function hex(r, h, axis, x, y, z) { const g = cyl(r, h, 'y', 0, 0, 0, 6); g.rotateY(Math.PI / 6); if (axis === 'x') g.rotateZ(-Math.PI / 2); if (axis === 'z') g.rotateX(Math.PI / 2); return g.translate(x, y, z); }
+  // cylinder from point a to point b
+  function rod(a, b, r, seg = 12) {
+    const d = new T3.Vector3().subVectors(b, a), L = d.length();
+    const g = new T3.CylinderGeometry(r, r, L, seg, 1, true);
+    g.translate(0, L / 2, 0);
+    g.applyQuaternion(new T3.Quaternion().setFromUnitVectors(V3(0, 1, 0), d.normalize()));
+    return g.translate(a.x, a.y, a.z);
+  }
+  function tube(points, r, seg = 10, steps = 40, closed = false) {
+    const curve = new T3.CatmullRomCurve3(points, closed, 'centripetal');
+    return new T3.TubeGeometry(curve, steps, r, seg, closed);
+  }
+  // flat profile (2D points) extruded with chamfered edges: 'xy' extrudes along +z from off.z,
+  // 'xz' takes (x, z) points and extrudes along +y from off.y.
+  function plate(pts, thick, plane, off, b = 0.12, curveSeg = 1) {
+    const sh = new T3.Shape(pts.map(([u, v]) => new T3.Vector2(u, v)));
+    b = Math.min(b, thick * 0.4);
+    const g = new T3.ExtrudeGeometry(sh, { depth: Math.max(0.001, thick - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: curveSeg });
+    g.translate(0, 0, b);
+    // 'xz': points are (x, z); a rotation (not a mirror) keeps the faces pointing out
+    if (plane === 'xz') { g.rotateX(Math.PI / 2); g.translate(0, thick, 0); }
+    return g.translate(off[0], off[1], off[2]);
+  }
+  function hull2(pts) {
+    const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], hi = [];
+    for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+    for (const p of P.slice().reverse()) { while (hi.length >= 2 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+    return lo.slice(0, -1).concat(hi.slice(0, -1));
+  }
+  const arc = (cx, cy, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const circ = (cx, cy, r, n = 24) => arc(cx, cy, r, 0, 360, n).slice(0, -1);
+  function bolt(B, axis, x, y, z, r = 0.55, dir = 1) {
+    // hex head and washer standing off a surface along ±axis
+    const o = { x: 0, y: 0, z: 0 }; o[axis] = dir;
+    B.add('zinc', cyl(r * 1.45, 0.12, axis, x + o.x * 0.06, y + o.y * 0.06, z + o.z * 0.06, 16));
+    B.add('zinc', hex(r * 1.15, r * 0.75, axis, x + o.x * (0.12 + r * 0.375), y + o.y * (0.12 + r * 0.375), z + o.z * (0.12 + r * 0.375)));
+  }
+  api._g = { cbox, cyl, rod, plate, hull2 };
+
+  // ---- heavy-duty pintle bumper ---------------------------------------------------
+  // replaces the step and receiver; the plate, plate bracket, mud flaps and lamps stay
+  api.buildBumperHD = () => {
+    const B = new Bucket();
+    // light panel the lamps and plate sit on, across the back of the body
+    B.add('black', cbox(2.0, 11.2, 93.2, 0.25, 70.55, -7.3, 0));
+    // step beam, chamfered rear corners in plan
+    const plan = [[71.5, -46.6], [76.6, -46.6], [80.0, -43.2], [80.0, 43.2], [76.6, 46.6], [71.5, 46.6]];
+    B.add('black', plate(plan, 6.6, 'xz', [0, -15.6, 0], 0.3));
+    // treadplate deck, inset from the edges
+    const deck = [[71.7, -45.9], [76.3, -45.9], [79.3, -42.9], [79.3, 42.9], [76.3, 45.9], [71.7, 45.9]];
+    B.add('tread', plate(deck, 0.3, 'xz', [0, -9.02, 0], 0.08));
+    // 1/2" face plate standing a lip proud of the deck, and angled corner plates
+    B.add('black', cbox(0.5, 7.7, 86.4, 0.12, 80.2, -12.25, 0));
+    for (const s of [1, -1]) {
+      const g = cbox(0.5, 7.7, 4.85, 0.12, 0, 0, 0); g.rotateY(-s * Math.PI / 4);
+      B.add('black', g.translate(78.3 + 0.18, -12.25, s * (44.9 + 0.18)));
+    }
+    // centre combination plate with gussets behind it
+    B.add('black', cbox(0.75, 15.6, 13, 0.15, 80.78, -16.2, 0));
+    for (const z of [-5.6, 5.1]) B.add('black', plate([[80.4, -15.6], [80.4, -23.4], [74.6, -15.6]], 0.5, 'xy', [0, 0, z], 0.08));
+    // 2-1/2" receiver: collar, dark mouth and a rubber cover plug
+    const ry = -12.1, ro = 1.8, ri = 1.28;
+    for (const [sy, sz, py, pz] of [[ro - ri, 2 * ro, ry + (ro + ri) / 2, 0], [ro - ri, 2 * ro, ry - (ro + ri) / 2, 0], [2 * ri, ro - ri, ry, (ro + ri) / 2], [2 * ri, ro - ri, ry, -(ro + ri) / 2]]) {
+      B.add('black', cbox(0.55, sy, sz, 0.08, 81.43, py, pz));
+    }
+    B.add('hole', cbox(0.05, 2 * ri, 2 * ri, 0, 81.18, ry, 0));
+    B.add('rubber', cbox(0.5, 2 * ri - 0.1, 2 * ri - 0.1, 0.1, 81.42, ry, 0));
+    B.add('rubber', cbox(0.22, 2 * ro + 0.35, 2 * ro + 0.35, 0.08, 81.82, ry, 0));
+    B.add('rubber', cbox(0.3, 0.9, 1.4, 0.12, 82.05, ry + ro + 0.15, 0));
+    // pintle hook bolted to the plate: flange, cast horn with an open jaw, latch
+    B.add('black', cbox(0.8, 6.6, 6.8, 0.22, 81.55, -19.4, 0));
+    for (const y of [-21.8, -17.0]) for (const z of [-2.5, 2.5]) bolt(B, 'x', 81.95, y, z, 0.45);
+    const C = [85.0, -18.0];
+    const hook = [[81.9, -15.6], [81.9, -19.9]]
+      .concat(arc(C[0], C[1], 3.6, 214, 385, 16))
+      .concat([[87.95, -14.55], [86.85, -14.55]])
+      .concat(arc(C[0], C[1], 1.7, 22, -206, 18))
+      .concat([[83.42, -15.6]]);
+    B.add('black', plate(hook, 2.1, 'xy', [0, 0, -1.05], 0.28, 1));
+    // latch keeper over the jaw on its pivot
+    const keeper = arc(C[0], C[1], 3.5, 42, 132, 10).concat(arc(C[0], C[1], 2.95, 132, 42, 10));
+    B.add('black', plate(keeper, 1.3, 'xy', [0, 0, -0.65], 0.12, 1));
+    B.add('chrome', cyl(0.34, 2.9, 'z', 82.6, -14.95, 0, 14));
+    B.add('black', cbox(1.6, 0.9, 1.3, 0.2, 82.4, -14.3, 0));
+    B.add('zinc', tube([V3(82.1, -13.9, 1.0), V3(82.0, -13.2, 1.3), V3(82.4, -12.9, 1.5), V3(82.6, -13.4, 1.2)], 0.07, 6, 12));
+    // safety chain D-rings on weld-on clips either side
+    for (const z of [-9.6, 9.6]) {
+      B.add('black', cbox(1.8, 1.1, 1.4, 0.15, 79.0, -16.1, z));
+      const d = new T3.TorusGeometry(1.25, 0.32, 10, 24); d.scale(1, 1.25, 1);
+      B.add('zinc', d.translate(79.0, -18.05, z));
+      B.add('zinc', cyl(0.42, 2.0, 'z', 79.0, -16.55, z, 12));
+    }
+    // rubber dock bumpers on the face
+    for (const z of [-31, 31]) {
+      B.add('black', cbox(0.4, 6.6, 9.0, 0.1, 80.6, -12.3, z));
+      B.add('rubber', cbox(2.6, 5.6, 7.8, 0.45, 82.1, -12.3, z));
+      for (const dz of [-2.6, 2.6]) B.add('hole', cyl(0.5, 0.04, 'x', 83.42, -12.3, z + dz, 14));
+    }
+    // carriage bolts across the light panel
+    for (const z of [-45.3, -29.5, -10.5, 10.5, 29.5, 45.3]) B.add('zinc', cyl(0.42, 0.2, 'x', 71.62, -2.35, z, 14, 0.3));
+    // mounting channels under the body
+    for (const z of [-18, 18]) {
+      B.add('black', cbox(10.2, 2.4, 0.3, 0.06, 66.6, -14.45, z - 1.25));
+      B.add('black', cbox(10.2, 2.4, 0.3, 0.06, 66.6, -14.45, z + 1.25));
+      B.add('black', cbox(10.2, 0.3, 2.8, 0.06, 66.6, -15.5, z));
+    }
+    // side markers sit on the beam ends: leave those faces bare
+    return B.group('Heavy-duty bumper');
+  };
+
+  // ---- full-height expanded-metal tailgate -----------------------------------------------
+  // built closed, in truck coordinates; the app hinges it about the stock tailgate's hinge line
+  api.GATE = { x0: 69.8, x1: 71.4, y0: 1.3, y1: 28.8, z: 24.85 };
+  api.buildTailgateMesh = () => {
+    const B = new Bucket(), G = api.GATE, xc = (G.x0 + G.x1) / 2, t = G.x1 - G.x0;
+    const tubeT = 1.6;
+    // frame: bottom, top and mid rails, two stiles, 2" square tube look
+    B.add('paint', cbox(t, tubeT, 2 * G.z, 0.18, xc, G.y0 + tubeT / 2, 0));
+    B.add('paint', cbox(t, tubeT, 2 * G.z, 0.18, xc, G.y1 - tubeT / 2, 0));
+    const midY = (G.y0 + G.y1) / 2;
+    B.add('paint', cbox(t * 0.85, 1.3, 2 * G.z - 2 * tubeT, 0.15, xc, midY, 0));
+    for (const s of [1, -1]) B.add('paint', cbox(t, G.y1 - G.y0, tubeT, 0.18, xc, (G.y0 + G.y1) / 2, s * (G.z - tubeT / 2)));
+    // expanded metal: two families of tilted strands make the diamond mesh
+    const LWD = 2.0, SWD = 0.92, k = SWD / LWD, wS = 0.17, th = 0.1;
+    const bays = [[G.y0 + tubeT, midY - 0.65], [midY + 0.65, G.y1 - tubeT]];
+    const zA = -(G.z - tubeT), zB = G.z - tubeT;
+    for (const [ya, yb] of bays) {
+      for (const sgn of [1, -1]) {
+        // lines y = sgn*k*z + c, clipped to the bay
+        const cs = [ya - sgn * k * zB, ya - sgn * k * zA, yb - sgn * k * zA, yb - sgn * k * zB];
+        const c0 = Math.min(...cs), c1 = Math.max(...cs);
+        for (let c = Math.ceil(c0 / SWD) * SWD + (sgn > 0 ? 0 : SWD / 2); c < c1; c += SWD) {
+          // intersect with rectangle
+          const pts = [];
+          for (const z of [zA, zB]) { const y = sgn * k * z + c; if (y >= ya && y <= yb) pts.push([z, y]); }
+          for (const y of [ya, yb]) { const z = (y - c) / (sgn * k); if (z > zA && z < zB) pts.push([z, y]); }
+          if (pts.length < 2) continue;
+          pts.sort((a, b) => a[0] - b[0]);
+          const [p0, p1] = [pts[0], pts[pts.length - 1]];
+          const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+          if (L < 0.3) continue;
+          const g = new T3.BoxGeometry(th, wS, L);
+          g.rotateZ(sgn * 0.42);
+          g.rotateX(-Math.atan2(p1[1] - p0[1], p1[0] - p0[0]));
+          B.add('paint', g.translate(xc + (sgn > 0 ? 0.04 : -0.04), (p0[1] + p1[1]) / 2, (p0[0] + p1[0]) / 2));
+        }
+      }
+    }
+    // hinge knuckles on the hinge line and latch bolts into the compartment walls
+    for (const z of [-17, 17]) {
+      B.add('black', cyl(0.62, 3.2, 'z', 69.7, 1.2, z, 16));
+      B.add('black', cbox(1.4, 1.0, 3.2, 0.1, 70.4, 1.55, z));
+    }
+    for (const s of [1, -1]) {
+      B.add('black', cbox(1.2, 1.2, 2.6, 0.12, G.x1 + 0.35, G.y1 - 2.4, s * (G.z - 2.4)));
+      B.add('zinc', cyl(0.3, 3.6, 'z', G.x1 + 0.35, G.y1 - 2.4, s * (G.z - 1.6), 12));
+      B.add('zinc', cyl(0.22, 1.2, 'x', G.x1 + 1.3, G.y1 - 2.4, s * (G.z - 3.0), 10));
+      B.add('black', cyl(0.36, 0.7, 'x', G.x1 + 2.0, G.y1 - 2.4, s * (G.z - 3.0), 12));
+    }
+    // grab handle on the top rail
+    B.add('zinc', tube([V3(G.x1, G.y1 - 0.8, -4.2), V3(G.x1 + 1.3, G.y1 - 0.8, -3.6), V3(G.x1 + 1.5, G.y1 - 0.8, 0), V3(G.x1 + 1.3, G.y1 - 0.8, 3.6), V3(G.x1, G.y1 - 0.8, 4.2)], 0.3, 10, 24));
+    return B.group('Mesh tailgate');
+  };
+  // support cables: fixed eye on each compartment wall, clip on the gate stile
+  api.GATE_CABLE = { anchor: [68.6, 25.4, 24.75], clip: [70.6, 26.9, 23.7] };
+  api.buildGateCable = () => {
+    // a unit cable along +y, scaled to length by poseGateCable; the eyes are separate so they keep their shape
+    const root = new T3.Group(); root.name = 'Tailgate cable';
+    const L = new Bucket(); L.add('cable', cyl(0.16, 1, 'y', 0, 0.5, 0, 8));
+    const line = L.group('Cable'); root.add(line);
+    const eyes = [];
+    for (let i = 0; i < 2; i++) {
+      const E = new Bucket(); E.add('zinc', new T3.TorusGeometry(0.42, 0.1, 6, 14));
+      const e = E.group('Cable eye'); root.add(e); eyes.push(e);
+    }
+    root.userData.rig = { line, eyes };
+    return root;
+  };
+  api.poseGateCable = (root, a, c) => {
+    const { line, eyes } = root.userData.rig;
+    const d = c.clone().sub(a), len = d.length(), dir = d.clone().divideScalar(len || 1);
+    const q = new T3.Quaternion().setFromUnitVectors(new T3.Vector3(0, 1, 0), dir);
+    line.position.copy(a).addScaledVector(dir, 0.45); line.quaternion.copy(q); line.scale.set(1, Math.max(0.01, len - 0.9), 1);
+    eyes[0].position.copy(a); eyes[1].position.copy(c);
+    for (const e of eyes) { e.quaternion.copy(q); e.rotateX(Math.PI / 2); }
+  };
+
+  // ---- 3,200 lb electric crane ----------------------------------------------------------
+  // base at the roadside rear corner of the compartment top, boom stowed forward on a rest
+  const CR = api.CRANE = {
+    base: [60.5, 30.4, 36],          // top of the base plate, on the slew axis
+    pin: [4.5, 16.5],                // boom pivot in slew coordinates
+    A: [-7.2, 8.0],                  // cylinder base pin, slew coordinates
+    Bm: [-34.5, -2.5],               // cylinder rod pin, boom coordinates
+    sheave: [-93.0, 4.0], sheaveR: 3.0,
+    drum: [-7.0, 9.6], drumR: 2.15,
+    barrel: 16, extMax: 30, raiseMax: 35, slewMax: 150, hookStow: 3.0
+  };
+  api.buildCrane = () => {
+    const M = mats();
+    const [bx, by, bz] = CR.base;
+    // static base, in truck coordinates
+    const B = new Bucket();
+    B.add('black', cbox(16, 1.0, 16, 0.22, bx, by - 0.5, bz));
+    for (const [dx, dz] of [[-6.9, -6.9], [-6.9, 0], [-6.9, 6.9], [0, -6.9], [0, 6.9], [6.9, -6.9], [6.9, 0], [6.9, 6.9]]) bolt(B, 'y', bx + dx, by, bz + dz, 0.55);
+    B.add('black', cyl(6.2, 5.6, 'y', bx, by + 2.8, bz, 36));
+    B.add('black', cyl(7.0, 0.7, 'y', bx, by + 5.55, bz, 36));
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + 0.26; B.add('zinc', hex(0.38, 0.32, 'y', bx + Math.cos(a) * 6.45, by + 6.06, bz + Math.sin(a) * 6.45)); }
+    // slew drive: gearbox and motor on the inboard side, under everything that turns
+    B.add('black', cbox(4.2, 3.6, 4.0, 0.3, bx - 2.2, by + 1.8, bz - 8.1));
+    B.add('black', cyl(1.75, 7.2, 'x', bx + 3.4, by + 1.9, bz - 8.1, 24));
+    B.add('zinc', cyl(1.85, 0.4, 'x', bx + 7.1, by + 1.9, bz - 8.1, 24));
+    for (let i = 0; i < 5; i++) B.add('black', cyl(1.95, 0.22, 'x', bx + 1.0 + i * 1.2, by + 1.9, bz - 8.1, 24));
+    B.add('black', cbox(1.8, 1.3, 1.6, 0.15, bx + 3.4, by + 3.9, bz - 8.1));
+    B.add('rubber', tube([V3(bx + 3.4, by + 4.5, bz - 8.1), V3(bx + 3.6, by + 5.0, bz - 9.6), V3(bx + 5.5, by + 0.4, bz - 10.0), V3(bx + 7.6, by + 0.25, bz - 9.8)], 0.22, 8, 20));
+    const base = B.group('Crane base');
+
+    // slewing turret (origin on the slew axis at the base top)
+    const S = new Bucket();
+    S.add('paint', cyl(5.0, 6.8, 'y', 0, 9.3, 0, 32));
+    S.add('black', cyl(5.6, 0.5, 'y', 0, 6.05, 0, 32));
+    const [px, py] = CR.pin, [ax, ay] = CR.A;
+    const prof = [[-8.8, 5.9], [7.6, 5.9], [7.6, 14.6]]
+      .concat(arc(px, py, 3.1, -28, 165, 12))
+      .concat([[0.8, 15.5], [-4.6, 11.6]])
+      .concat(arc(ax, ay, 2.1, 70, 205, 8));
+    for (const s of [1, -1]) S.add('paint', plate(prof, 0.6, 'xy', [0, 0, s > 0 ? 3.05 : -3.65], 0.1, 1));
+    // pins with retaining caps
+    S.add('chrome', cyl(0.9, 8.4, 'z', px, py, 0, 18));
+    S.add('chrome', cyl(0.72, 8.0, 'z', ax, ay, 0, 16));
+    for (const s of [1, -1]) {
+      S.add('zinc', hex(1.0, 0.3, 'z', px, py, s * 3.85));
+      S.add('zinc', hex(0.85, 0.3, 'z', ax, ay, s * 3.85));
+    }
+    // pendant control hanging on the turret
+    S.add('black', cbox(1.0, 1.4, 2.2, 0.12, 5.4, 9.8, 0));
+    S.add('yellow', cbox(1.7, 5.4, 2.4, 0.35, 6.3, 6.6, 0));
+    for (let i = 0; i < 4; i++) S.add('black', cyl(0.32, 0.3, 'x', 7.2, 8.1 - i * 1.0, 0, 12));
+    S.add('rubber', tube([V3(6.3, 9.3, 0.3), V3(6.6, 10.6, 1.6), V3(5.2, 12.4, 3.0), V3(3.0, 13.2, 3.2)], 0.2, 8, 20));
+    const turret = S.group('Crane turret');
+
+    // boom, in boom coordinates (origin on the pivot pin, pointing -x when stowed)
+    const Bo = new Bucket();
+    Bo.add('paint', cbox(80.4, 7.0, 5.5, 0.38, (2.4 - 78) / 2, 2.5, 0));
+    Bo.add('paint', cyl(2.7, 5.5, 'z', 0, 0, 0, 24));
+    Bo.add('paint', cbox(4.0, 7.8, 6.3, 0.35, -76.0, 2.5, 0));
+    // rod-end clevis lugs under the boom
+    for (const s of [1, -1]) Bo.add('paint', plate([[-37.5, -1.0], [-31.5, -1.0], [-33.2, -3.6], [-35.8, -3.6]], 0.45, 'xy', [0, 0, s > 0 ? 1.35 : -1.8], 0.06));
+    Bo.add('chrome', cyl(0.55, 4.4, 'z', CR.Bm[0], CR.Bm[1], 0, 12));
+    // extension pin through the collar, with its ring
+    Bo.add('chrome', cyl(0.45, 7.4, 'z', -76.0, 2.5, 0, 12));
+    const ring = new T3.TorusGeometry(0.8, 0.11, 6, 16); ring.rotateY(Math.PI / 2);
+    Bo.add('zinc', ring.translate(-76.0, 1.6, 3.75));
+    // load chart decal on the roadside face
+    const dec = new T3.PlaneGeometry(15, 4.8); dec.userData.keepUV = true; dec.translate(-22, 2.5, 2.77);
+    Bo.add('decal', dec);
+    // winch on the heel: base plate, drum between end frames, motor outboard, gearbox inboard
+    const [dx, dy] = CR.drum;
+    Bo.add('black', cbox(9.0, 0.4, 6.8, 0.1, dx, 6.2, 0));
+    for (const s of [1, -1]) Bo.add('black', plate(hull2(circ(dx, dy, 2.9, 20).concat([[dx - 3.6, 6.4], [dx + 3.6, 6.4]])), 0.45, 'xy', [0, 0, s > 0 ? 2.45 : -2.9], 0.08, 1));
+    Bo.add('cable', cyl(CR.drumR, 4.6, 'z', dx, dy, 0, 24));
+    for (const s of [1, -1]) Bo.add('black', cyl(2.75, 0.3, 'z', dx, dy, s * 2.35, 24));
+    Bo.add('black', cyl(1.85, 6.0, 'z', dx, dy, 6.0, 24));
+    Bo.add('zinc', cyl(1.95, 0.4, 'z', dx, dy, 9.1, 24));
+    for (let i = 0; i < 4; i++) Bo.add('black', cyl(2.0, 0.22, 'z', dx, dy, 3.9 + i * 1.2, 24));
+    Bo.add('black', cbox(3.0, 3.4, 2.2, 0.3, dx, dy, -4.0));
+    Bo.add('rubber', tube([V3(dx + 0.6, dy + 1.9, 5.2), V3(dx + 2.4, dy + 1.0, 4.8), V3(dx + 4.6, 6.6, 3.4), V3(dx + 8.0, 6.3, 2.4)], 0.2, 8, 20));
+    const boom = Bo.group('Crane boom');
+
+    // inner boom and sheave head (origin on the pivot pin, slides along -x)
+    const E = new Bucket();
+    const [cx, cy] = CR.sheave;
+    E.add('paint', cbox(35.5, 5.6, 4.4, 0.3, (-54 - 89.5) / 2, 2.5, 0));
+    for (const hx of [-60, -70, -80]) for (const s of [1, -1]) E.add('hole', cyl(0.48, 0.04, 'z', hx, 2.5, s * 2.22, 14));
+    const head = hull2([[-88.0, -0.3], [-88.0, 5.3]].concat(circ(cx, cy, 3.9, 24)));
+    for (const s of [1, -1]) E.add('paint', plate(head, 0.5, 'xy', [0, 0, s > 0 ? 2.2 : -2.7], 0.1, 1));
+    E.add('black', cyl(CR.sheaveR, 1.5, 'z', cx, cy, 0, 28));
+    E.add('zinc', cyl(1.0, 1.7, 'z', cx, cy, 0, 16));
+    E.add('chrome', cyl(0.6, 6.4, 'z', cx, cy, 0, 12));
+    for (const s of [1, -1]) E.add('zinc', hex(0.95, 0.3, 'z', cx, cy, s * 3.05));
+    // cable keeper over the sheave
+    E.add('paint', plate(arc(cx, cy, 3.75, 20, 160, 10).concat(arc(cx, cy, 3.35, 160, 20, 10)), 1.9, 'xy', [0, 0, -0.95], 0.08, 1));
+    const ext = E.group('Crane inner boom');
+
+    // cable from the winch drum to the sheave (unit length along +x, posed)
+    const Cb = new Bucket(); Cb.add('cable', cyl(0.19, 1, 'x', 0.5, 0, 0, 8));
+    const runCable = Cb.group('Crane cable run');
+
+    // hook block hanging from the sheave (origin where the line leaves the sheave, y down)
+    const H = new Bucket();
+    H.add('cable', cyl(0.19, 1, 'y', 0, -0.5, 0, 8));
+    const hook = H.group('Crane hook line');
+    const K = new Bucket();
+    K.add('zinc', cyl(0.42, 1.3, 'y', 0, -0.65, 0, 12));
+    K.add('yellow', cyl(1.55, 0.7, 'y', 0, -1.65, 0, 24, 2.15));
+    K.add('yellow', cyl(2.15, 2.6, 'y', 0, -3.3, 0, 24));
+    K.add('yellow', cyl(2.15, 0.7, 'y', 0, -4.95, 0, 24, 1.55));
+    K.add('zinc', cyl(0.62, 1.1, 'y', 0, -5.85, 0, 14));
+    const eye = new T3.TorusGeometry(0.55, 0.2, 8, 16); K.add('yellow', eye.translate(0, -6.85, 0));
+    const hk = [V3(0, -7.3, 0), V3(0, -8.6, 0), V3(0.05, -9.7, 0), V3(0.55, -10.75, 0), V3(1.5, -11.05, 0), V3(2.35, -10.55, 0), V3(2.55, -9.6, 0), V3(2.3, -8.9, 0)];
+    K.add('yellow', tube(hk, 0.45, 12, 40));
+    K.add('yellow', cyl(0.3, 0.6, 'y', 2.28, -8.65, 0, 10, 0.12));
+    // spring safety latch from the shank to the tip
+    K.add('zinc', cbox(0.08, 2.5, 0.55, 0).rotateZ(-1.15).translate(1.25, -8.5, 0));
+    const kit = K.group('Crane hook');
+
+    // lift cylinder: barrel from the base pin, rod to the boom (posed)
+    const Cy = new Bucket();
+    Cy.add('black', cyl(2.25, CR.barrel - 1.4, 'y', 0, 0.7 + (CR.barrel - 1.4) / 2, 0, 28));
+    Cy.add('black', cyl(2.45, 0.9, 'y', 0, CR.barrel - 0.45, 0, 28));
+    Cy.add('black', cyl(2.45, 0.9, 'y', 0, 1.15, 0, 28));
+    Cy.add('black', cyl(1.3, 2.8, 'z', 0, 0, 0, 18));
+    // hydraulic hose along the barrel
+    Cy.add('rubber', tube([V3(1.9, 1.8, 1.6), V3(2.9, 6, 1.9), V3(2.9, 11, 1.9), V3(1.9, CR.barrel - 1.4, 1.6)], 0.24, 8, 20));
+    const barrel = Cy.group('Crane cylinder');
+    const Ro = new Bucket();
+    Ro.add('chrome', cyl(1.2, 1, 'y', 0, -0.5, 0, 20));
+    const rodG = Ro.group('Crane rod');
+    const Re = new Bucket(); Re.add('black', cyl(1.15, 2.4, 'z', 0, 0, 0, 18)); Re.add('black', cyl(1.3, 2.2, 'y', 0, -1.6, 0, 18));
+    const rodEnd = Re.group('Crane rod end');
+
+    // boom rest at the front of the compartment top
+    const R = new Bucket();
+    const rx = -6, rz = bz, top = by + CR.pin[1] - 1.0;
+    R.add('black', cbox(7, 0.5, 7, 0.12, rx, 29.65, rz));
+    for (const [ddx, ddz] of [[-2.6, -2.6], [-2.6, 2.6], [2.6, -2.6], [2.6, 2.6]]) bolt(R, 'y', rx + ddx, 29.9, rz + ddz, 0.4);
+    R.add('black', cbox(2.2, top - 0.8 - 0.5 - 29.9, 2.2, 0.15, rx, (29.9 + top - 1.3) / 2, rz));
+    R.add('black', rod(V3(rx - 2.9, 30.0, rz), V3(rx - 0.9, 38.0, rz), 0.55, 10));
+    R.add('black', rod(V3(rx + 2.9, 30.0, rz), V3(rx + 0.9, 38.0, rz), 0.55, 10));
+    R.add('black', cbox(3.6, 0.5, 7.6, 0.1, rx, top - 1.05, rz));
+    for (const s of [1, -1]) R.add('black', cbox(3.6, 4.6, 0.4, 0.08, rx, top + 1.0, rz + s * 3.3));
+    R.add('rubber', cbox(3.4, 0.8, 6.0, 0.2, rx, top - 0.4, rz));
+    const rest = R.group('Crane boom rest');
+
+    return { base, turret, boom, ext, runCable, hook, kit, barrel, rodG, rodEnd, rest };
+  };
+
+  // pose the crane rig: k in 0..1 from stowed to working
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+  const seg = (k, a, b) => ease((k - a) / (b - a));
+  api.craneAngles = (k) => ({
+    raise: CR.raiseMax * seg(k, 0, 0.45) * Math.PI / 180,
+    slew: CR.slewMax * seg(k, 0.3, 0.8) * Math.PI / 180,
+    ext: CR.extMax * seg(k, 0.55, 0.95),
+    hook: CR.hookStow + 64 * seg(k, 0.65, 1)
+  });
+  // r: { slew, boomG, extG, hookG, kitG, line, run, cylG, rodMesh, rodEnd }
+  api.poseCrane = (r, k) => {
+    const a = api.craneAngles(k);
+    r.slew.rotation.set(0, a.slew, 0);
+    r.boomG.rotation.set(0, 0, -a.raise);
+    r.extG.position.set(-a.ext, 0, 0);
+    // hook line leaves the sheave on its world-forward side and hangs plumb
+    const [cx, cy] = CR.sheave, rr = CR.sheaveR + 0.19;
+    r.hookG.position.set(cx - rr * Math.cos(a.raise), cy - rr * Math.sin(a.raise), 0);
+    r.hookG.rotation.set(0, 0, a.raise);
+    r.line.scale.set(1, a.hook, 1);
+    r.kitG.position.set(0, -a.hook, 0);
+    // cable from the top of the drum to the top of the sheave, both in boom coordinates
+    const [dx, dy] = CR.drum;
+    const p0 = new T3.Vector2(dx, dy + CR.drumR + 0.19), p1 = new T3.Vector2(cx - a.ext, cy + rr);
+    const d = p1.clone().sub(p0);
+    r.run.position.set(p0.x, p0.y, 0);
+    r.run.rotation.set(0, 0, Math.atan2(d.y, d.x));
+    r.run.scale.set(d.length(), 1, 1);
+    // lift cylinder between its pins, in slew coordinates
+    const [ax, ay] = CR.A, [px, py] = CR.pin, [qx, qy] = CR.Bm;
+    const c = Math.cos(-a.raise), s = Math.sin(-a.raise);
+    const bx = px + qx * c - qy * s, by = py + qx * s + qy * c;
+    const L = Math.hypot(bx - ax, by - ay), ang = Math.atan2(by - ay, bx - ax) - Math.PI / 2;
+    r.cylG.position.set(ax, ay, 0);
+    r.cylG.rotation.set(0, 0, ang);
+    r.rodMesh.position.set(0, L, 0);
+    r.rodMesh.scale.set(1, L - CR.barrel + 1.2, 1);
+    r.rodEnd.position.set(0, L, 0);
+    return a;
+  };
+  // assemble the crane groups into a rig (truck coordinates); returns { root, rig }
+  api.crane = () => {
+    const c = api.buildCrane();
+    const root = new T3.Group(); root.name = 'Crane';
+    root.add(c.base, c.rest);
+    const slew = new T3.Group(); slew.position.set(...CR.base); root.add(slew);
+    slew.add(c.turret);
+    const boomG = new T3.Group(); boomG.position.set(CR.pin[0], CR.pin[1], 0); slew.add(boomG);
+    boomG.add(c.boom);
+    const extG = new T3.Group(); boomG.add(extG); extG.add(c.ext);
+    const run = new T3.Group(); boomG.add(run); run.add(c.runCable);
+    const hookG = new T3.Group(); extG.add(hookG);
+    const line = new T3.Group(); hookG.add(line); line.add(c.hook);
+    const kitG = new T3.Group(); hookG.add(kitG); kitG.add(c.kit);
+    const cylG = new T3.Group(); slew.add(cylG); cylG.add(c.barrel);
+    const rodMesh = new T3.Group(); cylG.add(rodMesh); rodMesh.add(c.rodG);
+    const rodEnd = new T3.Group(); cylG.add(rodEnd); rodEnd.add(c.rodEnd);
+    const rig = { slew, boomG, extG, hookG, kitG, line, run, cylG, rodMesh, rodEnd };
+    api.poseCrane(rig, 0);
+    return { root, rig };
+  };
+
+  // ---- crane outrigger ------------------------------------------------------------------------
+  api.OUT = { x: 56, slide: 18 };
+  api.outrigger = () => {
+    const O = api.OUT, x = O.x;
+    const S = new Bucket();
+    S.add('black', cbox(4.4, 4.4, 21.4, 0.2, x, -15.45, 31.8));
+    for (const z of [23.5, 40.0]) { S.add('black', cbox(7.5, 0.4, 2.6, 0.08, x, -13.45, z)); for (const dx of [-2.9, 2.9]) bolt(S, 'y', x + dx, -13.65, z, 0.35, -1); }
+    S.add('zinc', cyl(0.38, 6.0, 'x', x, -15.45, 41.2, 12));
+    const ringG = new T3.TorusGeometry(0.75, 0.1, 6, 16); ringG.rotateY(Math.PI / 2); S.add('zinc', ringG.translate(x + 3.25, -16.3, 41.2));
+    const sleeve = S.group('Outrigger sleeve');
+    const Bm = new Bucket();
+    Bm.add('black', cbox(3.6, 3.6, 21.0, 0.18, x, -15.45, 31.9));
+    Bm.add('paint', cbox(3.9, 13.0, 3.9, 0.22, x, -19.85, 44.45));
+    Bm.add('stripe', cbox(4.0, 2.2, 4.0, 0.2, x, -15.0, 44.45));
+    Bm.add('zinc', cyl(0.36, 5.6, 'x', x, -24.6, 44.45, 12));
+    const beam = Bm.group('Outrigger beam');
+    const L = new Bucket();
+    L.add('black', cbox(3.0, 10.6, 3.0, 0.15, x, -26.9, 44.45));
+    L.add('black', cbox(7.4, 0.7, 7.4, 0.2, x, -32.55, 44.45));
+    L.add('black', cyl(1.2, 0.8, 'y', x, -31.85, 44.45, 16));
+    for (let i = 0; i < 4; i++) L.add('hole', cyl(0.36, 0.04, 'x', x + 1.52, -23.0 - i * 2.0, 44.45, 12));
+    const leg = L.group('Outrigger leg');
+    const root = new T3.Group(); root.name = 'Outrigger';
+    const bG = new T3.Group(), lG = new T3.Group();
+    root.add(sleeve, bG); bG.add(beam, lG); lG.add(leg);
+    // stowed: leg pinned up so the pad clears the ground by about 10"
+    const rig = { beam: bG, leg: lG };
+    api.poseOutrigger(rig, 0);
+    return { root, rig };
+  };
+  api.poseOutrigger = (r, k) => {
+    r.beam.position.set(0, 0, api.OUT.slide * seg(k, 0.0, 0.3));
+    // pad about 10" off the ground stowed, on the ground deployed
+    const t = seg(k, 0.25, 0.45);
+    r.leg.position.set(0, 8.6 * (1 - t) - 1.1 * t, 0);
+  };
+
+  return api;
+})();
+
+AD.init({
+  THREE, mergeGeometries, mergeVertices, ConvexGeometry,
+  makeTex: (kind, data, N, srgb) => {
+    const cv = document.createElement('canvas'); cv.width = N; cv.height = N;
+    const g = cv.getContext('2d');
+    if (g && g.createImageData) { const id = g.createImageData(N, N); id.data.set(data); g.putImageData(id, 0, 0); }
+    const t = new THREE.CanvasTexture(cv);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    t.userData = { mimeType: 'image/png' };
+    return t;
+  }
+});
+state.addons = AD.clean(state.addons);
+state.craneWork = false;
+let craneCur = 0;
+const ADDON_PART = { bumper: { std: 'BUMPER', hd: 'BUMPER-HD' }, tailgate: { std: 'TAILGATE', mesh: 'TAILGATE-MESH' }, crane: { e32: 'CRANE' }, rack: { on: 'RACK' } };
+const SLOT_OF_PART = { BUMPER: 'bumper', 'BUMPER-HD': 'bumper', HITCH: 'bumper', TAILGATE: 'tailgate', 'TAILGATE-MESH': 'tailgate', CRANE: 'crane', OUTRIGGER: 'crane', RACK: 'rack' };
+const truckNode = (id) => truckAsset && truckAsset.root.children.find((n) => (n.userData.id || n.name) === id);
+
+window.__addonSkip = (id) => {
+  const a = state.addons;
+  return ((id === 'BUMPER' || id === 'HITCH') && a.bumper === 'hd') || (id === 'TAILGATE' && a.tailgate !== 'std') || (id === 'RACK' && a.rack === 'off');
+};
+function addonPart(spec, meta, opts = {}) {
+  const part = makePart(spec, { ...meta, id: spec.id, baseId: spec.id }, { kind: 'addon', ownsGeometry: opts.ownsGeometry !== false });
+  registerPart(part);
+  return part;
+}
+window.__addonBuild = () => {
+  const a = state.addons;
+  if (a.bumper === 'hd') {
+    // keep the stock plate bracket, mud flaps and lamp mounts; swap the step beam for the plate bumper
+    const bn = truckNode('BUMPER');
+    const spec = new PartSpec('BUMPER-HD', V(...((bn && bn.userData.explode) || [60, -8, 0])));
+    if (bn) {
+      const o = bn.clone(); o.userData = {}; o.updateMatrixWorld(true);
+      const drop = [];
+      o.traverse((m) => { if (m.isMesh && new THREE.Box3().setFromObject(m).max.x > 74) drop.push(m); });
+      for (const m of drop) m.parent.remove(m);
+      spec.add(o);
+    }
+    spec.add(AD.buildBumperHD());
+    // the stock pieces share the loaded model's geometry, so this part must not free it
+    addonPart(spec, AD.META['BUMPER-HD'], { ownsGeometry: false });
+  }
+  if (a.tailgate === 'mesh') {
+    const spec = new PartSpec('TAILGATE-MESH', V(36, 0, 0));
+    const cables = [AD.buildGateCable(), AD.buildGateCable()];
+    for (const c of cables) spec.add(c);
+    spec.lids = [{ group: AD.buildTailgateMesh(), pivot: V(69.7, 1.2, 0), axis: 'z', sign: -1, max: Math.PI / 2, side: 0 }];
+    poseGateCables(cables, 0);
+    const p = addonPart(spec, AD.META['TAILGATE-MESH']);
+    p.addonRig = { cables, lid: p.hinges[0] && p.hinges[0].obj };
+  }
+  if (a.crane !== 'none') {
+    const c = AD.crane();
+    const spec = new PartSpec('CRANE', V(0, 30, 24)); spec.add(c.root);
+    addonPart(spec, AD.META.CRANE).addonRig = c.rig;
+    const o = AD.outrigger();
+    const s2 = new PartSpec('OUTRIGGER', V(0, -8, 26)); s2.add(o.root);
+    addonPart(s2, AD.META.OUTRIGGER).addonRig = o.rig;
+  }
+};
+const _zAxis = new THREE.Vector3(0, 0, 1);
+function poseGateCables(cables, ang) {
+  const C = AD.GATE_CABLE;
+  cables.forEach((cab, i) => {
+    const s = i ? -1 : 1;
+    const a = V(C.anchor[0], C.anchor[1], s * C.anchor[2]);
+    const c = V(C.clip[0] - 69.7, C.clip[1] - 1.2, s * C.clip[2]).applyAxisAngle(_zAxis, ang).add(V(69.7, 1.2, 0));
+    AD.poseGateCable(cab, a, c);
+  });
+}
+window.__addonPose = () => {
+  const cr = partById.get('CRANE'); if (cr && cr.addonRig) AD.poseCrane(cr.addonRig, easeInOut(clamp(craneCur, 0, 1)));
+  const ou = partById.get('OUTRIGGER'); if (ou && ou.addonRig) AD.poseOutrigger(ou.addonRig, easeInOut(clamp(craneCur, 0, 1)));
+  const tg = partById.get('TAILGATE-MESH');
+  if (tg && tg.addonRig && tg.addonRig.lid) poseGateCables(tg.addonRig.cables, tg.addonRig.lid.rotation.z);
+};
+window.__addonStep = (dt) => {
+  const t = state.craneWork && partById.has('CRANE') ? 1 : 0;
+  if (craneCur === t) return false;
+  const step = reducedMotion() ? 1 : dt / 4.5;
+  craneCur = t > craneCur ? Math.min(t, craneCur + step) : Math.max(t, craneCur - step);
+  return true;
+};
+function setCraneWork(on) {
+  state.craneWork = !!on && partById.has('CRANE');
+  if (state.craneWork && state.explodeTarget > 0.05) setExplodeTarget(0);
+  syncAddonUI(); invalidate();
+}
+
+function addonSummary(a = state.addons) {
+  const out = [];
+  if (a.bumper !== 'std') out.push(AD.option('bumper', a.bumper).name);
+  if (a.tailgate !== 'std') out.push(AD.option('tailgate', a.tailgate).name);
+  if (a.crane !== 'none') out.push(AD.option('crane', a.crane).name);
+  if (a.rack === 'off') out.push('Ladder rack removed');
+  return out;
+}
+window.__addonFacts = () => {
+  if (state.mode !== 'truck') return null;
+  const s = addonSummary();
+  return s.length ? ['Add-ons', s.join(', ')] : null;
+};
+
+function setAddon(slot, id, opts = {}) {
+  const prev = state.addons;
+  if (!AD.option(slot, id) || prev[slot] === id) {
+    const pid = ADDON_PART[slot] && ADDON_PART[slot][id];
+    if (pid && partById.has(pid) && opts.select !== false) selectPart(pid);
+    return;
+  }
+  const next = { ...prev, [slot]: id };
+  let note = '';
+  if (slot === 'crane' && id !== 'none' && prev.rack === 'on') note = ' The ladder rack comes off, because the crane sits where its rear upright was.';
+  if (slot === 'rack' && id === 'on' && prev.crane !== 'none') { next.crane = 'none'; note = ' The crane comes off, because the rack upright needs that corner.'; }
+  state.addons = AD.clean(next);
+  if (state.addons.crane === 'none') { state.craneWork = false; craneCur = 0; }
+  if (state.addons.tailgate !== prev.tailgate || state.addons.bumper !== prev.bumper) {
+    // drop a selection that points at a part that is going away
+    if (state.selected && SLOT_OF_PART[state.selected] && !ADDON_PART[SLOT_OF_PART[state.selected]]) state.selected = null;
+  }
+  persist();
+  rebuild({ keepSelection: true });
+  const opt = AD.option(slot, id);
+  const pid = ADDON_PART[slot] && ADDON_PART[slot][id];
+  const removed = id === 'none' || id === 'off';
+  toast((removed ? `${AD.slot(slot).label} removed.` : `${opt.name} fitted.`) + note);
+  if (pid && partById.has(pid) && opts.select !== false) selectPart(pid, { reveal: true });
+  else if (state.selected && !partById.has(state.selected)) selectPart(null);
+}
+
+// ---- Build pane: one row of cards per slot --------------------------------------
+const AD_ICON = { 'bumper:std': 'ad-bumper', 'bumper:hd': 'ad-pintle', 'tailgate:std': 'ad-gate', 'tailgate:mesh': 'ad-mesh', 'tailgate:none': 'ad-none', 'crane:none': 'ad-none', 'crane:e32': 'ad-crane', 'rack:on': 'ad-rack', 'rack:off': 'ad-none' };
+const canDrag = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch { return false; } };
+let dragAddon = null;
+window.__addonSection = () => {
+  const sec = el('div', { class: 'section', id: 'addons' },
+    el('div', { class: 'row-between' }, el('span', { class: 'lbl', text: 'Add-ons' }),
+      AD.isDefault(state.addons) ? null : el('button', { type: 'button', class: 'btn ghost sm', id: 'ad-reset', onclick: () => resetAddons() }, icon('reset'), 'Standard')),
+    el('p', { class: 'note', style: 'margin:0', text: canDrag() ? 'Click a piece to fit it, or drag it onto the truck.' : 'Tap a piece to fit it.' }));
+  for (const slot of AD.SLOTS) {
+    const cards = el('div', { class: 'ad-opts', role: 'radiogroup', 'aria-label': slot.label });
+    for (const o of slot.options) {
+      const on = state.addons[slot.id] === o.id;
+      const card = el('button', {
+        type: 'button', class: 'ad-card', role: 'radio', 'aria-checked': String(on), 'data-slot': slot.id, 'data-opt': o.id,
+        title: o.desc, draggable: canDrag() ? 'true' : null, onclick: () => setAddon(slot.id, o.id)
+      }, icon(AD_ICON[`${slot.id}:${o.id}`] || 'ad-none', 'ad-ic'), el('span', { class: 'ad-t' }, el('b', { text: o.short }), el('span', { text: o.desc })));
+      card.addEventListener('dragstart', (e) => {
+        dragAddon = { slot: slot.id, id: o.id };
+        e.dataTransfer.effectAllowed = 'copy';
+        try { e.dataTransfer.setData('application/x-sbi-addon', `${slot.id}:${o.id}`); e.dataTransfer.setData('text/plain', o.name); } catch { /* some browsers limit types */ }
+        card.classList.add('dragging');
+        startAddonDrag(dragAddon);
+      });
+      card.addEventListener('dragend', () => { card.classList.remove('dragging'); endAddonDrag(); dragAddon = null; });
+      cards.append(card);
+    }
+    sec.append(el('div', { class: 'ad-slot' }, el('span', { class: 'ad-slot-h', text: slot.label }), cards));
+  }
+  const cw = el('input', { type: 'checkbox', id: 'chk-crane-work' });
+  cw.checked = state.craneWork;
+  cw.addEventListener('change', () => setCraneWork(cw.checked));
+  sec.append(el('label', { class: 'opt', for: 'chk-crane-work', style: 'grid-template-columns:20px 1fr', hidden: state.addons.crane === 'none' ? true : null },
+    cw, el('div', {}, el('b', { text: 'Show the crane working' }), el('span', { text: 'Outrigger down, boom raised, swung out and extended with the hook lowered' }))));
+  return sec;
+};
+function syncAddonUI() {
+  for (const c of document.querySelectorAll('.ad-card')) c.setAttribute('aria-checked', String(state.addons[c.dataset.slot] === c.dataset.opt));
+  const cw = $('chk-crane-work'); if (cw) cw.checked = state.craneWork;
+  const dc = $('det-crane-work'); if (dc) { dc.setAttribute('aria-pressed', String(state.craneWork)); dc.lastChild.textContent = state.craneWork ? 'Stow the crane' : 'Show it working'; }
+}
+function resetAddons() {
+  state.addons = { ...AD.DEFAULTS }; state.craneWork = false; craneCur = 0;
+  persist(); rebuild({ keepSelection: true });
+  toast('Back to the standard bumper, tailgate and ladder rack');
+}
+
+// ---- details panel: swap from the part itself ------------------------------------
+window.__addonDetails = (p) => {
+  let box = $('det-addon');
+  if (!box) { box = el('div', { id: 'det-addon', class: 'det-addon' }); $('det-desc').after(box); }
+  const slot = state.mode === 'truck' && SLOT_OF_PART[p.id];
+  box.hidden = !slot;
+  box.replaceChildren();
+  if (!slot) return;
+  const s = AD.slot(slot);
+  const sel = el('select', { class: 'ctl', id: 'det-addon-sel', 'aria-label': `${s.label} option` }, ...s.options.map((o) => el('option', { value: o.id, text: o.name })));
+  sel.value = state.addons[slot];
+  sel.addEventListener('change', () => setAddon(slot, sel.value));
+  box.append(el('label', { class: 'lbl', for: 'det-addon-sel', text: `Swap ${s.label.toLowerCase()}` }), sel);
+  if (slot === 'crane') {
+    box.append(el('button', { type: 'button', class: 'btn outline', id: 'det-crane-work', 'aria-pressed': String(state.craneWork), onclick: () => setCraneWork(!state.craneWork) },
+      icon('ad-crane'), state.craneWork ? 'Stow the crane' : 'Show it working'));
+  }
+};
+
+// ---- drag a card onto the truck: a see-through preview at its mounting point -------
+let ghost = null, ghostKey = '', ghostNear = false;
+const ghostMat = () => new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.35, transparent: true, opacity: 0.4, depthWrite: false, roughness: 0.6, metalness: 0 });
+function buildGhost(slot, id) {
+  let g = null;
+  if (slot === 'bumper' && id === 'hd') g = AD.buildBumperHD();
+  else if (slot === 'tailgate' && id === 'mesh') g = AD.buildTailgateMesh();
+  else if (slot === 'crane' && id === 'e32') { g = new THREE.Group(); g.add(AD.crane().root, AD.outrigger().root); }
+  else if (slot === 'rack' && id === 'on') { const n = truckNode('RACK'); if (n) { g = n.clone(); g.userData = {}; } }
+  else if (slot === 'bumper' && id === 'std') { g = new THREE.Group(); for (const k of ['BUMPER', 'HITCH']) { const n = truckNode(k); if (n) { const c = n.clone(); c.userData = {}; g.add(c); } } }
+  else if (slot === 'tailgate' && id === 'std') { const n = truckNode('TAILGATE'); if (n) { g = n.clone(); g.userData = {}; } }
+  if (!g) return null;
+  const m = ghostMat();
+  g.traverse((o) => { if (o.isMesh) { o.material = m; o.castShadow = false; o.receiveShadow = false; o.renderOrder = 5; } });
+  g.userData.ghostMat = m;
+  return g;
+}
+function clearGhost() {
+  if (!ghost) return;
+  modelRoot.remove(ghost);
+  ghost.traverse((o) => { if (o.isMesh && o.userData.ownGeo) o.geometry.dispose(); });
+  ghost.userData.ghostMat.dispose();
+  ghost = null; ghostKey = '';
+}
+// parts the drop would take off, tinted while the card hovers over the truck
+function dropRemoves(d) {
+  const a = state.addons, out = [];
+  if (d.slot === 'crane' && d.id !== 'none' && a.rack === 'on') out.push('RACK');
+  if (d.slot === 'rack' && d.id === 'on' && a.crane !== 'none') out.push('CRANE', 'OUTRIGGER');
+  const cur = ADDON_PART[d.slot] && ADDON_PART[d.slot][a[d.slot]];
+  if (cur && a[d.slot] !== d.id) out.push(cur);
+  if (d.slot === 'bumper' && a.bumper === 'std' && d.id !== 'std') out.push('HITCH');
+  if (d.slot === 'crane' && d.id === 'none' && a.crane !== 'none') out.push('OUTRIGGER');
+  return out;
+}
+const DANGER = new THREE.Color(0xd0453a);
+function tintRemoved(ids) {
+  for (const id of ids) {
+    const p = partById.get(id); if (!p) continue;
+    for (const mesh of p.meshes) for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material])) {
+      if (m.emissive && !m.userData.noEmissive) { m.emissive.copy(DANGER); m.emissiveIntensity = 0.45; }
+    }
+  }
+  invalidate();
+}
+function startAddonDrag(d) {
+  if (state.mode !== 'truck') return;
+  const pill = $('ad-drop');
+  pill.hidden = false;
+  const opt = AD.option(d.slot, d.id);
+  const removed = d.id === 'none' || d.id === 'off';
+  pill.querySelector('b').textContent = removed ? `Remove the ${AD.slot(d.slot).label.toLowerCase()}` : opt.name;
+  pill.querySelector('span').textContent = 'Drag onto the truck';
+  const key = `${d.slot}:${d.id}`;
+  if (ghostKey !== key) { clearGhost(); ghost = buildGhost(d.slot, d.id); ghostKey = key; if (ghost) { ghost.visible = false; modelRoot.add(ghost); } }
+}
+function endAddonDrag() {
+  $('ad-drop').hidden = true;
+  viewportEl.classList.remove('ad-over');
+  clearGhost();
+  refreshMaterials(false);
+}
+const isAddonDrag = (e) => [...(e.dataTransfer?.types || [])].includes('application/x-sbi-addon') || !!dragAddon;
+function ghostScreen() {
+  // where the piece lands, on screen, to tell "over its mount" from "anywhere on the truck"
+  const b = ghost ? new THREE.Box3().setFromObject(ghost) : null;
+  const pid = dragAddon && ADDON_PART[dragAddon.slot] && ADDON_PART[dragAddon.slot][state.addons[dragAddon.slot]];
+  const p = pid && partById.get(pid);
+  const box = b && !b.isEmpty() ? b : p ? new THREE.Box3().setFromObject(p.group) : null;
+  if (!box || box.isEmpty()) return null;
+  const v = box.getCenter(new THREE.Vector3()).project(camera);
+  const r = viewportEl.getBoundingClientRect();
+  return { x: r.left + (v.x * 0.5 + 0.5) * r.width, y: r.top + (-v.y * 0.5 + 0.5) * r.height };
+}
+viewportEl.addEventListener('dragover', (e) => {
+  if (!isAddonDrag(e) || state.mode !== 'truck') return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+  if (!viewportEl.classList.contains('ad-over')) {
+    viewportEl.classList.add('ad-over');
+    if (ghost) ghost.visible = true;
+    if (dragAddon) tintRemoved(dropRemoves(dragAddon));
+  }
+  const sp = ghostScreen();
+  const near = !!sp && Math.hypot(e.clientX - sp.x, e.clientY - sp.y) < Math.max(140, viewportEl.clientWidth * 0.14);
+  if (near !== ghostNear || !ghost || ghost.userData.ghostMat.opacity === 0.4) {
+    ghostNear = near;
+    if (ghost) { ghost.userData.ghostMat.opacity = near ? 0.62 : 0.32; ghost.userData.ghostMat.emissiveIntensity = near ? 0.55 : 0.3; }
+    $('ad-drop').classList.toggle('near', near);
+    $('ad-drop').querySelector('span').textContent = near ? 'Release to fit it here' : 'Release anywhere on the truck to fit it';
+    invalidate();
+  }
+});
+viewportEl.addEventListener('dragleave', (e) => {
+  if (!dragAddon || viewportEl.contains(e.relatedTarget)) return;
+  viewportEl.classList.remove('ad-over');
+  if (ghost) ghost.visible = false;
+  refreshMaterials(false);
+  $('ad-drop').querySelector('span').textContent = 'Drag onto the truck';
+  $('ad-drop').classList.remove('near');
+});
+viewportEl.addEventListener('drop', (e) => {
+  if (!isAddonDrag(e)) return;
+  e.preventDefault();
+  let d = dragAddon;
+  if (!d) { const raw = e.dataTransfer.getData('application/x-sbi-addon') || ''; const [slot, id] = raw.split(':'); if (AD.option(slot, id)) d = { slot, id }; }
+  endAddonDrag();
+  dragAddon = null;
+  if (d) setAddon(d.slot, d.id, { fromDrop: true });
+});
+
+// ---- AR: the ready-made file is the standard truck ------------------------------------
+window.__addonsStandard = () => AD.isDefault(state.addons);
+
+window.__ad = { AD, setAddon, setCraneWork, resetAddons, get craneCur() { return craneCur; }, addonSummary, buildGhost, dropRemoves };
+
+window.__addonsShare = () => (AD.isDefault(state.addons) ? undefined : AD.encode(state.addons));
+window.__addonsFromShare = (o) => {
+  const next = (typeof o.ad === 'string' && AD.decode(o.ad)) || { ...AD.DEFAULTS };
+  const work = !!o.cw && next.crane !== 'none';
+  const same = AD.SLOTS.every((sl) => next[sl.id] === state.addons[sl.id]);
+  state.addons = next; state.craneWork = work; craneCur = work ? 1 : 0;
+  persist();
+  if (!same && state.mode === 'truck' && truckAsset) rebuild();
+  else { applyAnimatedState(); syncAddonUI(); }
+};
 
 // ---------------------------------------------------------------------
 // Start up
