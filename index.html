@@ -9321,16 +9321,13 @@ function syncOrderPieces() {
   const recs = [];
   for (const [pid, w] of want) for (const side of w.sides) {
     let r = state.placed.find((q) => q.from === pid && (!two(w) || q.side === side));
+    if (!r) { r = state.placed.find((q) => !q.from && q.piece === w.piece && !recs.includes(q)); if (r) { r.from = pid; r.side = side; r.name = w.p.name; changed = true; } }
     if (!r) { r = { id: newPlacedId(w.piece), piece: w.piece, name: two(w) ? `${w.p.name}, ${side === 'RS' ? 'roadside' : 'curbside'}` : w.p.name, from: pid, side, pos: [0, 0, 0], rot: 0 }; state.placed.push(r); changed = true; }
     if (r.side !== side) { r.side = side; r.moved = false; changed = true; }
     recs.push(r);
   }
   // home them once they all exist, since some sit on others
-  if (state.mode !== 'imported') for (const r of recs) {
-    if (r.moved) continue;
-    const h = gearHome(r.piece, r.side);
-    if (r.pos.some((v, i) => Math.abs(v - h.pos[i]) > 1e-3) || r.rot !== h.rot) { r.pos = h.pos; r.rot = h.rot; changed = true; }
-  }
+  if (homeOrderPieces(recs)) changed = true;
   return changed;
 }
 window.__syncOrderPieces = syncOrderPieces;
@@ -9610,6 +9607,149 @@ function gearHome(piece, side) {
   if (A.zc) p[2] += A.zc;
   return { pos: p.map((v) => Math.round(v * 1000) / 1000), rot: h.r || 0 };
 }
+// ---- usual spots: where each piece goes on a service truck, and what is already there
+const _boxCache = new Map();
+function pieceLocalBox(kind) {
+  const key = `${kind}|${state.mode}|${JSON.stringify(AD.gearSpec(kind) ? AD.gearParams(gearAnchors()) : 0)}`;
+  if (_boxCache.has(key)) return _boxCache.get(key);
+  const obj = pieceObject(kind);
+  const b = obj ? new THREE.Box3().setFromObject(obj) : null;
+  if (obj && kind !== 'crane') obj.traverse((m) => { if (m.isMesh && m.geometry) m.geometry.dispose(); });
+  _boxCache.set(key, b);
+  return b;
+}
+const _corners = [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector3());
+function boxAt(kind, pos, rot) {
+  const b = pieceLocalBox(kind);
+  if (!b || b.isEmpty()) return null;
+  const k = unitK(), out = new THREE.Box3();
+  _corners.forEach((c, i) => { c.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).multiplyScalar(k).applyAxisAngle(_yAxis, rot || 0).add(V(...pos)); out.expandByPoint(c); });
+  return out;
+}
+function recBox(r) {
+  if (r.piece === 'file') { const p = partById.get(r.id); return p ? new THREE.Box3().setFromObject(p.group) : null; }
+  return boxAt(r.piece, r.pos, r.rot);
+}
+// pieces already on the model that a new one must not run into: placed pieces and the crane
+function obstacles(skip) {
+  const list = [];
+  for (const r of state.placed) {
+    if (skip && skip(r)) continue;
+    if (r.from && (!orderDrives() || state.mode === 'imported')) continue;
+    const b = recBox(r); if (b) list.push({ b, name: r.name || (PIECE[r.piece] || {}).name || r.piece });
+  }
+  // the crane mesh by mesh, so a piece can sit beside its boom
+  for (const id of ['CRANE', 'OUTRIGGER']) { const p = partById.get(id); if (p && isPartVisible(p)) p.group.traverse((m) => { if (m.isMesh) list.push({ b: new THREE.Box3().setFromObject(m), name: p.meta.name, crane: true }); }); }
+  return list;
+}
+function clashWith(kind, spot, obs) {
+  const b = boxAt(kind, spot.pos, spot.rot);
+  if (!b) return null;
+  b.expandByScalar(-0.35 * unitK());
+  const o = obs.find((x) => !(x.crane && kind === 'headache') && x.b.intersectsBox(b));
+  return o ? o.name : null;
+}
+// highest surface straight down at (x, z) on the model, not counting placed pieces
+const _ray = new THREE.Raycaster();
+function surfaceY(x, z) {
+  const objs = parts.filter((p) => !p.placed && isPartVisible(p)).map((p) => p.group);
+  _ray.set(V(x, 2000, z), V(0, -1, 0));
+  const hit = _ray.intersectObjects(objs, true)[0];
+  return hit ? hit.point.y : null;
+}
+// the top of the cab roof (or a rack over it): the highest point ahead of the body on the centreline
+function roofSpot(A) {
+  const pts = [];
+  for (let dx = 4; dx <= 110; dx += 2) { const x = A.xF - dx * A.k, y = surfaceY(x, A.zc || 0); pts.push({ x, y }); }
+  let bi = -1;
+  pts.forEach((p, i) => { if (p.y != null && (bi < 0 || p.y > pts[bi].y + 0.2)) bi = i; });
+  if (bi < 0) return null;
+  // the middle of the flat top around the highest point
+  const top = pts[bi].y, near = (p) => p.y != null && p.y >= top - 1.5 * A.k;
+  let a = bi, b = bi;
+  while (a > 0 && near(pts[a - 1])) a--;
+  while (b < pts.length - 1 && near(pts[b + 1])) b++;
+  const x = (pts[a].x + pts[b].x) / 2;
+  return { x, y: surfaceY(x, A.zc || 0) ?? top };
+}
+const _round = (p) => p.map((v) => Math.round(v * 1000) / 1000);
+// the spots to try, the usual one first
+function usualSpots(kind, side) {
+  const A = gearAnchors(), k = A.k, zc = A.zc || 0, out = [];
+  const add = (p, rot = 0, label = '') => out.push({ pos: _round(p), rot, label });
+  const mirror = (sp) => out.slice().forEach((s) => { if (Math.abs(s.pos[2] - zc) > 0.5 && !side) add([s.pos[0], s.pos[1], 2 * zc - s.pos[2]], s.rot ? -s.rot : 0, 'the other side'); });
+  if (kind === 'ladder' && !A.rack && !state.placed.some((r) => r.piece === 'siderack')) return out;
+  if (AD.gearSpec(kind)) { const h = gearHome(kind, side); add(h.pos, h.rot); mirror(); return out; }
+  if (kind === 'crane') return out;
+  if (kind === 'topbox') {
+    const zm = (A.zi + A.zo) / 2;
+    add([A.xF + 30 * k, A.top, -zm + zc]); add([A.xF + 30 * k, A.top, zm + zc], 0, 'the other side');
+    add([A.xR - 30 * k, A.top, -zm + zc], 0, 'the rear of the compartment top'); add([A.xR - 30 * k, A.top, zm + zc], 0, 'the rear of the other side');
+    return out;
+  }
+  if (kind === 'crossover') { add([A.xF + 16.5 * k, A.top + 4 * k, zc]); return out; }
+  const head = state.placed.find((r) => r.piece === 'headache');
+  const hb = head && recBox(head);
+  const roof = roofSpot(A);
+  if (kind === 'lightbar') {
+    if (roof) add([roof.x, roof.y, zc], Math.PI / 2, 'the cab roof');
+    if (hb) add([(hb.min.x + hb.max.x) / 2, hb.max.y, zc], Math.PI / 2, 'the headache rack');
+    return out;
+  }
+  if (kind === 'beacon') {
+    if (hb) add([(hb.min.x + hb.max.x) / 2, hb.max.y, zc + 20 * k], 0, 'the headache rack');
+    // on the roof: the middle first, then behind or in front of a light bar, then out toward the sides
+    if (roof) for (const [dx, dz] of [[0, 0], [10, 0], [-10, 0], [10, 14], [10, -14], [0, 14], [0, -14]]) {
+      const x = roof.x + dx * k, z = zc + dz * k, y = surfaceY(x, z);
+      if (y != null && Math.abs(y - roof.y) < 4 * k) add([x, y, z], 0, 'the cab roof');
+    }
+    return out;
+  }
+  return out;
+}
+// first usual spot that is free; when none is, the piece in the way
+function freeSpot(kind, side, obs) {
+  const spots = usualSpots(kind, side);
+  let blocker = null;
+  for (const sp of spots) { const c = clashWith(kind, sp, obs); if (!c) return { spot: sp, first: sp === spots[0] }; blocker = blocker || c; }
+  return { spot: null, blocker, any: spots.length > 0 };
+}
+// ordered pieces nobody moved go to their usual spot, one after another, so each sees the ones before it
+function homeOrderPieces(recs) {
+  if (state.mode === 'imported') return false;
+  const done = new Set(recs.filter((r) => r.moved).map((r) => r.id));
+  let changed = false;
+  for (const r of recs) {
+    if (r.moved) continue;
+    const obs = obstacles((q) => q === r || (recs.includes(q) && !done.has(q.id)));
+    const f = AD.gearSpec(r.piece) ? freeSpot(r.piece, r.side, obs) : { spot: null };
+    const sp = f.spot || (AD.gearSpec(r.piece) ? (() => { const h = gearHome(r.piece, r.side); return { pos: h.pos, rot: h.rot }; })() : null);
+    if (sp && (r.pos.some((v, i) => Math.abs(v - sp.pos[i]) > 1e-3) || r.rot !== sp.rot)) { r.pos = sp.pos; r.rot = sp.rot; changed = true; }
+    done.add(r.id);
+  }
+  return changed;
+}
+// a piece picked in Build goes straight to its usual spot; by hand only when asked, or when there is no room
+let placeByHand = false;
+function autoPlace(kind) {
+  if (kind === 'crane') { setAddon('crane', 'e32'); return true; }
+  if (placeByHand) { startPlacing(kind); return true; }
+  cancelPlacing();
+  const f = freeSpot(kind, '', obstacles());
+  const name = PIECE[kind].name;
+  if (!f.spot) {
+    startPlacing(kind);
+    toast(f.any ? `No room for the ${name} at its usual spots: the ${f.blocker} is there. Click where you want it.` : kind === 'ladder' ? 'The ladder rides on a ladder rack or a side rack, so add one first, or click where you want the ladder.' : `Click where the ${name} goes.`);
+    return false;
+  }
+  const id = newPlacedId(kind);
+  state.placed.push({ id, piece: kind, name, pos: f.spot.pos, rot: f.spot.rot });
+  persist();
+  rebuild({ keepSelection: true });
+  selectPart(id);
+  toast(`${name} is on${f.spot.label ? ` ${f.spot.label}` : ' at its usual spot'}${f.first ? '' : ', since its usual spot is taken'}. Drag the arrows to move it, or switch to Turn.`);
+  return true;
+}
 window.__receiverTaken = () => state.mode === 'truck' && state.placed.some((r) => (r.piece === 'vise' || r.piece === 'ballmount') && (!r.from || orderDrives()));
 const PIECE = Object.fromEntries(PIECES.map((p) => [p.id, p]));
 const fileModels = new Map(); // id -> THREE.Object3D, this session only
@@ -9687,10 +9827,10 @@ function placedMeta(pl) {
 window.__placedBuild = () => {
   _truckBox = null;
   const drives = orderDrives();
+  if (drives) homeOrderPieces(state.placed.filter((r) => r.from));
   for (const pl of state.placed) {
     if (partById.has(pl.id)) continue;
     if (pl.from && (!drives || state.mode === 'imported')) continue;
-    if (pl.from && !pl.moved && AD.gearSpec(pl.piece)) { const h = gearHome(pl.piece, pl.side); pl.pos = h.pos; pl.rot = h.rot; }
     const obj = pieceObject(pl.piece, pl.file);
     if (!obj) continue;
     const holder = new THREE.Group(); holder.add(obj); holder.scale.setScalar(unitK());
@@ -9714,7 +9854,7 @@ function poseFromRecord(part) {
 }
 function recordFromPose(part) {
   const pl = part.placed;
-  if (pl.from) pl.moved = true;
+  pl.moved = true;
   pl.rot = part.group.rotation.y;
   part.basePos.copy(part.group.position);
   const off = part.placedCenter.clone().applyAxisAngle(_yAxis, pl.rot);
@@ -9898,7 +10038,7 @@ window.__placedDetails = (p) => {
 function setPlacedField(k, val) {
   const p = state.selected && partById.get(state.selected);
   if (!p || !p.placed || !Number.isFinite(val)) return;
-  if (p.placed.from) p.placed.moved = true;
+  p.placed.moved = true;
   const d = datum();
   const cur = d.toInches(V(...p.placed.pos));
   if (k === 'rot') p.placed.rot = THREE.MathUtils.degToRad(val);
@@ -9913,7 +10053,7 @@ function setPlacedField(k, val) {
 function turnSelected(deg) {
   const p = state.selected && partById.get(state.selected);
   if (!p || !p.placed) return false;
-  if (p.placed.from) p.placed.moved = true;
+  p.placed.moved = true;
   p.placed.rot = (p.placed.rot || 0) + THREE.MathUtils.degToRad(deg);
   poseFromRecord(p); persist(); fillPlacedFields(p); invalidate();
   return true;
@@ -9952,7 +10092,7 @@ const placeOpen = new Set();
 window.__placeSection = () => {
   const fileIn = el('input', { type: 'file', accept: '.glb,model/gltf-binary', hidden: true, id: 'piece-file' });
   fileIn.addEventListener('change', () => { const f = fileIn.files[0]; fileIn.value = ''; if (f) openPieceFile(f); });
-  const btn = (p) => el('button', { type: 'button', class: 'pl-piece', 'data-piece': p.id, title: p.desc, onclick: () => (p.id === 'file' ? fileIn.click() : startPlacing(p.id)) }, icon(p.icon), el('span', { text: p.short }));
+  const btn = (p) => el('button', { type: 'button', class: 'pl-piece', 'data-piece': p.id, title: p.desc, onclick: () => (p.id === 'file' ? fileIn.click() : autoPlace(p.id)) }, icon(p.icon), el('span', { text: p.short }));
   const grid = el('div', { class: 'pl-groups' }, ...PLACE_GROUPS.map(([label, ids], i) => {
     const list = ids.map((id) => PIECE[id]).filter(Boolean);
     const d = el('details', { class: 'ord-cat pl-group' }, el('summary', {}, el('span', { text: label }), el('span', { class: 'tab-badge', text: String(list.length) })), el('div', { class: 'pl-pieces' }, ...list.map(btn)));
@@ -9961,9 +10101,12 @@ window.__placeSection = () => {
     return d;
   }));
   const n = state.placed.length;
+  const hc = el('input', { type: 'checkbox', id: 'chk-place-hand' }); hc.checked = placeByHand;
+  hc.addEventListener('change', () => { placeByHand = hc.checked; renderBuild(); });
+  const hand = el('label', { class: 'opt pl-hand', for: 'chk-place-hand', style: 'grid-template-columns:20px 1fr' }, hc, el('div', {}, el('b', { text: 'Pick the spot myself' }), el('span', { text: 'Click on the model where each new piece goes' })));
   return el('div', { class: 'section', id: 'place-section' },
-    el('span', { class: 'lbl', text: 'Place pieces' }), grid, fileIn,
-    el('p', { class: 'note', style: 'margin:0', text: `Pick a piece, then click the spot on the model. It sits upright on whatever it lands on, so you can stack pieces too. Click a placed piece to move, turn or delete it.${n ? ` ${n} placed.` : ''}${fileModels.size || state.placed.some((p) => p.piece === 'file') ? ' Pieces from your own files last until you reload.' : ''}` }));
+    el('span', { class: 'lbl', text: 'Place pieces' }), grid, fileIn, hand,
+    el('p', { class: 'note', style: 'margin:0', text: `${placeByHand ? 'Pick a piece, then click the spot on the model. It sits upright on whatever it lands on, so you can stack pieces too.' : 'Pick a piece and it goes where service trucks usually carry it, around what is already there.'} Click a placed piece to move, turn or delete it.${n ? ` ${n} placed.` : ''}${fileModels.size || state.placed.some((p) => p.piece === 'file') ? ' Pieces from your own files last until you reload.' : ''}` }));
 };
 
 // ---- canvas, keys and gizmo housekeeping --------------------------------
@@ -10018,7 +10161,7 @@ window.__orderFacts = () => {
   const r = orderLines();
   return ['Order', `${bodyShort(b)}, ${fmtMoney(r.price)} list`];
 };
-window.__order = { get CAT() { return CAT; }, parseCSV, toCSV, buildCatalog, pickBody, pickOption, orderLines, autoLines, optionFit, bodyFitReasons, normalizeOrder, renderOrder, buildSheetHtml, buildSheetData, buildSheetCSV, openBuildSheet, startPlacing, dropAt, cancelPlacing, get placing() { return placing; }, get tc() { return tc; }, setGizmoMode, setPlacedField, turnSelected, deleteSelectedPiece, datum, placedRows, applyOrderTo3D, loadCatalogFile, resetCatalog, openPieceFile, fileModels };
+window.__order = { get CAT() { return CAT; }, autoPlace, usualSpots, freeSpot, obstacles, setPlaceByHand: (v) => { placeByHand = v; }, parseCSV, toCSV, buildCatalog, pickBody, pickOption, orderLines, autoLines, optionFit, bodyFitReasons, normalizeOrder, renderOrder, buildSheetHtml, buildSheetData, buildSheetCSV, openBuildSheet, startPlacing, dropAt, cancelPlacing, get placing() { return placing; }, get tc() { return tc; }, setGizmoMode, setPlacedField, turnSelected, deleteSelectedPiece, datum, placedRows, applyOrderTo3D, loadCatalogFile, resetCatalog, openPieceFile, fileModels };
 renderOrder();
 loadSiteCatalog();
 
