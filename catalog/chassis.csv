@@ -1,0 +1,23 @@
+chassis_id,make,model,cab_style,rear_wheels,ca,flags,notes
+FORD-F350-PBR-56,Ford,F-350 Super Duty,"Pickup, box removed",SRW,56,pbr,2017 and newer pickup with the box removed.
+FORD-F350-CC-SRW-60,Ford,F-350 Super Duty,Cab chassis,SRW,60,,
+FORD-F350-CC-DRW-60,Ford,F-350 Super Duty,Cab chassis,DRW,60,,
+FORD-F350-CC-DRW-84,Ford,F-350 Super Duty,Cab chassis,DRW,84,,
+FORD-450-CC-DRW-60,Ford,F-450 Super Duty,Cab chassis,DRW,60,,
+FORD-450-CC-DRW-84,Ford,F-450 Super Duty,Cab chassis,DRW,84,,
+FORD-550-CC-DRW-60,Ford,F-550 Super Duty,Cab chassis,DRW,60,,
+FORD-550-CC-DRW-84,Ford,F-550 Super Duty,Cab chassis,DRW,84,,
+GM-3500HD-PBR-56,GM,Silverado / Sierra 3500HD,"Pickup, box removed",SRW,56,pbr,
+GM-3500HD-CC-SRW-60,GM,Silverado / Sierra 3500HD,Cab chassis,SRW,60,,
+GM-3500HD-CC-DRW-60,GM,Silverado / Sierra 3500HD,Cab chassis,DRW,60,,
+GM-3500HD-CC-DRW-84,GM,Silverado / Sierra 3500HD,Cab chassis,DRW,84,,
+GM-4500HD-CC-DRW-60,GM,Silverado 4500HD / 5500HD,Cab chassis,DRW,60,supp,2019 and newer: order the chassis with RPO NPR or N12.
+GM-4500HD-CC-DRW-84,GM,Silverado 4500HD / 5500HD,Cab chassis,DRW,84,supp,2019 and newer: order the chassis with RPO NPR or N12.
+RAM-3500-PBR-56,RAM,3500,"Pickup, box removed",SRW,56,pbr,"The 56"" gas SRW chassis has a front fuel fill location."
+RAM-3500-CC-SRW-60,RAM,3500,Cab chassis,SRW,60,,"The 60"" gas SRW chassis has a front fuel fill location."
+RAM-3500-CC-DRW-60,RAM,3500,Cab chassis,DRW,60,,
+RAM-3500-CC-DRW-84,RAM,3500,Cab chassis,DRW,84,,
+RAM-4500-CC-DRW-60,RAM,4500 / 5500,Cab chassis,DRW,60,,
+RAM-4500-CC-DRW-84,RAM,4500 / 5500,Cab chassis,DRW,84,,
+INTL-CV-DRW-60,International,CV Series,Cab chassis,DRW,60,supp,2019 and newer: order the chassis with RPO NPR or N12.
+INTL-CV-DRW-84,International,CV Series,Cab chassis,DRW,84,supp,2019 and newer: order the chassis with RPO NPR or N12.

@@ -9,6 +9,335 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script type="text/csv" id="cat-parts">
+part_id,manufacturer,category,family,display_name,series,body_fit,material_fit,chassis_make,ca,weight_lbs,base_price,price_basis,qty_max,side,mount_point,choose_one,requires,excludes,adds,required_when,model,glb_model_path,source_page,notes
+SLS098SRW1FA021201,Reading,Service bodies,BODY,"SL steel service body, 98"" single rear wheel, 40"" high",SL,98SW,,Ford;GM;RAM,56,1054,5659.50,list,,,BODY,,,,,,size:98SW,,SB-1,"Old part no. SS098S21211. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+SLS108DRW1FA021301,Reading,Service bodies,BODY,"SL steel service body, 108"" dual rear wheel, 40"" high",SL,108DW,,Ford;GM;RAM;International,60,1259,6469.50,list,,,BODY,,,,,,size:108DW,,SB-1,"Old part no. SS108D21311. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+SLS132DRW1FA021401,Reading,Service bodies,BODY,"SL steel service body, 132"" dual rear wheel, 40"" high",SL,132DW,,Ford;GM;RAM;International,84,1510,8100.00,list,,,BODY,,,,,,size:132DW,,SB-1,"Old part no. SS132D21411. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+CLS098SRW1FA011201,Reading,Service bodies,BODY,"Classic II steel service body, 98"" single rear wheel, 40"" high",CL,98SW,,Ford;GM;RAM,56,1046,6933.00,list,,,BODY,,,,,,size:98SW,,SB-1,"Old part no. CS098S11221. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+CLS108SRW1FA011301,Reading,Service bodies,BODY,"Classic II steel service body, 108"" single rear wheel, 40"" high",CL,108SW,,Ford;RAM,60,1158,7303.50,list,,,BODY,,,,,,size:108SW,,SB-1,"Old part no. CS108S11321. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+CLS108DRW1FA011302,Reading,Service bodies,BODY,"Classic II steel service body, 108"" dual rear wheel, 40"" high",CL,108DW,,Ford;GM;RAM;International,60,1251,7698.00,list,,,BODY,,,,,,size:108DW,,SB-1,"Old part no. CS108D11312. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+CLS132DRW1FA011401,Reading,Service bodies,BODY,"Classic II steel service body, 132"" dual rear wheel, 40"" high",CL,132DW,,Ford;GM;RAM;International,84,1502,9789.00,list,,,BODY,,,,,,size:132DW,,SB-1,"Old part no. CS132D11411. Price is the Ready Now list price on page SB-1. The configurable base price table on SB-2 is blank in this copy of the list, so check the configured price with Reading."
+AL-78SW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (78"" SW)",CL,78SW,,,,-384,1266.00,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels.
+AL-82SW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (82"" SW)",CL,82SW,,,,-447,1266.00,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels. 2017 and newer Ford only.
+AL-98SW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (98"" SW)",CL,98SW,,,,-446,1395.00,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels.
+AL-98DW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (98"" DW)",CL,98DW,,,,-492,1810.50,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels.
+AL-108SW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (108"" SW)",CL,108SW,,,,-500,2793.00,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels.
+AL-108DW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (108"" DW)",CL,108DW,,,,-521,3732.00,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels.
+AL-132DW,Reading,Body construction,ALUMINUM,"All-aluminum body construction (132"" DW)",CL,132DW,,,,-609,4051.50,installed,,,BODY,,,,,,body:aluminum,,SB-3,Includes the spring mount kit. 98 DW bodies get a black rubber fenderette on both wheelhouse panels.
+FT-UPG-78,Reading,Body construction,FLOOR,"Cargo floor upgrade, 12 ga. to 10 ga.",CL,78SW,,,,31,142.50,installed,,,FLOOR,,,,,,,,SB-11,
+FT-UPG-82,Reading,Body construction,FLOOR,"Cargo floor upgrade, 12 ga. to 10 ga.",CL,82SW,,,,32,142.50,installed,,,FLOOR,,,,,,,,SB-11,
+FT-UPG-98,Reading,Body construction,FLOOR,"Cargo floor upgrade, 12 ga. to 10 ga.",CL,98SW;98DW,,,,40,165.00,installed,,,FLOOR,,,,,,,,SB-11,
+FT-UPG-108,Reading,Body construction,FLOOR,"Cargo floor upgrade, 12 ga. to 10 ga.",CL,108SW;108DW,,,,45,183.00,installed,,,FLOOR,,,,,,,,SB-11,
+FT-UPG-132,Reading,Body construction,FLOOR,"Cargo floor upgrade, 12 ga. to 10 ga.",CL,132DW,,,,55,204.00,installed,,,FLOOR,,,,,,,,SB-11,
+B-78-SW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,78SW,,,,1,342.00,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+B-82-SW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,82SW,,,,1,342.00,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+B-98-SW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,98SW,,,,1,361.50,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+B-98-DW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,98DW,,,,2,396.00,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+B-108-SW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,108SW,,,,4,405.00,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+B-108-DW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,108DW,,,,5,441.00,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+B-132-DW,Reading,Compartments and storage,B-SIDE,"""B""-side curbside layout: long horizontal and short rear vertical compartments",CL,132DW,,,,5,520.50,installed,,,CS-SIDE,,,,,,body:bside,,SB-4,
+THRU 78-132,Reading,Compartments and storage,THRU,"Thru compartment across the front of the body, open both sides",CL,,,,,,1059.00,installed,,,THRU-FRONT,THRU,,,,,,,SB-8,Removes the standard shelves in the front compartment. Floor extends into the compartments.
+THRU-CS-78-132,Reading,Compartments and storage,THRU,Thru compartment from curbside to the back of the roadside compartment,CL,,,,,,1059.00,installed,,,THRU-FRONT,THRU,,,,,,,SB-8,Removes the standard shelves in the front compartment. Floor extends into the compartments.
+THRU-RS-78-132,Reading,Compartments and storage,THRU,Thru compartment from roadside to the back of the curbside compartment,CL,,,,,,1059.00,installed,,,THRU-FRONT,THRU,,,,,,,SB-8,Removes the standard shelves in the front compartment. Floor extends into the compartments.
+TC-CS-98-132,Reading,Compartments and storage,TANK-COMP,"Tank compartment, curbside front: 64"" high, vented, hose hook",CL,98SW;98DW;108SW;108DW;132DW,steel,,,,1383.00,installed,,,CS-FRONT-VERT,FRONT-HIGH-CS,,LATCH-MATIC;LM-LED;LED-FLEX;LED-DOME;C2-60,,,,,SB-12,"Vent locations may not suit every gas. Not for use with Latch-Matic, LED strip or dome lights."
+ALTC-CS-98-132,Reading,Compartments and storage,TANK-COMP,"Tank compartment, curbside front: 64"" high, vented, hose hook",CL,98SW;98DW;108SW;108DW;132DW,aluminum,,,,1665.00,installed,,,CS-FRONT-VERT,FRONT-HIGH-CS,,LATCH-MATIC;LM-LED;LED-FLEX;LED-DOME;C2-60,,,,,SB-12,"Vent locations may not suit every gas. Not for use with Latch-Matic, LED strip or dome lights."
+TC-RS-98-132,Reading,Compartments and storage,TANK-COMP-RS,"Tank compartment, roadside front: 64"" high, vented, hose hook",CL,98SW;98DW;108SW;108DW;132DW,steel,,,,1383.00,installed,,,RS-FRONT-VERT,FRONT-HIGH-RS,,LATCH-MATIC;LM-LED;LED-FLEX;LED-DOME;C2-60,,,,,SB-12,"Vent locations may not suit every gas. Not for use with Latch-Matic, LED strip or dome lights."
+ALTC-RS-98-132,Reading,Compartments and storage,TANK-COMP-RS,"Tank compartment, roadside front: 64"" high, vented, hose hook",CL,98SW;98DW;108SW;108DW;132DW,aluminum,,,,1665.00,installed,,,RS-FRONT-VERT,FRONT-HIGH-RS,,LATCH-MATIC;LM-LED;LED-FLEX;LED-DOME;C2-60,,,,,SB-12,"Vent locations may not suit every gas. Not for use with Latch-Matic, LED strip or dome lights."
+HC-CS-98-132,Reading,Compartments and storage,HIGH-COMP-CS,"High compartment, curbside front: 24"" taller, standard shelves kept",CL,98SW;98DW;108SW;108DW;132DW,steel,,,,747.00,installed,,,CS-FRONT-VERT,FRONT-HIGH-CS,,,,,,,SB-12,
+ALHC-CS-98-132,Reading,Compartments and storage,HIGH-COMP-CS,"High compartment, curbside front: 24"" taller, standard shelves kept",CL,98SW;98DW;108SW;108DW;132DW,aluminum,,,,900.00,installed,,,CS-FRONT-VERT,FRONT-HIGH-CS,,,,,,,SB-12,
+HC-RS-98-132,Reading,Compartments and storage,HIGH-COMP-RS,"High compartment, roadside front: 24"" taller, standard shelves kept",CL,98SW;98DW;108SW;108DW;132DW,steel,,,,747.00,installed,,,RS-FRONT-VERT,FRONT-HIGH-RS,,,,,,,SB-12,
+ALHC-RS-98-132,Reading,Compartments and storage,HIGH-COMP-RS,"High compartment, roadside front: 24"" taller, standard shelves kept",CL,98SW;98DW;108SW;108DW;132DW,aluminum,,,,900.00,installed,,,RS-FRONT-VERT,FRONT-HIGH-RS,,,,,,,SB-12,
+33906173,Reading,Compartments and storage,SPACEMAKER-BOX,"Bolt-on Spacemaker box, steel, white",SL,98SW;98DW,,,,115,889.50,"shipped loose, each",2,both,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Bolts on top of a side compartment. Not installed at Reading. Order 2 for both sides.
+33906178,Reading,Compartments and storage,SPACEMAKER-BOX,"Bolt-on Spacemaker box, aluminum, white",SL,98SW;98DW,,,,88,963.00,"shipped loose, each",2,both,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Bolts on top of a side compartment. Not installed at Reading. Order 2 for both sides.
+33906377,Reading,Compartments and storage,SPACEMAKER-BOX,"Bolt-on Spacemaker box, steel, white",SL,108SW;108DW,,,,158,945.00,"shipped loose, each",2,both,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Bolts on top of a side compartment. Not installed at Reading. Order 2 for both sides.
+33906378,Reading,Compartments and storage,SPACEMAKER-BOX,"Bolt-on Spacemaker box, aluminum, white",SL,108SW;108DW,,,,117,1036.50,"shipped loose, each",2,both,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Bolts on top of a side compartment. Not installed at Reading. Order 2 for both sides.
+SML-BA-78-SW,Reading,Compartments and storage,SPACEMAKER-BRIGHT,"Spacemaker lids, bright aluminum, both sides",CL,78SW,,,,-62,1134.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox;body:lids,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-BA-82-SW,Reading,Compartments and storage,SPACEMAKER-BRIGHT,"Spacemaker lids, bright aluminum, both sides",CL,82SW,,,,-63,1134.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox;body:lids,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-BA-98-SW,Reading,Compartments and storage,SPACEMAKER-BRIGHT,"Spacemaker lids, bright aluminum, both sides",SL;CL,98SW,,,,-77,1365.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox;body:lids,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-BA-108-DW,Reading,Compartments and storage,SPACEMAKER-BRIGHT,"Spacemaker lids, bright aluminum, both sides",SL;CL,108DW,,,,-108,1681.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox;body:lids,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-BA-132-DW,Reading,Compartments and storage,SPACEMAKER-BRIGHT,"Spacemaker lids, bright aluminum, both sides",SL;CL,132DW,,,,-133,3036.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox;body:lids,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-78-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",CL,78SW,steel,,,110,916.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL78-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,78SW,aluminum,,,48,1075.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-82-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",CL,82SW,steel,,,115,916.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL82-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,82SW,aluminum,,,52,1075.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-98-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",SL;CL,98SW,,,,136,1180.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL98-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,98SW,aluminum,,,57,1308.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-98-DW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",CL,98DW,steel,,,172,1140.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL98-DW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,98DW,aluminum,,,73,1308.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-108-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",CL,108SW,steel,,,150,1449.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL108-SW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,108SW,aluminum,,,63,1626.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-108-DW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",SL;CL,108DW,,,,186,1500.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL108-DW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,108DW,aluminum,,,83,1626.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-132-DW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, steel, both sides",SL;CL,132DW,,,,234,2844.00,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+SML-AL132-DW,Reading,Compartments and storage,SPACEMAKER-LIDS,"Spacemaker lids, powder coated aluminum, both sides",CL,132DW,aluminum,,,104,2977.50,installed,,,TOP-BOTH,TOP-STORAGE,,,,,body:topbox,,SB-3,Flip-up Spacemaker compartments built into the top of the side compartments.
+EGNL-V1-40-98SW,Reading,Compartments and storage,DRAWERS-FRONT,"Ergo Glide-N-Lock aluminum drawer unit, front vertical compartment",CL,98SW,,,,125,1512.00,installed,,choose,FRONT-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side. 98 SW: one 6"", two 3"" and one 2"" drawer."
+EGNL-V1-40-98DW,Reading,Compartments and storage,DRAWERS-FRONT,"Ergo Glide-N-Lock aluminum drawer unit, front vertical compartment",CL,98DW,,,,132,1591.50,installed,,choose,FRONT-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side. 98 DW: one 6"", two 3"" and one 2"" drawer."
+EGNL-V1-40-108SW,Reading,Compartments and storage,DRAWERS-FRONT,"Ergo Glide-N-Lock aluminum drawer unit, front vertical compartment",CL,108SW,,,,130,1572.00,installed,,choose,FRONT-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side. 108 SW: one 6"", two 3"" and one 2"" drawer."
+EGNL-V1-40-108DW,Reading,Compartments and storage,DRAWERS-FRONT,"Ergo Glide-N-Lock aluminum drawer unit, front vertical compartment",CL,108DW,,,,130,1614.00,installed,,choose,FRONT-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-V1-40-132DW,Reading,Compartments and storage,DRAWERS-FRONT,"Ergo Glide-N-Lock aluminum drawer unit, first front vertical compartment",CL,132DW,,,,130,1617.00,installed,,choose,FRONT-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-V2-40-132DW,Reading,Compartments and storage,DRAWERS-FRONT2,"Ergo Glide-N-Lock aluminum drawer unit, second front vertical compartment",CL,132DW,,,,125,1471.50,installed,,choose,FRONT-VERT2,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-R-40-98SW,Reading,Compartments and storage,DRAWERS-REAR,"Ergo Glide-N-Lock aluminum drawer unit, rear vertical compartment",CL,98SW,,,,105,1411.50,installed,,choose,REAR-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-R-40-98DW,Reading,Compartments and storage,DRAWERS-REAR,"Ergo Glide-N-Lock aluminum drawer unit, rear vertical compartment",CL,98DW,,,,120,1471.50,installed,,choose,REAR-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-R-40-108SW,Reading,Compartments and storage,DRAWERS-REAR,"Ergo Glide-N-Lock aluminum drawer unit, rear vertical compartment",CL,108SW,,,,105,1411.50,installed,,choose,REAR-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-R-40-108DW,Reading,Compartments and storage,DRAWERS-REAR,"Ergo Glide-N-Lock aluminum drawer unit, rear vertical compartment",CL,108DW,,,,125,1471.50,installed,,choose,REAR-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+EGNL-R-40-132DW,Reading,Compartments and storage,DRAWERS-REAR,"Ergo Glide-N-Lock aluminum drawer unit, rear vertical compartment",CL,132DW,,,,132,1591.50,installed,,choose,REAR-VERT,,,,,,,,SB-7,"Five pull-outs in place of the shelves: one 6"" drawer, three 3"" drawers and one 2"" drawer. Standard 40"" bodies only. Tell Reading which side."
+SPTC-BLK,Reading,Compartments and storage,SPARE-TIRE,"Spare tire carrier on the front bulkhead, black",CL,,,,,7,295.50,installed,,,FRONT-BULKHEAD,SPARE-TIRE,,,,,,,SB-13,
+SPTC-WR,Reading,Compartments and storage,SPARE-TIRE,"Spare tire carrier on the front bulkhead, white",CL,,,,,7,295.50,installed,,,FRONT-BULKHEAD,SPARE-TIRE,,,,,,,SB-13,
+ML-78A,Reading,Locks and security,MASTERLOCK,"Masterlocking, spring-loaded bolt-on, both sides",CL,78SW,,,,15,451.50,installed,,,BOTH-SIDES,,,B-SIDE,,,body:ml,,SB-4,
+ML-78AB,Reading,Locks and security,MASTERLOCK-B,"Masterlocking, spring-loaded bolt-on, both sides, for a ""B""-side body",CL,78SW,,,,15,451.50,installed,,,BOTH-SIDES,,B-SIDE,,,,body:ml,,SB-4,
+ML-82A,Reading,Locks and security,MASTERLOCK,"Masterlocking, spring-loaded bolt-on, both sides",CL,82SW,,,,15,451.50,installed,,,BOTH-SIDES,,,B-SIDE,,,body:ml,,SB-4,
+ML-82AB,Reading,Locks and security,MASTERLOCK-B,"Masterlocking, spring-loaded bolt-on, both sides, for a ""B""-side body",CL,82SW,,,,15,451.50,installed,,,BOTH-SIDES,,B-SIDE,,,,body:ml,,SB-4,
+ML-98A,Reading,Locks and security,MASTERLOCK,"Masterlocking, spring-loaded bolt-on, both sides",SL;CL,98SW;98DW,,,,15,451.50,installed,,,BOTH-SIDES,,,B-SIDE,,,body:ml,,SB-4,
+ML-98AB,Reading,Locks and security,MASTERLOCK-B,"Masterlocking, spring-loaded bolt-on, both sides, for a ""B""-side body",CL,98SW;98DW,,,,15,451.50,installed,,,BOTH-SIDES,,B-SIDE,,,,body:ml,,SB-4,
+ML-108A,Reading,Locks and security,MASTERLOCK,"Masterlocking, spring-loaded bolt-on, both sides",SL;CL,108SW;108DW,,,,15,451.50,installed,,,BOTH-SIDES,,,B-SIDE,,,body:ml,,SB-4,
+ML-108AB,Reading,Locks and security,MASTERLOCK-B,"Masterlocking, spring-loaded bolt-on, both sides, for a ""B""-side body",CL,108SW;108DW,,,,15,451.50,installed,,,BOTH-SIDES,,B-SIDE,,,,body:ml,,SB-4,
+ML-132A,Reading,Locks and security,MASTERLOCK,"Masterlocking, spring-loaded bolt-on, both sides",SL;CL,132DW,,,,16,505.50,installed,,,BOTH-SIDES,,,B-SIDE,,,body:ml,,SB-4,
+ML-132AB,Reading,Locks and security,MASTERLOCK-B,"Masterlocking, spring-loaded bolt-on, both sides, for a ""B""-side body",CL,132DW,,,,16,505.50,installed,,,BOTH-SIDES,,B-SIDE,,,,body:ml,,SB-4,
+LM-78-82,Reading,Locks and security,LATCH-MATIC,Latch-Matic electronic remote control locking,CL,78SW;82SW,,,,5,1024.50,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,,,,body:lm,,SB-4,Not for a body with a bottle rack or a vented compartment for a volatile fuel.
+LM-98-108,Reading,Locks and security,LATCH-MATIC,Latch-Matic electronic remote control locking,SL;CL,98SW;98DW;108SW;108DW,,,,5,1024.50,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,,,,body:lm,,SB-4,Not for a body with a bottle rack or a vented compartment for a volatile fuel.
+LM-132,Reading,Locks and security,LATCH-MATIC,Latch-Matic electronic remote control locking,SL;CL,132DW,,,,7,1119.00,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,,,,body:lm,,SB-4,Not for a body with a bottle rack or a vented compartment for a volatile fuel.
+LM-LED-1,Reading,Locks and security,LM-LED,Latch-Matic with LED automatic dome lights,CL,78SW;82SW;98SW;98DW;108SW;108DW,,,,8,1498.50,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,,,,body:lm,,SB-9,Not for a body with a bottle rack or a vented compartment for a volatile fuel.
+LM-LED-2,Reading,Locks and security,LM-LED,Latch-Matic with LED automatic dome lights,CL,132DW,,,,10,1821.00,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,,,,body:lm,,SB-9,Not for a body with a bottle rack or a vented compartment for a volatile fuel.
+AA-78-108,Reading,Locks and security,ALARM,Audible alarm: sounds if a locked door is forced,CL,78SW;82SW;98SW;98DW;108SW;108DW,,,,3,373.50,installed,,,BOTH-SIDES,,LATCH-MATIC|LM-LED,,,,,,SB-9,Needs Latch-Matic or Latch-Matic with LED dome lights.
+AA-132,Reading,Locks and security,ALARM,Audible alarm: sounds if a locked door is forced,CL,132DW,,,,3,418.50,installed,,,BOTH-SIDES,,LATCH-MATIC|LM-LED,,,,,,SB-9,Needs Latch-Matic or Latch-Matic with LED dome lights.
+TH-78-SW,Reading,Locks and security,T-HANDLE,T-handle locks for the whole body in place of standard locks,CL,78SW,,,,2,78.00,installed,,,BOTH-SIDES,,,,,,,,SB-5,
+TH-82-SW,Reading,Locks and security,T-HANDLE,T-handle locks for the whole body in place of standard locks,CL,82SW,,,,2,78.00,installed,,,BOTH-SIDES,,,,,,,,SB-5,
+TH-98-SW/DW,Reading,Locks and security,T-HANDLE,T-handle locks for the whole body in place of standard locks,SL;CL,CL:98SW;CL:98DW;SL:98SW,,,,2,78.00,installed,,,BOTH-SIDES,,,,,,,,SB-5,
+TH-108-SW/DW,Reading,Locks and security,T-HANDLE,T-handle locks for the whole body in place of standard locks,SL;CL,CL:108SW;CL:108DW;SL:108DW,,,,2,78.00,installed,,,BOTH-SIDES,,,,,,,,SB-5,
+TH-132-DW,Reading,Locks and security,T-HANDLE,T-handle locks for the whole body in place of standard locks,SL;CL,132DW,,,,2.5,100.50,installed,,,BOTH-SIDES,,,,,,,,SB-5,
+C2-60C-40-98SW,Reading,Locks and security,C2-60,"C2-60 package: Latch-Matic, LED dome lights, alarm, drawers and bright trim",CL,98SW,,,,,3088.50,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,ALARM;GRAVEL-GUARD;TG-EDGE;DRAWERS-FRONT,,,body:lm,,SB-7,"Latch-Matic with LED dome lights, alarm, Glide-N-Lock drawers in the curbside front compartment, floor LED dome light, bright aluminum tailgate edge cover and gravel guards (trim installed on powder coated bodies only)."
+C2-60C-40-98DW,Reading,Locks and security,C2-60,"C2-60 package: Latch-Matic, LED dome lights, alarm, drawers and bright trim",CL,98DW,,,,,3151.50,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,ALARM;GRAVEL-GUARD;TG-EDGE;DRAWERS-FRONT,,,body:lm,,SB-7,"Latch-Matic with LED dome lights, alarm, Glide-N-Lock drawers in the curbside front compartment, floor LED dome light, bright aluminum tailgate edge cover and gravel guards (trim installed on powder coated bodies only)."
+C2-60C-40-108SW,Reading,Locks and security,C2-60,"C2-60 package: Latch-Matic, LED dome lights, alarm, drawers and bright trim",CL,108SW,,,,,3147.00,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,ALARM;GRAVEL-GUARD;TG-EDGE;DRAWERS-FRONT,,,body:lm,,SB-7,"Latch-Matic with LED dome lights, alarm, Glide-N-Lock drawers in the curbside front compartment, floor LED dome light, bright aluminum tailgate edge cover and gravel guards (trim installed on powder coated bodies only)."
+C2-60C-40-108DW,Reading,Locks and security,C2-60,"C2-60 package: Latch-Matic, LED dome lights, alarm, drawers and bright trim",CL,108DW,,,,,3165.00,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,ALARM;GRAVEL-GUARD;TG-EDGE;DRAWERS-FRONT,,,body:lm,,SB-7,"Latch-Matic with LED dome lights, alarm, Glide-N-Lock drawers in the curbside front compartment, floor LED dome light, bright aluminum tailgate edge cover and gravel guards (trim installed on powder coated bodies only)."
+C2-60C-40-132DW,Reading,Locks and security,C2-60,"C2-60 package: Latch-Matic, LED dome lights, alarm, drawers and bright trim",CL,132DW,,,,,3586.50,installed,,,BOTH-SIDES,LOCKING-ELECTRIC,,ALARM;GRAVEL-GUARD;TG-EDGE;DRAWERS-FRONT,,,body:lm,,SB-7,"Latch-Matic with LED dome lights, alarm, Glide-N-Lock drawers in the curbside front compartment, floor LED dome light, bright aluminum tailgate edge cover and gravel guards (trim installed on powder coated bodies only)."
+LED-FLEX-78-98-108A,Reading,Lighting and electrical,LED-FLEX,"LED flex strip lighting in every compartment, door switches",CL,78SW;82SW;98SW;98DW;108SW;108DW,,,,2,1083.00,installed,,,BOTH-SIDES,COMP-LIGHTS,,,,,,,SB-8,
+LED-FLEX-132A-AB,Reading,Lighting and electrical,LED-FLEX,"LED flex strip lighting in every compartment, door switches",CL,132DW,,,,3,1353.00,installed,,,BOTH-SIDES,COMP-LIGHTS,,,,,,,SB-8,
+LED-DOME-6,Reading,Lighting and electrical,LED-DOME,LED dome light with switch in each compartment,CL,78SW;82SW;98SW;98DW;108SW;108DW,,,,13,789.00,installed,,,BOTH-SIDES,COMP-LIGHTS,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT,,,,,SB-8,Not available on Spacemaker bodies.
+LED-DOME-8,Reading,Lighting and electrical,LED-DOME,LED dome light with switch in each compartment,CL,132DW,,,,17,1044.00,installed,,,BOTH-SIDES,COMP-LIGHTS,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT,,,,,SB-8,Not available on Spacemaker bodies.
+14302339,Reading,Lighting and electrical,HARNESS,"Ford 2017 and newer 2-light harness adaptor, pickup box removal",,,,Ford,,1,54.00,shipped loose,,,ELECTRICAL,HARNESS,,,,make=Ford;flag=pbr,,,SB-18,The light harness is chassis model specific and is not included with the body.
+14302338,Reading,Lighting and electrical,HARNESS,"Ford 1999 to 2017 2-light harness adaptor, cab chassis",,,,Ford,,1,54.00,shipped loose,,,ELECTRICAL,HARNESS,,,,make=Ford;flag=!pbr,,,SB-18,The light harness is chassis model specific and is not included with the body. Listed for model years up to 2017: confirm the part for a newer Ford cab chassis.
+14302336,Reading,Lighting and electrical,HARNESS,"GM 2016 and newer 2-light harness adaptor, Silverado and Sierra",,,,GM,,1,54.00,shipped loose,,,ELECTRICAL,HARNESS,,,,make=GM,,,SB-18,The light harness is chassis model specific and is not included with the body.
+14302335,Reading,Lighting and electrical,HARNESS,RAM 1999 and newer 2-light harness adaptor,,,,RAM,,1,54.00,shipped loose,,,ELECTRICAL,HARNESS,,,,make=RAM,,,SB-18,The light harness is chassis model specific and is not included with the body.
+10508225,Reading,Lighting and electrical,LED-RESISTOR,LED light resistors (2),,,,Ford;GM,,0.4,30.00,shipped loose,,,ELECTRICAL,LED-RESISTOR,,,,flag=pbr;make=Ford|GM,,,SB-18,Required on any truck with the pickup box removed. Not needed on RAM.
+10508226,Reading,Lighting and electrical,LED-RESISTOR,"LED light resistors (2), single combination taillight",,,,Ford;GM,,0.4,100.50,shipped loose,,,ELECTRICAL,LED-RESISTOR,,,,,,,SB-18,
+20506857,Reading,Lighting and electrical,LED-FLEX-KIT,"LED flex light ship kit, 78 to 108 ""A""",,78SW;82SW;98SW;98DW;108SW;108DW,,,,,765.00,"shipped loose, not installed",,,BOTH-SIDES,COMP-LIGHTS,,,,,,,SB-18,
+20506858,Reading,Lighting and electrical,LED-FLEX-KIT,"LED flex light ship kit, 132 ""A""",,132DW,,,,,1002.00,"shipped loose, not installed",,,BOTH-SIDES,COMP-LIGHTS,,,,,,,SB-18,
+20506859,Reading,Lighting and electrical,LED-FLEX-KIT,"LED flex light ship kit, 78 to 108 ""AB""",,78SW;82SW;98SW;98DW;108SW;108DW,,,,,841.50,"shipped loose, not installed",,,BOTH-SIDES,COMP-LIGHTS,B-SIDE,,,,,,SB-18,
+20506860,Reading,Lighting and electrical,LED-FLEX-KIT,"LED flex light ship kit, 132 ""AB""",,132DW,,,,,1035.00,"shipped loose, not installed",,,BOTH-SIDES,COMP-LIGHTS,B-SIDE,,,,,,SB-18,
+20508218,Reading,Lighting and electrical,LIGHT-KIT,"1-light LED light kit with harness, single wheel",,78SW;82SW;98SW;108SW,,,,,273.00,"shipped loose, not installed",,,REAR,,,,,,,,SB-18,
+20508219,Reading,Lighting and electrical,LIGHT-KIT,"1-light LED light kit with harness, dual wheel",,98DW;108DW;132DW,,,,,336.00,"shipped loose, not installed",,,REAR,,,,,,,,SB-18,
+14302153,Reading,Lighting and electrical,CAMERA,"FMVSS 111 backup camera, flush mount (for a chassis with the OEM monitor)",,,,,,,117.00,list,,,REAR,CAMERA,,,,,,,SB-17,Add the OEM harness for the chassis.
+14302154,Reading,Lighting and electrical,CAMERA-HARNESS,"Backup camera OEM harness, GM 2016 and newer HD chassis",,,,GM,,,69.00,list,,,ELECTRICAL,,CAMERA,,,,,,SB-17,
+14302155,Reading,Lighting and electrical,CAMERA-HARNESS,"Backup camera OEM harness, Ford 2011 and newer Super Duty",,,,Ford,,,61.50,list,,,ELECTRICAL,,CAMERA,,,,,,SB-17,
+14302157,Reading,Lighting and electrical,CAMERA-HARNESS,"Backup camera OEM harness, RAM 2010 and newer HD chassis",,,,RAM,,,66.00,list,,,ELECTRICAL,,CAMERA,,,,,,SB-17,
+14302147,Reading,Lighting and electrical,CAMERA,"Backup camera stand-alone kit: camera, 7"" monitor and harness",,,,,,,309.00,list,,,REAR,CAMERA,,,,,,,SB-17,For an older chassis without the OEM monitor.
+14302533,Reading,Lighting and electrical,BACKUP-ALARM,Back up alarm,,,,,,,61.50,not installed,,,REAR,,,,,,,,SB-19,
+14301689,Reading,Lighting and electrical,BACKUP-ALARM-GM,GM relay harness for the back up alarm,,,,GM,,,159.00,not installed,,,ELECTRICAL,,BACKUP-ALARM,,,,,,SB-19,Needed on a GM chassis without the factory back up alarm calibration.
+14900360,Reading,Lighting and electrical,BRAKE-CTRL,Electric brake controller,,,,Ford;GM;RAM,,,157.50,not installed,,,CAB,,,,,,,,SB-19,
+ST-INST-98,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, prime",SL;CL,98SW;98DW,,,,155,1839.00,installed,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+ST-INST-98 WR,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, white powder coat",SL;CL,98SW;98DW,,,,155,2305.50,installed,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+ST-INST-108,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, prime",SL;CL,108SW;108DW,,,,170,1957.50,installed,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+ST-INST-108 WR,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, white powder coat",SL;CL,108SW;108DW,,,,170,2478.00,installed,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+23730099,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, prime",SL;CL,98SW;98DW,,,,155,1231.50,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+23730098,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, white powder coat",SL;CL,98SW;98DW,,,,155,1674.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+23730108,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, prime",SL;CL,108SW;108DW,,,,170,1312.50,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+23730108 WR,Reading,Bed covers,SLIDING-TOP,"Two-section steel sliding top, white powder coat",SL;CL,108SW;108DW,,,,170,1854.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,
+14211040,Reading,Bed covers,RUBC-MANUAL,"Retractable utility bed cover, manual",CL,78SW,,,,,2323.50,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211060,Reading,Bed covers,RUBC-ELECTRIC,"Retractable utility bed cover, electric",CL,78SW,,,,,2904.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211041,Reading,Bed covers,RUBC-MANUAL,"Retractable utility bed cover, manual",CL,82SW,,,,,2323.50,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211061,Reading,Bed covers,RUBC-ELECTRIC,"Retractable utility bed cover, electric",CL,82SW,,,,,2904.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211042,Reading,Bed covers,RUBC-MANUAL,"Retractable utility bed cover, manual",CL,98SW;98DW,,,,,2406.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211062,Reading,Bed covers,RUBC-ELECTRIC,"Retractable utility bed cover, electric",CL,98SW;98DW,,,,,3006.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211043,Reading,Bed covers,RUBC-MANUAL,"Retractable utility bed cover, manual",CL,108SW;108DW,,,,,2484.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211063,Reading,Bed covers,RUBC-ELECTRIC,"Retractable utility bed cover, electric",CL,108SW;108DW,,,,,3105.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211044,Reading,Bed covers,RUBC-MANUAL,"Retractable utility bed cover, manual",CL,132DW,,,,,2646.00,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211064,Reading,Bed covers,RUBC-ELECTRIC,"Retractable utility bed cover, electric",CL,132DW,,,,,3307.50,shipped loose,,,BED-COVER,BED-COVER,,,,,,,SB-6,Shipped loose with instructions. Reading installs it only on its own chassis pool trucks.
+14211055,Reading,Bed covers,RUBC-FOB,Key fob remote for the electric bed cover,CL,,,,,,187.50,shipped loose,,,BED-COVER,,RUBC-ELECTRIC,,,,,,SB-6,
+14211057,Reading,Bed covers,RUBC-LOCK,Tailgate lock for the manual bed cover,CL,,,,,,187.50,shipped loose,,,TAILGATE,,RUBC-MANUAL,,,,,,SB-6,
+13730502,Reading,Racks,LADDER-OH,"Removable overhead ladder rack, single wheel body, 66"" long, white powder coat",SL;CL,78SW;82SW;98SW;108SW,,,,43,379.50,shipped loose,,,OVERHEAD,LADDER-OH,,,,,rack,,SB-16,
+13730002,Reading,Racks,LADDER-OH,"Removable overhead ladder rack, single wheel body, 66"" long, prime",SL;CL,78SW;82SW;98SW;108SW,,,,43,229.50,shipped loose,,,OVERHEAD,LADDER-OH,,,,,rack,,SB-16,
+13730503,Reading,Racks,LADDER-OH,"Removable overhead ladder rack, dual wheel body, 79"" long, white powder coat",SL;CL,98DW;108DW;132DW,,,,50,420.00,shipped loose,,,OVERHEAD,LADDER-OH,,,,,rack,,SB-16,
+13730003,Reading,Racks,LADDER-OH,"Removable overhead ladder rack, dual wheel body, 79"" long, prime",SL;CL,98DW;108DW;132DW,,,,50,253.50,shipped loose,,,OVERHEAD,LADDER-OH,,,,,rack,,SB-16,
+13730501,Reading,Racks,LADDER-SIDE,"Removable side-mounted ladder rack, angular, white powder coat",SL;CL,,,,,40,415.50,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730001,Reading,Racks,LADDER-SIDE,"Removable side-mounted ladder rack, angular, prime",SL;CL,,,,,40,232.50,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13770508,Reading,Racks,LADDER-SIDE,"Removable side-mounted ladder rack, flat, white powder coat",SL;CL,,,,,40,366.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13770008,Reading,Racks,LADDER-SIDE,"Removable side-mounted ladder rack, flat, prime",SL;CL,,,,,40,210.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730021 WR,Reading,Racks,PIPE-LOW,"Low pipe rack with front bumper support, white powder coat",SL;CL,,,,,12,246.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730021,Reading,Racks,PIPE-LOW,"Low pipe rack with front bumper support, prime",SL;CL,,,,,12,120.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13770019 WR,Reading,Racks,PIPE-HIGH,"Removable side-mounted high pipe rack, white powder coat",SL;CL,,,,,25,279.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13770019,Reading,Racks,PIPE-HIGH,"Removable side-mounted high pipe rack, prime",SL;CL,,,,,25,232.50,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730031 WR,Reading,Racks,PIPE-VISE,"Removable pipe vise rack with front support, white powder coat",SL;CL,,,,,8,262.50,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730031,Reading,Racks,PIPE-VISE,"Removable pipe vise rack with front support, prime",SL;CL,,,,,8,132.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730041 WR,Reading,Racks,TENSION-CLAMP,"Tension clamp, white powder coat",SL;CL,,,,,3,136.50,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+13730041,Reading,Racks,TENSION-CLAMP,"Tension clamp, prime",SL;CL,,,,,3,96.00,shipped loose,,,SIDE-RACK,,,,,,,,SB-16,
+10050003 WR,Reading,Racks,RACK-SPACER,"1/4"" spacer plate for a ladder rack on a Spacemaker body, white",SL;CL,,,,,2,28.50,"shipped loose, each",8,,TOP-BOTH,RACK-SPACER,,,,opt=LADDER-OH|LADDER-SIDE;opt=SPACEMAKER-LIDS|SPACEMAKER-BRIGHT|SPACEMAKER-BOX,,,SB-16,Required for a ladder rack on a Spacemaker body. The list gives a price each but not how many a rack needs: confirm the count with Reading.
+10050003 PR,Reading,Racks,RACK-SPACER,"1/4"" spacer plate for a ladder rack on a Spacemaker body, prime",SL;CL,,,,,2,21.00,"shipped loose, each",8,,TOP-BOTH,RACK-SPACER,,,,,,,SB-16,
+13780520,Reading,Racks,HEADACHE,"18"" headache rack for GM pickups, GM cab chassis and RAM pickups, white",SL;CL,,,GM;RAM,,40,435.00,shipped loose,,,CAB-PROTECT,HEADACHE,,,,,,,SB-16,
+13780540,Reading,Racks,HEADACHE,"18"" Spacemaker headache rack for GM pickups, GM cab chassis and RAM pickups, white",SL;CL,,,GM;RAM,,40,435.00,shipped loose,,,CAB-PROTECT,HEADACHE,SPACEMAKER-LIDS|SPACEMAKER-BRIGHT|SPACEMAKER-BOX,,,,,,SB-16,
+13780530,Reading,Racks,HEADACHE,"22"" headache rack for Ford pickups, Ford cab chassis and RAM cab chassis, white",SL;CL,,,Ford;RAM,,45,435.00,shipped loose,,,CAB-PROTECT,HEADACHE,,,,,,,SB-16,
+13780550,Reading,Racks,HEADACHE,"22"" Spacemaker headache rack for Ford pickups, Ford cab chassis and RAM cab chassis, white",SL;CL,,,Ford;RAM,,45,435.00,shipped loose,,,CAB-PROTECT,HEADACHE,SPACEMAKER-LIDS|SPACEMAKER-BRIGHT|SPACEMAKER-BOX,,,,,,SB-16,
+RC-26L,Reading,Crane,CRANE-REINF,"Crane reinforcement in the rear vertical compartment, up to 4,000 lb crane",CL,,steel,,,350,1719.00,installed,,choose,REAR-VERT,CRANE-PREP,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT;SPACEMAKER-BOX,10506883,,,,SB-13,"Tell Reading which side. Not available with Spacemaker. The crane compartment has no shelves; a drip tray is included. For 5,000 or 6,000 lb cranes see the heavy duty price book."
+10506883,Reading,Crane,CRANE-KIT,Crane reinforcement ship kit,CL,,steel,,,28,72.00,shipped loose,,,REAR-VERT,,CRANE-REINF,,,,,,SB-13,Required with the crane reinforcement.
+CM3-98S,Reading,Crane,CM3,"Cranemaster CM3 upgrade: crane reinforcement, diamond plate crane base and drilled mounting holes",CL,98SW,steel,Ford;GM;RAM,,424,1783.50,installed,,choose,REAR-VERT,CRANE-PREP,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT;SPACEMAKER-BOX,,,,,SB-13,"Includes RC-26L and ship kit 10506883. Holes drilled for 2,000 to 3,200 lb cranes unless told otherwise. Works with the curbside tank compartment."
+CM3-98D,Reading,Crane,CM3,"Cranemaster CM3 upgrade: crane reinforcement, diamond plate crane base and drilled mounting holes",CL,98DW,steel,Ford;GM;RAM,,601,2161.50,installed,,choose,REAR-VERT,CRANE-PREP,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT;SPACEMAKER-BOX,,,,,SB-13,"Includes RC-26L and ship kit 10506883. Holes drilled for 2,000 to 3,200 lb cranes unless told otherwise. Works with the curbside tank compartment."
+CM3-108S,Reading,Crane,CM3,"Cranemaster CM3 upgrade: crane reinforcement, diamond plate crane base and drilled mounting holes",CL,108SW,steel,Ford;RAM,,492,1698.00,installed,,choose,REAR-VERT,CRANE-PREP,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT;SPACEMAKER-BOX,,,,,SB-13,"Includes RC-26L and ship kit 10506883. Holes drilled for 2,000 to 3,200 lb cranes unless told otherwise. Works with the curbside tank compartment."
+CM3-108D,Reading,Crane,CM3,"Cranemaster CM3 upgrade: crane reinforcement, diamond plate crane base and drilled mounting holes",CL,108DW,steel,Ford;GM;RAM,,739,1998.00,installed,,choose,REAR-VERT,CRANE-PREP,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT;SPACEMAKER-BOX,,,,,SB-13,"Includes RC-26L and ship kit 10506883. Holes drilled for 2,000 to 3,200 lb cranes unless told otherwise. Works with the curbside tank compartment."
+CM3-132D,Reading,Crane,CM3,"Cranemaster CM3 upgrade: crane reinforcement, diamond plate crane base and drilled mounting holes",CL,132DW,steel,Ford;GM;RAM,,798,1888.50,installed,,choose,REAR-VERT,CRANE-PREP,,SPACEMAKER-LIDS;SPACEMAKER-BRIGHT;SPACEMAKER-BOX,,,,,SB-13,"Includes RC-26L and ship kit 10506883. Holes drilled for 2,000 to 3,200 lb cranes unless told otherwise. Works with the curbside tank compartment."
+CRANE-3200-E,Choose the crane maker,Crane,CRANE,"Telescopic electric service crane, 3,200 lb, with boom rest, winch and outrigger",SL;CL,,,,,,,,,,REAR-CORNER-RS,,CRANE-REINF|CM3,,,,crane,,,"The 3D crane in this app. Add the crane maker, price and weight in this sheet. Fit it on a reinforced corner (RC-26L or CM3)."
+QMPNS11101,Reading,"Bumpers, tailgates and hitches",BUMPER,"P77 quick mount bumper, pooched, single wheel, LED lights",SL;CL,78SW;82SW;98SW;108SW,,,,60,472.50,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMPRS11102,Reading,"Bumpers, tailgates and hitches",BUMPER,"P77R quick mount bumper, pooched, recessed, single wheel, LED lights",SL;CL,78SW;82SW;98SW;108SW,,,,66,723.00,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMPND11201,Reading,"Bumpers, tailgates and hitches",BUMPER,"P92 quick mount bumper, pooched, dual wheel, LED lights",SL;CL,98DW;108DW;132DW,,,,70,534.00,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMPRD11202,Reading,"Bumpers, tailgates and hitches",BUMPER,"P92R quick mount bumper, pooched, recessed, dual wheel, LED lights",SL;CL,98DW;108DW;132DW,,,,76,634.50,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMDNS11111,Reading,"Bumpers, tailgates and hitches",BUMPER,"DP77 quick mount bumper, deck plate, single wheel, LED lights",SL;CL,78SW;82SW;98SW;108SW,,,,60,472.50,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMDRS11112,Reading,"Bumpers, tailgates and hitches",BUMPER,"DP77R quick mount bumper, deck plate, recessed, single wheel, LED lights",SL;CL,78SW;82SW;98SW;108SW,,,,66,573.00,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMDND11211,Reading,"Bumpers, tailgates and hitches",BUMPER,"DP92 quick mount bumper, deck plate, dual wheel, LED lights",SL;CL,98DW;108DW;132DW,,,,70,534.00,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+QMDRD11212,Reading,"Bumpers, tailgates and hitches",BUMPER,"DP92R quick mount bumper, deck plate, recessed, dual wheel, LED lights",SL;CL,98DW;108DW;132DW,,,,76,634.50,shipped loose,,,REAR-BUMPER,BUMPER,,,,,bumper:std,,SB-14,White powder coat. Bumpers ship loose with the body and must be ordered with it.
+BUMPER-HD-PINTLE,Choose the bumper maker,"Bumpers, tailgates and hitches",BUMPER,"Heavy-duty plate bumper with pintle hook, receiver, D-rings and dock bumpers",,,,,,,,,,,REAR-BUMPER,BUMPER,,,,,bumper:hd,,,"The 3D heavy-duty bumper in this app. Add its maker, price and weight in this sheet."
+TAILGATE-MESH,Choose the tailgate maker,"Bumpers, tailgates and hitches",TAILGATE-MESH,"Full-height expanded metal tailgate in a tube frame, on support cables",,,,,,,,,,,TAILGATE,TAILGATE,,,,,tailgate:mesh,,,"The 3D mesh tailgate in this app. Add its maker, price and weight in this sheet."
+14900366,Reading,"Bumpers, tailgates and hitches",HITCH,"2 1/2"" receiver hitch, Ford 60"" and longer C/A, 20,000 lb rating",,,,Ford,60;84,,358.50,shipped loose,,,REAR-HITCH,HITCH,,,,,,,SB-20,The hitch may not sit flush with the end of the bumper.
+14900399,Reading,"Bumpers, tailgates and hitches",HITCH,"2"" receiver hitch, GM 2011 and newer 56"" C/A, pickup box delete, 16,000 lb rating",,,,GM,56,,415.50,shipped loose,,,REAR-HITCH,HITCH,,,,,,,SB-20,The hitch may not sit flush with the end of the bumper.
+14900383,Reading,"Bumpers, tailgates and hitches",HITCH,"2"" receiver hitch, Ford 56"" and longer C/A, GM 60"" and longer C/A, 15,000 lb rating",,,,Ford;GM,,,403.50,shipped loose,,,REAR-HITCH,HITCH,,,,,,,SB-20,"The hitch may not sit flush with the end of the bumper. GM fits 60"" and longer C/A only."
+14900362,Reading,"Bumpers, tailgates and hitches",HITCH,"2"" receiver hitch, RAM 56"" C/A, 15,000 lb rating",,,,RAM,56,,445.50,shipped loose,,,REAR-HITCH,HITCH,,,,,,,SB-20,The hitch may not sit flush with the end of the bumper.
+14900387,Reading,"Bumpers, tailgates and hitches",HITCH,"2"" receiver hitch, RAM 4500/5500, 15,000 lb rating",,,,RAM,60;84,,372.00,shipped loose,,,REAR-HITCH,HITCH,,,,,,,SB-20,The hitch may not sit flush with the end of the bumper.
+14900162,Reading,"Bumpers, tailgates and hitches",TRAILER-PLUG,"Multi-tow 7/4-way trailer plug (Ford and GM 56"" pickup box delete, GM cab chassis)",,,,Ford;GM,,,67.50,shipped loose,,,REAR-HITCH,TRAILER-PLUG,,,,,,,SB-20,No mounting bracket needed.
+14900172,Reading,"Bumpers, tailgates and hitches",TRAILER-PLUG,"7-pole flat pin trailer plug (Ford cab chassis, RAM)",,,,Ford;RAM,,,21.00,shipped loose,,,REAR-HITCH,TRAILER-PLUG,,,14900174,,,,SB-20,Needs the mounting bracket.
+14900174,Reading,"Bumpers, tailgates and hitches",TRAILER-PLUG-BRKT,Trailer plug mounting bracket,,,,,,,19.50,shipped loose,,,REAR-HITCH,,TRAILER-PLUG,,,,,,SB-20,
+10508000,Reading,"Bumpers, tailgates and hitches",MUD-FLAPS,"Mud flaps, single wheel (pair)",,78SW;82SW;98SW;108SW,,,,,70.50,not installed,,,WHEELHOUSE-BOTH,MUD-FLAPS,,,,,,,SB-19,
+10508001,Reading,"Bumpers, tailgates and hitches",MUD-FLAPS,"Mud flaps, dual wheel (pair)",,98DW;108DW;132DW,,,,,96.00,not installed,,,WHEELHOUSE-BOTH,MUD-FLAPS,,,,,,,SB-19,
+WR,Reading,Paint and coatings,PAINT,Reading white powder coat (standard),SL;CL,,,,,,0.00,included,,,BODY,PAINT,,,,,paint:#f4f4f2,,,Standard finish on SL and Classic II bodies and bumpers.
+PC-GMRED-74,Reading,Paint and coatings,PAINT,"Body and bumper powder coat, GM Red 74 (GM 2010 to 2015)",SL;CL,,,GM,,,,,,,BODY,PAINT,,,,,paint:#a51b24,,SB-15,Price is not printed in this list: ask Reading. Matches the chassis maker's red.
+PC-GMRED-GC7,Reading,Paint and coatings,PAINT,"Body and bumper powder coat, GM Red G7C (GM 2016 and newer)",SL;CL,,,GM,,,,,,,BODY,PAINT,,,,,paint:#b0121c,,SB-15,Price is not printed in this list: ask Reading. Matches the chassis maker's red.
+PC-FRED-F1,Reading,Paint and coatings,PAINT,"Body and bumper powder coat, Ford Red F1 (Ford 2011 to 2015)",SL;CL,,,Ford,,,,,,,BODY,PAINT,,,,,paint:#a8161d,,SB-15,Price is not printed in this list: ask Reading. Matches the chassis maker's red.
+PC-FRED-PQ,Reading,Paint and coatings,PAINT,"Body and bumper powder coat, Ford Red PQ (Ford 2016 and newer)",SL;CL,,,Ford,,,,,,,BODY,PAINT,,,,,paint:#b5161f,,SB-15,Price is not printed in this list: ask Reading. Matches the chassis maker's red.
+PC-RAMRED-PR4,Reading,Paint and coatings,PAINT,"Body and bumper powder coat, RAM Red PR4 (RAM 2010 and newer)",SL;CL,,,RAM,,,,,,,BODY,PAINT,,,,,paint:#c0121e,,SB-15,Price is not printed in this list: ask Reading. Matches the chassis maker's red.
+PC-BLACK,Reading,Paint and coatings,PAINT,"Body and bumper powder coat, Black",SL;CL,,,,,,,,,,BODY,PAINT,,,,,paint:#232529,,SB-15,Price is not printed in this list: ask Reading. Reading warns black shows manufacturing marks and allows no returns or rework for finish on black.
+SPRAY-78/98,Reading,Paint and coatings,SPRAY-FLOOR,"Spray-on bedliner, cargo floor",SL;CL,CL:78SW;CL:82SW;CL:98SW;CL:98DW;SL:98SW,,,,,1032.00,installed,,,FLOOR,SPRAY-BODY,,,,,,,SB-15,"1/8"" thick."
+SPRAY-108,Reading,Paint and coatings,SPRAY-FLOOR,"Spray-on bedliner, cargo floor",SL;CL,CL:108SW;CL:108DW;SL:108DW,,,,,1192.50,installed,,,FLOOR,SPRAY-BODY,,,,,,,SB-15,"1/8"" thick."
+SPRAY-132,Reading,Paint and coatings,SPRAY-FLOOR,"Spray-on bedliner, cargo floor",SL;CL,132DW,,,,,1566.00,installed,,,FLOOR,SPRAY-BODY,,,,,,,SB-15,"1/8"" thick."
+SPRAY-TOP-78/98SW,Reading,Paint and coatings,SPRAY-TOPS,"Spray-on bedliner, compartment tops and front bulkhead top",SL;CL,CL:78SW;CL:82SW;CL:98SW;SL:98SW,,,,,186.00,installed,,,TOP-BOTH,SPRAY-TOPS,,,,,,,SB-15,"1/8"" thick."
+SPRAY-TOP-98DW,Reading,Paint and coatings,SPRAY-TOPS,"Spray-on bedliner, compartment tops and front bulkhead top",SL;CL,CL:98DW,,,,,232.50,installed,,,TOP-BOTH,SPRAY-TOPS,,,,,,,SB-15,"1/8"" thick."
+SPRAY-TOP-108SW,Reading,Paint and coatings,SPRAY-TOPS,"Spray-on bedliner, compartment tops and front bulkhead top",SL;CL,CL:108SW,,,,,199.50,installed,,,TOP-BOTH,SPRAY-TOPS,,,,,,,SB-15,"1/8"" thick."
+SPRAY-TOP-108DW,Reading,Paint and coatings,SPRAY-TOPS,"Spray-on bedliner, compartment tops and front bulkhead top",SL;CL,108DW,,,,,252.00,installed,,,TOP-BOTH,SPRAY-TOPS,,,,,,,SB-15,"1/8"" thick."
+SPRAY-TOP-132DW,Reading,Paint and coatings,SPRAY-TOPS,"Spray-on bedliner, compartment tops and front bulkhead top",SL;CL,132DW,,,,,348.00,installed,,,TOP-BOTH,SPRAY-TOPS,,,,,,,SB-15,"1/8"" thick."
+SPRAY-TF-78SW,Reading,Paint and coatings,SPRAY-ALL,"Spray-on bedliner: compartment tops, floor, inner walls and tailgate",SL;CL,CL:78SW;CL:82SW,,,,,1215.00,installed,,,FLOOR,SPRAY-BODY,,SPRAY-TOPS,,,,,SB-15,"1/8"" thick."
+SPRAY-TF-98SW,Reading,Paint and coatings,SPRAY-ALL,"Spray-on bedliner: compartment tops, floor, inner walls and tailgate",SL;CL,98SW,,,,,1215.00,installed,,,FLOOR,SPRAY-BODY,,SPRAY-TOPS,,,,,SB-15,"1/8"" thick."
+SPRAY-TF-98DW,Reading,Paint and coatings,SPRAY-ALL,"Spray-on bedliner: compartment tops, floor, inner walls and tailgate",SL;CL,CL:98DW,,,,,1260.00,installed,,,FLOOR,SPRAY-BODY,,SPRAY-TOPS,,,,,SB-15,"1/8"" thick."
+SPRAY-TF-108SW,Reading,Paint and coatings,SPRAY-ALL,"Spray-on bedliner: compartment tops, floor, inner walls and tailgate",SL;CL,CL:108SW,,,,,1389.00,installed,,,FLOOR,SPRAY-BODY,,SPRAY-TOPS,,,,,SB-15,"1/8"" thick."
+SPRAY-TF-108DW,Reading,Paint and coatings,SPRAY-ALL,"Spray-on bedliner: compartment tops, floor, inner walls and tailgate",SL;CL,108DW,,,,,1441.50,installed,,,FLOOR,SPRAY-BODY,,SPRAY-TOPS,,,,,SB-15,"1/8"" thick."
+SPRAY-TF-132DW,Reading,Paint and coatings,SPRAY-ALL,"Spray-on bedliner: compartment tops, floor, inner walls and tailgate",SL;CL,132DW,,,,,1911.00,installed,,,FLOOR,SPRAY-BODY,,SPRAY-TOPS,,,,,SB-15,"1/8"" thick."
+SPRAY-SW BUMPER,Reading,Paint and coatings,SPRAY-BUMPER,"Spray-on liner, whole bumper",SL;CL,78SW;82SW;98SW;108SW,,,,,195.00,installed,,,REAR-BUMPER,SPRAY-BUMPER,,,,,,,SB-15,"1/8"" thick."
+SPRAY-DW BUMPER,Reading,Paint and coatings,SPRAY-BUMPER,"Spray-on liner, whole bumper",SL;CL,98DW;108DW;132DW,,,,,219.00,installed,,,REAR-BUMPER,SPRAY-BUMPER,,,,,,,SB-15,"1/8"" thick."
+SPRAY-STEP-SW BUMPER,Reading,Paint and coatings,SPRAY-BUMPER,"Spray-on liner, bumper step only",SL;CL,78SW;82SW;98SW;108SW,,,,,168.00,installed,,,REAR-BUMPER,SPRAY-BUMPER,,,,,,,SB-15,"1/8"" thick."
+SPRAY-STEP-DW-BUMPER,Reading,Paint and coatings,SPRAY-BUMPER,"Spray-on liner, bumper step only",SL;CL,98DW;108DW;132DW,,,,,202.50,installed,,,REAR-BUMPER,SPRAY-BUMPER,,,,,,,SB-15,"1/8"" thick."
+DP-SC-78SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,78SW,steel,,,66,709.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-78SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,78SW,aluminum,,,56,817.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-78SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,78SW,,,,56,940.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-78SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,78SW,steel,,,66,378.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-78SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,78SW,aluminum,,,56,435.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-78SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,78SW,,,,56,460.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+DP-SC-82SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,82SW,steel,,,66,747.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-82SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,82SW,aluminum,,,56,858.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-82SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,82SW,,,,56,988.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-82SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,82SW,steel,,,66,378.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-82SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,82SW,aluminum,,,56,435.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-82SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,82SW,,,,56,460.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+DP-SC-98SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,98SW,steel,,,83,891.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-98SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,98SW,aluminum,,,73,1026.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-98SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,98SW,,,,73,1179.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-98SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,98SW,steel,,,83,378.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-98SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,98SW,aluminum,,,73,435.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-98SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,98SW,,,,73,460.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+DP-SC-108SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,108SW,steel,,,92,981.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-108SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,108SW,aluminum,,,82,1129.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-108SW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,108SW,,,,82,1299.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-108SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,108SW,steel,,,92,378.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-108SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,108SW,aluminum,,,82,435.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-108SW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,108SW,,,,82,460.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+DP-SC-98DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,98DW,steel,,,168,1336.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-98DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,98DW,aluminum,,,158,1537.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-98DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,98DW,,,,158,1768.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-98DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,98DW,steel,,,168,565.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-98DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,98DW,aluminum,,,158,651.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-98DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,98DW,,,,158,684.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+DP-SC-108DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,108DW,steel,,,141,1471.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-108DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,108DW,aluminum,,,131,1695.00,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-108DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,108DW,,,,131,1948.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-108DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,108DW,steel,,,141,565.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-108DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,108DW,aluminum,,,131,651.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-108DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,108DW,,,,131,684.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+DP-SC-132DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, 12 ga. steel",CL,132DW,steel,,,173,1801.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+AL-SC-132DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, aluminum, welded on",CL,132DW,aluminum,,,163,2071.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+ALDP-SC-132DW,Reading,Trim and protection,DECK-TOP,"Deck plate overlay on the top of the side compartments, bright aluminum, bolted on",CL,132DW,,,,163,2383.50,installed,,,TOP-BOTH,DECK-TOP,,,,,,,SB-10,
+DP-FC-132DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, 12 ga. steel",CL,132DW,steel,,,173,565.50,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+AL-FC-132DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, aluminum, welded on",CL,132DW,aluminum,,,163,651.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+ALDP-FC-132DW,Reading,Trim and protection,DECK-FRONT,"Deck plate overlay on the front of the side compartments, bright aluminum, bolted on",CL,132DW,,,,163,684.00,installed,,,FRONT-BOTH,DECK-FRONT,,,,,,,SB-10,
+GG-SW-DW,Reading,Trim and protection,GRAVEL-GUARD,"Bright aluminum gravel guards, front of body (pair)",CL,,,,,3,108.00,installed,,,FRONT-BOTH,GRAVEL-GUARD,,,,,,,SB-9,Installed at the factory only on powder coated bodies.
+10516260,Reading,Trim and protection,GRAVEL-GUARD,"Bright aluminum gravel guards, front of body (pair), shipped loose",CL,,,,,3,61.50,shipped loose,,,FRONT-BOTH,GRAVEL-GUARD,,,,,,,SB-9,
+TG-BAC,Reading,Trim and protection,TG-EDGE,Bright aluminum tailgate edge cover,CL,,,,,2,75.00,installed,,,TAILGATE,TG-EDGE,,,,,,,SB-9,Installed at the factory only on powder coated bodies.
+10516211,Reading,Trim and protection,TG-EDGE,"Bright aluminum tailgate edge cover, shipped loose",CL,,,,,2,67.50,shipped loose,,,TAILGATE,TG-EDGE,,,,,,,SB-9,
+LH-AL-CHK,Reading,Trim and protection,LH-AL-CHK,"Aluma Chock wheel chock holder, front of the curbside wheelhouse",CL,98SW;98DW;108SW;108DW;132DW,,,,15,229.50,installed,,,WHEELHOUSE-CS,,,,,,body:chock,,SB-4,Not available on Classic II 78 and 82 bodies.
+RH-AL-CHK,Reading,Trim and protection,RH-AL-CHK,"Aluma Chock wheel chock holder, rear of the curbside wheelhouse",CL,98SW;98DW;108SW;108DW;132DW,,,,15,229.50,installed,,,WHEELHOUSE-CS,,,,,,body:chock,,SB-4,Not available on Classic II 78 and 82 bodies.
+ST-TD-78,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (4),CL,78SW,steel,,,10,100.50,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+AL-TD-78,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (4),CL,78SW,aluminum,,,10,165.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+ST-TD-82,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (4),CL,82SW,steel,,,10,100.50,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+AL-TD-82,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (4),CL,82SW,aluminum,,,10,165.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+ST-TD-98,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (6),CL,98SW;98DW,steel,,,12,150.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+AL-TD-98,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (6),CL,98SW;98DW,aluminum,,,12,165.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+ST-TD-108,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (6),CL,108SW;108DW,steel,,,12,150.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+AL-TD-108,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (6),CL,108SW;108DW,aluminum,,,12,165.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+ST-TD-132,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (6),CL,132DW,steel,,,12,150.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+AL-TD-132,Reading,Trim and protection,TIE-DOWNS,Cargo area tie-downs (6),CL,132DW,aluminum,,,12,165.00,installed,,,FLOOR,,,THRU,,,,,SB-11,Not available with a thru compartment.
+GH-SB,Reading,Trim and protection,GRAB-HANDLES,"Grab handles at the rear of the body, both sides (2)",CL,,,,,2,84.00,installed,,,REAR,,,,,,,,SB-11,
+E-TRACK,Reading,Trim and protection,E-TRACK,"E-track in the cargo area, both sides (2 sections)",CL,,,,,,454.50,installed,,,FLOOR,,,,,,,,SB-11,
+WPF-FRONT,Reading,Trim and protection,FUEL-FILL,"Fuel fill cutout in the roadside wheelhouse panel, front location",CL,,,,,,55.50,installed,,,WHEELHOUSE-RS,FUEL-FILL,,,,,,,SB-5,Fits the Aluma-Fill box and the Ford diesel cab chassis DEF fill cup.
+WPF-REAR,Reading,Trim and protection,FUEL-FILL,"Fuel fill cutout in the roadside wheelhouse panel, rear location",CL,,,,,,55.50,installed,,,WHEELHOUSE-RS,FUEL-FILL,,,,,,,SB-5,Fits the Aluma-Fill box and the Ford diesel cab chassis DEF fill cup.
+WPF-PBD,Reading,Trim and protection,FUEL-FILL,"Fuel and DEF fill cutout for a Ford diesel pickup bed delete, front location",CL,98SW;98DW,,Ford,,,64.50,installed,,,WHEELHOUSE-RS,FUEL-FILL,,,,,,,SB-5,
+10507315,Reading,Trim and protection,GAS-FILL-BOX,Recessed aluminum gas fill box,,,,,,4,52.50,not installed,,,WHEELHOUSE-RS,,,,,,,,SB-19,
+10012603,Reading,Mounting kits,SPRING-MOUNT,SP-4 front 4-bolt spring mounting kit,,,,Ford;GM;RAM,,3,118.50,not installed,,,CHASSIS,,,ALUMINUM,,,,,SB-19,Standard with an aluminum body. Recommended for 4x4 chassis.
+10566617,Reading,Mounting kits,FORD-PBR-KIT,Ford 2017 and newer pickup box removal mounting kit,,98SW;98DW,,Ford,,,120.00,not installed,,,CHASSIS,,,,,make=Ford;flag=pbr;size=98SW|98DW,,,SB-19,"Required to mount a 98"" body on a 2017 or newer Ford with the pickup box removed."
+10566606,Reading,Mounting kits,RAM-SUPP-98,RAM supplemental mounting kit for a 98 DW body,,98DW,,RAM,,,85.50,not installed,,,CHASSIS,,,,,make=RAM;size=98DW,,,SB-19,
+10566602,Reading,Mounting kits,RAM-SUPP,RAM supplemental mounting kit for 108 SW/DW and 132 DW bodies,,108SW;108DW;132DW,,RAM,,13,85.50,not installed,,,CHASSIS,,,,,make=RAM;size=108SW|108DW|132DW,,,SB-19,Needed on RAM in addition to the standard mounting kit.
+10566607,Reading,Mounting kits,GM-INTL-SUPP,GM and International supplemental mounting kit for 108 DW and 132 DW bodies,,108DW;132DW,,GM;International,,13,102.00,not installed,,,CHASSIS,,,,,flag=supp;size=108DW|132DW,,,SB-19,"Needed on Chevrolet 4500/5500/6500 and International CV, 2019 and newer. Order the chassis with RPO NPR or N12."
+10507352,Reading,Mounting kits,DEF-CUP,"Ford 2011 to 2016 F-Series diesel cab chassis DEF fill cup, bare aluminum",,,,Ford,,1.4,52.50,not installed,,,WHEELHOUSE-RS,DEF-CUP,,,,,,,SB-19,A diesel Ford needs a DEF fill cup and cutout.
+10507353,Reading,Mounting kits,DEF-CUP,"Ford 2011 to 2016 F-Series diesel pickup bed delete fuel and DEF fill cup, white",,,,Ford,,1.75,96.00,not installed,,,WHEELHOUSE-RS,DEF-CUP,,,,,,,SB-19,
+10506517,Reading,Mounting kits,DEF-CUP,"Ford 2017 and newer DEF fill bracket assembly, black",,,,Ford,,3,112.50,not installed,,,WHEELHOUSE-RS,DEF-CUP,,,,,,,SB-19,A diesel Ford needs a DEF fill cup and cutout.
+E-TG-STEEL,Reading,Credits,NO-TAILGATE,Delete the tailgate (steel body),,,steel,,,,-214.50,credit,,,TAILGATE,TAILGATE,,,,,tailgate:none,,SB-CREDITS,
+E-TG-ALUM,Reading,Credits,NO-TAILGATE,Delete the tailgate (aluminum body),,,aluminum,,,,-313.50,credit,,,TAILGATE,TAILGATE,,,,,tailgate:none,,SB-CREDITS,
+ELH-SW,Reading,Credits,NO-LIGHTS,"Delete the light holes, light kit and light harness",,78SW;82SW;98SW;108SW,,,,,-145.50,credit,,,REAR,,,HARNESS,,,,,SB-CREDITS,
+ELH-DW,Reading,Credits,NO-LIGHTS,"Delete the light holes, light kit and light harness",,98DW;108DW;132DW,,,,,-177.00,credit,,,REAR,,,HARNESS,,,,,SB-CREDITS,
+ELP-BUMP,Reading,Credits,NO-PAINT-BUMPER,Delete the bumper powder coat,,,,,,,-60.00,credit,,,REAR-BUMPER,,,,,,,,SB-CREDITS,
+ELP-78SW,Reading,Credits,NO-PAINT,Delete the body powder coat (ships in E-coat prime),,78SW,,,,,-435.00,credit,,,BODY,PAINT,,GRAVEL-GUARD;TG-EDGE,,,paint:#6d7378,,SB-CREDITS,Bright trim is installed only on powder coated bodies.
+ELP-82SW,Reading,Credits,NO-PAINT,Delete the body powder coat (ships in E-coat prime),,82SW,,,,,-435.00,credit,,,BODY,PAINT,,GRAVEL-GUARD;TG-EDGE,,,paint:#6d7378,,SB-CREDITS,Bright trim is installed only on powder coated bodies.
+ELP-98SW/DW,Reading,Credits,NO-PAINT,Delete the body powder coat (ships in E-coat prime),,98SW;98DW,,,,,-469.50,credit,,,BODY,PAINT,,GRAVEL-GUARD;TG-EDGE,,,paint:#6d7378,,SB-CREDITS,Bright trim is installed only on powder coated bodies.
+ELP-108SW/DW,Reading,Credits,NO-PAINT,Delete the body powder coat (ships in E-coat prime),,108SW;108DW,,,,,-523.50,credit,,,BODY,PAINT,,GRAVEL-GUARD;TG-EDGE,,,paint:#6d7378,,SB-CREDITS,Bright trim is installed only on powder coated bodies.
+ELP-132DW,Reading,Credits,NO-PAINT,Delete the body powder coat (ships in E-coat prime),,132DW,,,,,-588.00,credit,,,BODY,PAINT,,GRAVEL-GUARD;TG-EDGE,,,paint:#6d7378,,SB-CREDITS,Bright trim is installed only on powder coated bodies.
+</script>
+<script type="text/csv" id="cat-chassis">
+chassis_id,make,model,cab_style,rear_wheels,ca,flags,notes
+FORD-F350-PBR-56,Ford,F-350 Super Duty,"Pickup, box removed",SRW,56,pbr,2017 and newer pickup with the box removed.
+FORD-F350-CC-SRW-60,Ford,F-350 Super Duty,Cab chassis,SRW,60,,
+FORD-F350-CC-DRW-60,Ford,F-350 Super Duty,Cab chassis,DRW,60,,
+FORD-F350-CC-DRW-84,Ford,F-350 Super Duty,Cab chassis,DRW,84,,
+FORD-450-CC-DRW-60,Ford,F-450 Super Duty,Cab chassis,DRW,60,,
+FORD-450-CC-DRW-84,Ford,F-450 Super Duty,Cab chassis,DRW,84,,
+FORD-550-CC-DRW-60,Ford,F-550 Super Duty,Cab chassis,DRW,60,,
+FORD-550-CC-DRW-84,Ford,F-550 Super Duty,Cab chassis,DRW,84,,
+GM-3500HD-PBR-56,GM,Silverado / Sierra 3500HD,"Pickup, box removed",SRW,56,pbr,
+GM-3500HD-CC-SRW-60,GM,Silverado / Sierra 3500HD,Cab chassis,SRW,60,,
+GM-3500HD-CC-DRW-60,GM,Silverado / Sierra 3500HD,Cab chassis,DRW,60,,
+GM-3500HD-CC-DRW-84,GM,Silverado / Sierra 3500HD,Cab chassis,DRW,84,,
+GM-4500HD-CC-DRW-60,GM,Silverado 4500HD / 5500HD,Cab chassis,DRW,60,supp,2019 and newer: order the chassis with RPO NPR or N12.
+GM-4500HD-CC-DRW-84,GM,Silverado 4500HD / 5500HD,Cab chassis,DRW,84,supp,2019 and newer: order the chassis with RPO NPR or N12.
+RAM-3500-PBR-56,RAM,3500,"Pickup, box removed",SRW,56,pbr,"The 56"" gas SRW chassis has a front fuel fill location."
+RAM-3500-CC-SRW-60,RAM,3500,Cab chassis,SRW,60,,"The 60"" gas SRW chassis has a front fuel fill location."
+RAM-3500-CC-DRW-60,RAM,3500,Cab chassis,DRW,60,,
+RAM-3500-CC-DRW-84,RAM,3500,Cab chassis,DRW,84,,
+RAM-4500-CC-DRW-60,RAM,4500 / 5500,Cab chassis,DRW,60,,
+RAM-4500-CC-DRW-84,RAM,4500 / 5500,Cab chassis,DRW,84,,
+INTL-CV-DRW-60,International,CV Series,Cab chassis,DRW,60,supp,2019 and newer: order the chassis with RPO NPR or N12.
+INTL-CV-DRW-84,International,CV Series,Cab chassis,DRW,84,supp,2019 and newer: order the chassis with RPO NPR or N12.
+</script>
 <script type="importmap">
 {
   "imports": {
@@ -765,6 +1094,94 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
 .det-addon .btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .ad-card, .ad-drop { transition: none; } }
 
+/* ---- Order tab ---- */
+.tabs { grid-template-columns: repeat(5, 1fr) !important; }
+.tab { padding-left: 2px; padding-right: 2px; min-width: 0; }
+#pane-order .scroll { padding-bottom: 6px; }
+.ord-src .row-between { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ord-src .btn { height: 28px; padding: 0 8px; font-size: 12px; gap: 5px; }
+.note.warn { color: var(--warn); }
+.ord-two { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.chip.ghost { border-style: dashed; color: var(--ink-3); cursor: default; }
+.chip.ghost:hover { color: var(--ink-3); border-color: var(--line); }
+.ord-bodies { display: grid; gap: 6px; }
+.ord-body { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; text-align: left; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--ink); font: inherit; cursor: pointer; }
+.ord-body:hover { border-color: var(--line-strong); }
+.ord-body[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-soft); }
+.ord-body b { font-weight: 600; font-size: 13px; grid-column: 1; }
+.ord-body em { grid-column: 2; grid-row: 1; font-style: normal; font: 600 13px/1.3 var(--font-body); font-variant-numeric: tabular-nums; }
+.ord-body span { grid-column: 1 / -1; font: 400 11.5px/1.4 var(--font-body); color: var(--ink-3); }
+.ord-body .mono { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; }
+.ord-body .why { color: var(--warn); }
+.ord-body.na { opacity: .62; }
+details.ord-more > summary, details.ord-cat > summary { cursor: pointer; list-style: none; }
+details.ord-more > summary::-webkit-details-marker, details.ord-cat > summary::-webkit-details-marker { display: none; }
+details.ord-more > summary { font: 500 12px/1.4 var(--font-body); color: var(--ink-3); padding: 4px 6px; }
+details.ord-more > summary::before, details.ord-cat > summary::before { content: '›'; display: inline-block; width: 12px; transition: transform .15s; }
+details[open].ord-more > summary::before, details[open].ord-cat > summary::before { transform: rotate(90deg); }
+details.ord-cat { border-top: 1px solid var(--line); }
+details.ord-cat:first-of-type { border-top: 0; }
+details.ord-cat > summary { display: flex; align-items: center; gap: 6px; padding: 9px 2px; font: 600 12.5px/1.3 var(--font-body); color: var(--ink); }
+details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
+.ord-opt { grid-template-columns: 20px minmax(0, 1fr) auto; }
+.ord-opt.on { background: var(--accent-soft); }
+.ord-opt.auto { background: var(--surface-2); }
+.ord-opt.auto input { opacity: .7; }
+.ord-opt .mono { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; }
+.ord-opt span.ok { color: var(--ok); }
+.ord-opt span.why { color: var(--warn); }
+.ord-opt .ord-tags { font-style: italic; }
+.ord-opt em { display: grid; justify-items: end; gap: 1px; }
+.ord-opt em .wt { font-weight: 400; color: var(--ink-3); }
+.ord-opt select.ctl, .ord-ctl .ctl { height: 28px; font-size: 12px; margin-top: 4px; max-width: 100%; }
+.ord-ctl { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ord-qty { display: inline-flex !important; align-items: center; gap: 5px; }
+.ord-qty input { width: 58px; margin-top: 0 !important; }
+.opt .ord-ctl span { display: inline-flex; }
+#order-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface-solid); }
+#order-foot.empty { justify-content: center; }
+.ord-tot { display: grid; min-width: 0; flex: 1; }
+.ord-tot b { font: 700 18px/1.2 var(--font-body); font-variant-numeric: tabular-nums; }
+.ord-tot span { font: 400 11.5px/1.35 var(--font-body); color: var(--ink-3); }
+.ord-tot .ord-src-note { color: var(--warn); }
+#order-foot .btn { flex: none; }
+
+/* ---- Place pieces ---- */
+.pl-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pl-piece { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-solid); color: var(--ink-2); font: 500 11.5px/1.2 var(--font-body); cursor: pointer; text-align: center; }
+.pl-piece:hover { border-color: var(--accent); color: var(--ink); }
+.pl-piece .i { width: 20px; height: 20px; }
+#viewport.placing canvas, .placing canvas { cursor: crosshair; }
+#place-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#place-bar[hidden] { display: none; }
+#place-bar .hint { font-size: 12.5px; }
+#place-tools { display: inline-flex; gap: 6px; align-items: center; }
+#place-tools[hidden] { display: none; }
+.pl-fields { margin-top: 12px; display: grid; gap: 6px; }
+.pl-fields[hidden] { display: none; }
+.pl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pl-grid label { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 3px; font: 600 11.5px/1 var(--font-body); color: var(--ink-3); }
+.pl-grid input { width: 100%; min-width: 0; height: 28px; padding: 0 4px; font-size: 12px; }
+.pl-grid em { font-style: normal; font-weight: 400; }
+
+/* ---- build sheet modal ---- */
+#modal-buildsheet .modal-foot { flex-wrap: wrap; }
+#modal-buildsheet .bs-name { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+#modal-buildsheet .bs-name input { flex: 1; min-width: 0; }
+#modal-buildsheet .bs-warn { margin: 0; padding: 8px 18px; color: var(--warn); font-size: 12px; border-bottom: 1px solid var(--line); }
+@media print {
+  body.printing-build > *:not(#modal-buildsheet) { display: none !important; }
+  body.printing-build #modal-buildsheet { position: static; display: block; padding: 0; background: #fff; backdrop-filter: none; }
+  body.printing-build #modal-buildsheet .modal { width: auto; max-height: none; box-shadow: none; border-radius: 0; overflow: visible; animation: none; }
+  body.printing-build #modal-buildsheet .modal-head, body.printing-build #modal-buildsheet .modal-foot, body.printing-build #modal-buildsheet .bs-name, body.printing-build #modal-buildsheet .bs-warn { display: none; }
+  body.printing-build #modal-buildsheet .modal-body { padding: 0; overflow: visible; background: #fff; }
+  body.printing-build #modal-buildsheet .sheet { box-shadow: none; padding: 0; }
+}
+@media (max-width: 760px) {
+  .pl-grid { grid-template-columns: repeat(2, 1fr); }
+  #modal-buildsheet .modal-foot .btn { flex: 1 1 40%; }
+}
+
 </style>
 </head>
 <body>
@@ -871,6 +1288,7 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
     <div class="sheet-grip"></div>
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-parts" aria-selected="true" aria-controls="pane-parts">Parts</button>
+      <button class="tab" role="tab" id="tab-order" aria-selected="false" aria-controls="pane-order">Order</button>
       <button class="tab" role="tab" id="tab-build" aria-selected="false" aria-controls="pane-build">Build</button>
       <button class="tab" role="tab" id="tab-views" aria-selected="false" aria-controls="pane-views">Views</button>
       <button class="tab" role="tab" id="tab-notes" aria-selected="false" aria-controls="pane-notes">Notes<span class="tab-badge" id="notes-badge" hidden></span></button>
@@ -889,6 +1307,11 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
         </div>
       </div>
       <div class="scroll" id="tree" role="tree" aria-label="Parts list"></div>
+    </section>
+
+    <section class="tabpane" id="pane-order" role="tabpanel" aria-labelledby="tab-order" hidden>
+      <div class="scroll" id="order"></div>
+      <div id="order-foot" class="empty"></div>
     </section>
 
     <section class="tabpane" id="pane-build" role="tabpanel" aria-labelledby="tab-build" hidden>
@@ -978,6 +1401,17 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
     <button class="btn outline" id="btn-measure-clear"><svg class="i sm"><use href="#i-trash"/></svg>Clear</button>
   </div>
   <div class="ad-drop panel" id="ad-drop" hidden aria-live="polite"><svg class="i"><use href="#i-ad-crane"/></svg><div><b></b><span></span></div></div>
+  <div class="toolbar-float panel" id="place-bar" hidden>
+    <span class="hint"></span>
+    <div id="place-tools" hidden>
+      <div class="seg" role="group" aria-label="Move or turn">
+        <button class="btn" type="button" data-mode="translate" aria-pressed="true">Move</button>
+        <button class="btn" type="button" data-mode="rotate" aria-pressed="false">Turn</button>
+      </div>
+      <button class="btn outline" type="button" id="place-delete"><svg class="i sm"><use href="#i-trash"/></svg>Delete</button>
+    </div>
+    <button class="btn outline" type="button" id="place-done">Done</button>
+  </div>
   <div class="toolbar-float panel" id="pin-bar" hidden>
     <span class="hint">Click the spot on the truck to pin a note. <b>Esc</b> to stop.</span>
     <button class="btn outline" id="btn-pin-done">Done</button>
@@ -1158,6 +1592,22 @@ body.embed #btn-addpin, body.embed [data-tool="pin"], body.embed #btn-pins-clear
       <span class="note" style="margin-right:auto">Uses the current view, paint and options.</span>
       <button class="btn outline" id="spec-download"><svg class="i sm"><use href="#i-download"/></svg>Download HTML</button>
       <button class="btn primary" id="spec-print"><svg class="i sm"><use href="#i-print"/></svg>Print or save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-buildsheet" hidden>
+  <div class="modal panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="bs-title">
+    <div class="modal-head"><h2 id="bs-title">Build sheet</h2><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="bs-name"><label for="bs-name" class="lbl" style="margin:0">Name</label><input class="ctl" id="bs-name" maxlength="80" placeholder="For example: Unit 14, plumbing truck"></div>
+    <p class="bs-warn">Prices come from Reading's list revised 12/11/2018 and may be out of date. This sheet is for planning with the body maker, not an order or a quote.</p>
+    <div class="modal-body spec-scroll"><div id="build-sheet" class="sheet"></div></div>
+    <div class="modal-foot">
+      <button class="btn outline" id="bs-csv" type="button"><svg class="i sm"><use href="#i-download"/></svg>CSV</button>
+      <button class="btn outline" id="bs-json" type="button"><svg class="i sm"><use href="#i-download"/></svg>JSON</button>
+      <button class="btn outline" id="bs-glb" type="button"><svg class="i sm"><use href="#i-cube-dl"/></svg>3D model</button>
+      <button class="btn outline" id="bs-html" type="button"><svg class="i sm"><use href="#i-download"/></svg>HTML</button>
+      <button class="btn primary" id="bs-print" type="button"><svg class="i sm"><use href="#i-print"/></svg>Print or save PDF</button>
     </div>
   </div>
 </div>
@@ -2460,7 +2910,7 @@ function loadStore() {
 const stored = loadStore();
 const state = {
   theme: stored.theme || 'system',
-  body: BODY_MODELS[stored.body] ? stored.body : "SLS098SRW1FA021201",
+  body: (BODY_MODELS[stored.body] || /^(SLS|CLS)\d{3}(SRW|DRW)/.test(stored.body || '')) ? stored.body : "SLS098SRW1FA021201",
   options: Object.assign(Object.fromEntries(OPTIONS.map((o) => [o.id, o.def])), stored.options || {}),
   variantSel: stored.variantSel || {},
   data: stored.data || null,           // user-edited data; null = factory
@@ -2501,7 +2951,7 @@ function persist() {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         theme: state.theme, body: state.body, options: state.options, variantSel: state.variantSel, data: state.data,
         custom: state.custom, notes: state.notes, explodeScale: state.explodeScale, views: state.views,
-        showTruck: state.showTruck, callouts: state.callouts, model: state.model, paint: state.paint, env: state.env, grid: state.grid, dims: state.dims, pins: window.__pinsSave ? window.__pinsSave() : state.pins, pinsOn: state.pinsOn, addons: state.addons
+        showTruck: state.showTruck, callouts: state.callouts, model: state.model, paint: state.paint, env: state.env, grid: state.grid, dims: state.dims, pins: window.__pinsSave ? window.__pinsSave() : state.pins, pinsOn: state.pinsOn, addons: state.addons, order: state.order, placed: state.placed
       }));
     } catch { /* storage unavailable: keep working without it */ }
   }, 250);
@@ -3205,6 +3655,7 @@ function variantsFor(baseId) {
 }
 
 function currentConfig() {
+  { const oc = window.__orderCfg && window.__orderCfg(); if (oc) return oc; }
   const b = BODY_MODELS[state.body];
   const o = {};
   for (const opt of OPTIONS) {
@@ -3220,6 +3671,7 @@ function currentConfig() {
 }
 
 function metaForSpec(id) {
+  { const om = window.__orderMeta && window.__orderMeta(id); if (om) return om; }
   if (/^(RS|CS)-D-/.test(id)) {
     const side = id.startsWith('RS') ? 1 : -1;
     const key = id.split('-').pop();
@@ -3276,6 +3728,7 @@ function addCustomParts() {
     const meta = { id: c.id, name: c.name, system: c.system || 'custom', material: c.material || '—', weight: c.weight || '', desc: c.desc || '', nodePath: `${c.system || 'custom'}/custom/${c.id}`, dimensions: `${l}" L x ${w}" W x ${h}" H` };
     registerPart(makePart(s, effectiveMeta(c.id, meta), { kind: 'custom', custom: true }));
   }
+  if (window.__placedBuild) window.__placedBuild();
 }
 
 
@@ -3651,6 +4104,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   downInfo = null;
   if (moved > 6 || !quick || btn !== 0) return;
   if (presenting) return;
+  if (window.__placeClick && window.__placeClick(e)) return;
   const hit = pickAt(e.clientX, e.clientY);
   if (state.tool === 'pin') { if (hit) addPin(hit); else closePinEditor(); return; }
   if (window.__pinOpen && window.__pinOpen()) { closePinEditor(); if (!hit) return; }
@@ -3894,6 +4348,7 @@ function selectPart(id, opts = {}) {
   if (p && opts.focus) focusPart(p);
   if (p && opts.reveal) revealInTree(p.id);
   invalidate();
+  if (window.__placedSelect) window.__placedSelect();
 }
 function revealInTree(id) {
   const row = $('tree').querySelector(`[data-id="${CSS.escape(id)}"]`);
@@ -3903,7 +4358,7 @@ function revealInTree(id) {
   row.scrollIntoView({ block: 'nearest' });
 }
 function kindBadge(p) {
-  return { catalog: ['Catalog item', '--ok'], ref: ['Reference', '--ink-3'], custom: ['Custom', '--sys-custom'], imported: ['From model', '--sys-imported'], data: ['Data only', '--warn'], model: ['3D model part', '--sys-storage'], addon: ['Add-on', '--sys-equip'] }[p.kind] || ['Reference', '--ink-3'];
+  return { catalog: ['Catalog item', '--ok'], ref: ['Reference', '--ink-3'], custom: ['Custom', '--sys-custom'], imported: ['From model', '--sys-imported'], data: ['Data only', '--warn'], model: ['3D model part', '--sys-storage'], addon: ['Add-on', '--sys-equip'], placed: ['Placed piece', '--sys-equip'] }[p.kind] || ['Reference', '--ink-3'];
 }
 function fmtEnvelope(p) {
   if (p.dataOnly) return '—';
@@ -3959,6 +4414,8 @@ function renderDetails() {
   $('part-notes').value = state.notes[p.id] || '';
   $('act-delete').hidden = !p.custom;
   if (window.__addonDetails) window.__addonDetails(p);
+  if (window.__placedDetails) window.__placedDetails(p);
+  else if ($('act-delete')) $('act-delete').replaceChildren(icon('trash'), 'Delete');
 }
 $('det-close').addEventListener('click', () => selectPart(null));
 $('det-copy').addEventListener('click', () => copyText($('det-id').textContent, 'Part number copied'));
@@ -3992,6 +4449,7 @@ $('variant-select').addEventListener('change', (e) => {
 });
 $('act-delete').addEventListener('click', () => {
   const id = state.selected;
+  if (window.__placedRemove && window.__placedRemove(id)) { persist(); selectPart(null); rebuild(); toast(`Deleted ${id}`); return; }
   state.custom = state.custom.filter((c) => c.id !== id);
   persist();
   selectPart(null);
@@ -4170,6 +4628,7 @@ function renderBuild() {
       el('p', { class: 'desc', style: 'margin:0' }, el('b', { text: state.importName }), ` · ${parts.length} parts. Sizes and measurements are shown in metres, the glTF standard unit.`),
       el('button', { class: 'btn outline', type: 'button', onclick: () => backToBody() }, icon('reset'), state.model === 'truck' ? 'Back to the service truck' : 'Back to the configurable body')
     ));
+    if (window.__placeSection) box.append(window.__placeSection());
     return;
   }
   const modelSel = el('select', { class: 'ctl', id: 'model-select' },
@@ -4178,7 +4637,8 @@ function renderBuild() {
   modelSel.value = state.mode;
   modelSel.addEventListener('change', () => switchModel(modelSel.value));
   box.append(el('div', { class: 'section' }, el('div', { class: 'field' }, el('label', { for: 'model-select', text: 'Model' }), modelSel)));
-  if (state.mode === 'truck') { renderTruckBuild(box); return; }
+  if (state.mode === 'truck') { renderTruckBuild(box); if (window.__placeSection) box.append(window.__placeSection()); return; }
+  if (window.__orderBuildPane && window.__orderBuildPane(box)) return;
   const d = dataset();
   const b = BODY_MODELS[state.body];
   const bodySel = el('select', { class: 'ctl', id: 'body-select' },
@@ -4231,6 +4691,7 @@ function renderBuild() {
   box.append(el('div', { class: 'section' },
     el('label', { class: 'opt', for: 'chk-truck', style: 'grid-template-columns:20px 1fr' }, truck, el('div', {}, el('b', { text: 'Show the truck' }), el('span', { text: 'Cab, frame and wheels for scale' })))
   ));
+  if (window.__placeSection) box.append(window.__placeSection());
   updateTitleBlock(total);
 }
 
@@ -4846,13 +5307,16 @@ function loadImportedScene(root, fileName) {
   const total = new THREE.Box3().setFromObject(root);
   const size = total.getSize(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  const s = 150 / maxDim;
+  // a vehicle-sized model is shown at real size in inches, like the built-in truck, so pieces fit it:
+  // glTF stores metres, but many exports are really in centimetres or millimetres
+  const unitIn = maxDim >= 1.5 && maxDim <= 30 ? 39.37 : maxDim >= 150 && maxDim < 1500 ? 39.37 / 100 : maxDim >= 1500 && maxDim <= 30000 ? 39.37 / 1000 : 0;
+  const s = unitIn || 150 / maxDim;
   const c = total.getCenter(new THREE.Vector3());
   const M = new THREE.Matrix4().makeTranslation(-c.x * s, GROUND_Y - total.min.y * s, -c.z * s).multiply(new THREE.Matrix4().makeScale(s, s, s));
 
   state.mode = 'imported';
   state.importName = fileName.replace(/\.(glb|gltf)$/i, '');
-  state.importUnitScale = s; // glTF units are metres
+  state.importUnitScale = unitIn ? 39.37 : s; // scene units per metre
   state.selected = null; state.hidden.clear(); state.isolate = null; state.sysFilter = 'all';
   state.explodeScale = {};
   clearParts();
@@ -6773,7 +7237,7 @@ const AD = (() => {
     B.add('zinc', cyl(r * 1.45, 0.12, axis, x + o.x * 0.06, y + o.y * 0.06, z + o.z * 0.06, 16));
     B.add('zinc', hex(r * 1.15, r * 0.75, axis, x + o.x * (0.12 + r * 0.375), y + o.y * (0.12 + r * 0.375), z + o.z * (0.12 + r * 0.375)));
   }
-  api._g = { cbox, cyl, rod, plate, hull2 };
+  api._g = { cbox, cyl, rod, plate, hull2, hex, tube, bolt }; api.Bucket = Bucket;
 
   // ---- heavy-duty pintle bumper ---------------------------------------------------
   // replaces the step and receiver; the plate, plate bracket, mud flaps and lamps stay
@@ -7296,6 +7760,7 @@ function setAddon(slot, id, opts = {}) {
   if (slot === 'rack' && id === 'on' && prev.crane !== 'none') { next.crane = 'none'; note = ' The crane comes off, because the rack upright needs that corner.'; }
   state.addons = AD.clean(next);
   if (state.addons.crane === 'none') { state.craneWork = false; craneCur = 0; }
+  if (window.__orderFromAddons) window.__orderFromAddons(slot, state.addons[slot]);
   if (state.addons.tailgate !== prev.tailgate || state.addons.bumper !== prev.bumper) {
     // drop a selection that points at a part that is going away
     if (state.selected && SLOT_OF_PART[state.selected] && !ADDON_PART[SLOT_OF_PART[state.selected]]) state.selected = null;
@@ -7502,6 +7967,1316 @@ window.__addonsFromShare = (o) => {
   if (!same && state.mode === 'truck' && truckAsset) rebuild();
   else { applyAnimatedState(); syncAddonUI(); }
 };
+
+// ---------------------------------------------------------------------
+// Order: pick a chassis, a body maker and a body, then options from the
+// parts sheet (catalog/parts.csv), with a live price, fitment rules and a
+// build sheet. The parts sheet is the single source of truth: edit it in a
+// spreadsheet, put it next to the page (or load it here) and the app follows.
+// ---------------------------------------------------------------------
+const PRICE_SOURCE = 'Reading Truck Body list prices, revised 12/11/2018';
+const PRICE_WARN = 'Prices come from Reading\'s list revised 12/11/2018 and may be out of date. They are list prices, F.O.B. Reading, PA, before any discount, freight or install. Confirm every price with Reading before you order.';
+const CAT_KEY = 'sbi:catalog';
+const PART_COLS = ['part_id', 'manufacturer', 'category', 'family', 'display_name', 'series', 'body_fit', 'material_fit', 'chassis_make', 'ca', 'weight_lbs', 'base_price', 'price_basis', 'qty_max', 'side', 'mount_point', 'choose_one', 'requires', 'excludes', 'adds', 'required_when', 'model', 'glb_model_path', 'source_page', 'notes'];
+const CHASSIS_COLS = ['chassis_id', 'make', 'model', 'cab_style', 'rear_wheels', 'ca', 'flags', 'notes'];
+const SERIES_NAME = { SL: 'SL', CL: 'Classic II' };
+const CAT_ORDER = ['Body construction', 'Compartments and storage', 'Locks and security', 'Lighting and electrical', 'Bed covers', 'Racks', 'Crane', 'Bumpers, tailgates and hitches', 'Paint and coatings', 'Trim and protection', 'Mounting kits', 'Credits'];
+
+function parseCSV(text) {
+  const rows = []; let row = [], f = '', q = false;
+  text = String(text || '').replace(/^﻿/, '');
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  const clean = rows.filter((r) => r.some((x) => x.trim() !== ''));
+  if (!clean.length) return { head: [], rows: [] };
+  const head = clean[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, '_'));
+  return { head, rows: clean.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? '').trim()]))) };
+}
+function toCSV(rows, cols) {
+  const cell = (v) => { const s = v == null ? '' : String(v); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n') + '\r\n';
+}
+const listOf = (s) => String(s || '').split(';').map((x) => x.trim()).filter(Boolean);
+const num = (s) => { if (s == null || String(s).trim() === '') return null; const v = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(v) ? v : null; };
+
+function normPart(r) {
+  const id = r.part_id;
+  return {
+    id, mfr: r.manufacturer || '', cat: r.category || 'Other', fam: r.family || id, name: r.display_name || id,
+    series: listOf(r.series), fit: listOf(r.body_fit), mat: (r.material_fit || '').toLowerCase(), makes: listOf(r.chassis_make),
+    ca: listOf(r.ca).map(Number).filter(Boolean), wt: num(r.weight_lbs), price: num(r.base_price), basis: r.price_basis || '',
+    qtyMax: Math.max(1, Math.round(num(r.qty_max) || 1)), side: (r.side || '').toLowerCase(), mount: r.mount_point || '',
+    group: r.choose_one || '', requires: listOf(r.requires), excludes: listOf(r.excludes), adds: listOf(r.adds), when: r.required_when || '',
+    model: listOf(r.model), glb: r.glb_model_path || '', page: r.source_page || '', notes: r.notes || '', raw: r
+  };
+}
+function buildCatalog(partsText, chassisText, source) {
+  const P = parseCSV(partsText);
+  const need = ['part_id', 'manufacturer', 'category', 'display_name', 'base_price', 'weight_lbs'];
+  const missing = need.filter((c) => !P.head.includes(c));
+  if (missing.length) throw new Error(`The parts sheet needs these columns: ${missing.join(', ')}`);
+  const parts = [], byId = new Map(), problems = [];
+  P.rows.forEach((r, i) => {
+    if (!r.part_id) { problems.push(`Row ${i + 2} has no part_id`); return; }
+    if (byId.has(r.part_id)) { problems.push(`${r.part_id} is listed twice; the first row is used`); return; }
+    if (r.base_price && num(r.base_price) == null) problems.push(`${r.part_id}: base_price "${r.base_price}" isn't a number`);
+    const p = normPart(r); parts.push(p); byId.set(p.id, p);
+  });
+  if (!parts.some((p) => p.cat === 'Service bodies')) throw new Error('The parts sheet has no rows in the "Service bodies" category.');
+  let chassis = [];
+  if (chassisText) {
+    const C = parseCSV(chassisText);
+    chassis = C.rows.filter((r) => r.chassis_id && r.make).map((r) => ({
+      id: r.chassis_id, make: r.make, model: r.model || '', cab: r.cab_style || '', wheels: (r.rear_wheels || '').toUpperCase(),
+      ca: num(r.ca), flags: listOf(r.flags), notes: r.notes || '', raw: r
+    }));
+  }
+  return { parts, byId, chassis, problems, source, extra: P.head.filter((h) => !PART_COLS.includes(h)) };
+}
+const embeddedText = (id) => { const n = document.getElementById(id); return n ? n.textContent.replace(/^\s*\n/, '') : ''; };
+let CAT = null;
+{
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(CAT_KEY) || 'null'); } catch { saved = null; }
+  if (saved && saved.parts) {
+    try { CAT = buildCatalog(saved.parts, saved.chassis || embeddedText('cat-chassis'), { kind: 'file', name: saved.name || 'your parts sheet' }); }
+    catch { CAT = null; }
+  }
+  if (!CAT) CAT = buildCatalog(embeddedText('cat-parts'), embeddedText('cat-chassis'), { kind: 'built-in', name: 'built-in parts sheet' });
+}
+async function loadSiteCatalog() {
+  // on the website, catalog/parts.csv next to the page wins over the copy inside the page
+  if (CAT.source.kind === 'file' || !/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return;
+  try {
+    const base = new URL('catalog/', location.href);
+    const [a, b] = await Promise.all([fetch(new URL('parts.csv', base), { cache: 'no-cache' }), fetch(new URL('chassis.csv', base), { cache: 'no-cache' })]);
+    if (!a.ok) return;
+    const pt = await a.text(), ct = b.ok ? await b.text() : embeddedText('cat-chassis');
+    if (pt === embeddedText('cat-parts') && ct === embeddedText('cat-chassis')) { CAT.source = { kind: 'site', name: 'catalog/parts.csv on this site' }; renderOrder(); return; }
+    CAT = buildCatalog(pt, ct, { kind: 'site', name: 'catalog/parts.csv on this site' });
+    registerOrderBodies(); normalizeOrder(); renderOrder(); orderChanged({ quiet: true });
+  } catch { /* offline or not on the site: keep the built-in sheet */ }
+}
+
+// ---- order state ------------------------------------------------------
+const ORDER_DEF = { make: '', chassis: '', maker: 'Reading', series: 'all', body: '', sel: {}, drive: true, name: '', showAll: false };
+state.order = Object.assign({}, ORDER_DEF, stored.order || {});
+if (!state.order.sel || typeof state.order.sel !== 'object') state.order.sel = {};
+state.placed = Array.isArray(stored.placed) ? stored.placed.filter((p) => p && p.piece !== 'file') : [];
+
+const bodies = () => CAT.parts.filter((p) => p.cat === 'Service bodies');
+const orderBody = () => { const b = CAT.byId.get(state.order.body); return b && b.cat === 'Service bodies' ? b : null; };
+const orderChassis = () => CAT.chassis.find((c) => c.id === state.order.chassis) || null;
+function bodyInfo(b) {
+  const size = b.fit[0] || '';
+  const m = size.match(/^(\d+)(SW|DW)$/);
+  return { size, L: m ? +m[1] : 108, drw: m ? m[2] === 'DW' : false, ca: b.ca[0] || 60, series: b.series[0] || '' };
+}
+const MAKE_NAME = { GM: 'Chevrolet / GMC', International: 'International' };
+const makeName = (m) => MAKE_NAME[m] || m;
+const chassisLabel = (c) => `${makeName(c.make)} ${c.model} · ${c.cab} · ${c.wheels} · ${c.ca}" C/A`;
+function bodyShort(b) {
+  const i = bodyInfo(b);
+  return `${SERIES_NAME[i.series] || i.series} ${i.L}" ${i.drw ? 'DRW' : 'SRW'}`;
+}
+function registerOrderBodies() {
+  for (const b of bodies()) {
+    if (BODY_MODELS[b.id] && !BODY_MODELS[b.id].fromSheet) continue;
+    const i = bodyInfo(b);
+    BODY_MODELS[b.id] = { L: i.L, drw: i.drw, ca: i.ca, short: bodyShort(b), fromSheet: true };
+  }
+}
+registerOrderBodies();
+
+function bodyFitReasons(b, ch = orderChassis()) {
+  const out = [];
+  if (!ch) return out;
+  const i = bodyInfo(b);
+  if (i.drw && ch.wheels === 'SRW') out.push('needs a dual rear wheel chassis');
+  if (!i.drw && ch.wheels === 'DRW') out.push('is for a single rear wheel chassis');
+  if (ch.ca && i.ca !== ch.ca) out.push(`needs a ${i.ca}" C/A chassis`);
+  if (b.makes.length && !b.makes.includes(ch.make)) out.push(`isn't listed for ${makeName(ch.make)}`);
+  return out;
+}
+function material() {
+  for (const id of Object.keys(state.order.sel)) { const p = CAT.byId.get(id); if (p && p.fam === 'ALUMINUM') return 'aluminum'; }
+  return 'steel';
+}
+function sizesFor(p, series) {
+  const out = [];
+  for (const f of p.fit) { const [a, b] = f.includes(':') ? f.split(':') : [null, f]; if (!a || a === series) out.push(b); }
+  return out;
+}
+// why an option doesn't fit this build, or null if it does
+function optionFit(p, ctx = orderCtx()) {
+  if (!ctx.body) return 'Pick a body first';
+  if (p.cat === 'Service bodies') return 'This is a body';
+  if (p.mfr && p.mfr !== ctx.body.mfr && !/^choose/i.test(p.mfr)) return `From ${p.mfr}`;
+  if (p.series.length && !p.series.includes(ctx.info.series)) return `Not offered on ${SERIES_NAME[ctx.info.series] || ctx.info.series} bodies`;
+  if (p.fit.length) {
+    const ok = sizesFor(p, ctx.info.series);
+    if (!ok.includes(ctx.info.size)) return ok.length ? `Fits ${ok.map(sizeName).join(', ')} bodies` : `Not offered on ${SERIES_NAME[ctx.info.series]} bodies`;
+  }
+  if (p.mat && p.fam !== 'ALUMINUM' && p.mat !== ctx.mat) return `For ${p.mat} bodies`;
+  if (p.makes.length && ctx.chassis && !p.makes.includes(ctx.chassis.make)) return `For ${p.makes.map(makeName).join(', ')} chassis`;
+  if (p.ca.length && ctx.chassis && ctx.chassis.ca && !p.ca.includes(ctx.chassis.ca)) return `For ${p.ca.join('" or ')}" C/A`;
+  return null;
+}
+const sizeName = (s) => s.replace(/^(\d+)(SW|DW)$/, (m, l, w) => `${l}" ${w === 'SW' ? 'SRW' : 'DRW'}`);
+function orderCtx() {
+  const body = orderBody();
+  return { body, info: body ? bodyInfo(body) : null, chassis: orderChassis(), mat: material() };
+}
+function chosenFams(sel = state.order.sel) {
+  const s = new Set();
+  for (const id of Object.keys(sel)) { const p = CAT.byId.get(id); if (p) s.add(p.fam); }
+  return s;
+}
+const meets = (tokens, fams) => tokens.every((t) => t.split('|').some((x) => fams.has(x)));
+function whenHolds(expr, ctx, fams) {
+  if (!expr) return false;
+  return expr.split(';').every((cond) => {
+    const [k, v] = cond.split('=').map((x) => (x || '').trim());
+    const vals = (v || '').split('|');
+    const test = (val) => {
+      const neg = val.startsWith('!'), x = neg ? val.slice(1) : val;
+      let r;
+      if (k === 'make') r = !!ctx.chassis && ctx.chassis.make === x;
+      else if (k === 'flag') r = !!ctx.chassis && ctx.chassis.flags.includes(x);
+      else if (k === 'size') r = !!ctx.info && ctx.info.size === x;
+      else if (k === 'opt') r = fams.has(x);
+      else if (k === 'series') r = !!ctx.info && ctx.info.series === x;
+      else r = false;
+      if (neg && (k === 'make' || k === 'flag') && !ctx.chassis) return false;
+      return neg ? !r : r;
+    };
+    return vals.some(test);
+  });
+}
+// a chosen part's conflicts with the rest of the order
+function conflictsOf(p, sel) {
+  const out = [];
+  for (const id of Object.keys(sel)) {
+    if (id === p.id) continue;
+    const q = CAT.byId.get(id); if (!q) continue;
+    if (p.group && q.group === p.group) out.push(q);
+    else if (p.excludes.includes(q.fam) || q.excludes.includes(p.fam) || (q.group && p.excludes.includes(q.group))) out.push(q);
+  }
+  return out;
+}
+// drop picks that no longer fit, swapping to the right size where the family has one
+function normalizeOrder() {
+  const o = state.order, notes = [];
+  if (o.body && !orderBody()) o.body = '';
+  if (o.chassis && !orderChassis()) o.chassis = '';
+  if (!orderBody()) return notes;
+  for (let pass = 0; pass < 3; pass++) {
+    const ctx = orderCtx();
+    for (const id of Object.keys(o.sel)) {
+      const p = CAT.byId.get(id);
+      if (!p) { delete o.sel[id]; continue; }
+      if (!optionFit(p, ctx)) continue;
+      const prev = o.sel[id]; delete o.sel[id];
+      const alt = CAT.parts.find((q) => q.fam === p.fam && q.id !== p.id && !optionFit(q, ctx) && !conflictsOf(q, o.sel).length);
+      if (alt) { o.sel[alt.id] = { ...prev, qty: Math.min(prev.qty || 1, alt.qtyMax) }; notes.push(`${p.id} became ${alt.id}`); }
+      else notes.push(`${p.name} (${p.id}) came off: ${optionFit(p, ctx).toLowerCase()}`);
+    }
+    const fams = chosenFams();
+    for (const id of Object.keys(o.sel)) {
+      const p = CAT.byId.get(id);
+      if (p.requires.length && !meets(p.requires, fams)) { delete o.sel[id]; notes.push(`${p.name} came off: it needs ${reqText(p.requires)}`); }
+    }
+  }
+  return notes;
+}
+function famLabel(fam) {
+  const p = CAT.parts.find((q) => q.fam === fam);
+  if (!p) return fam.toLowerCase();
+  return p.name.replace(/,.*$/, '').replace(/\s*\(.*\)$/, '');
+}
+const reqText = (tokens) => tokens.map((t) => t.split('|').map(famLabel).join(' or ')).join(' and ');
+
+// what the order adds by itself: ship kits, chassis harnesses, mounting kits
+function autoLines(ctx = orderCtx()) {
+  const out = [];
+  if (!ctx.body) return out;
+  const sel = state.order.sel, fams = chosenFams();
+  const have = new Set(Object.keys(sel));
+  for (const id of Object.keys(sel)) {
+    const p = CAT.byId.get(id); if (!p) continue;
+    for (const a of p.adds) {
+      const q = CAT.byId.get(a);
+      if (q && !have.has(a)) { have.add(a); out.push({ p: q, qty: 1, side: sel[id].side || '', reason: `Comes with ${p.id}` }); }
+    }
+  }
+  for (const p of CAT.parts) {
+    if (!p.when || have.has(p.id)) continue;
+    if (!whenHolds(p.when, ctx, fams) || optionFit(p, ctx)) continue;
+    if (p.group && [...have].some((id) => CAT.byId.get(id)?.group === p.group)) continue;
+    if ([...have].some((id) => { const q = CAT.byId.get(id); return q && (q.excludes.includes(p.fam) || p.excludes.includes(q.fam)); })) continue;
+    have.add(p.id);
+    const first = (p.notes.match(/^[^.]*\./) || [p.notes])[0];
+    out.push({ p, qty: 1, side: '', reason: `Required: ${first || 'Reading lists it as required for this chassis and body.'}` });
+  }
+  return out;
+}
+
+// ---- picking ------------------------------------------------------------
+function pickBody(id) {
+  const o = state.order;
+  if (o.body === id) return;
+  const first = !o.body;
+  o.body = id;
+  if (first && !Object.keys(o.sel).some((k) => CAT.byId.get(k)?.group === 'PAINT')) {
+    const wr = CAT.parts.find((p) => p.group === 'PAINT' && p.price === 0 && !optionFit(p));
+    if (wr) o.sel[wr.id] = { qty: 1 };
+  }
+  const notes = normalizeOrder();
+  if (first && state.addons) {
+    // start from what's already on the truck, so picking a body doesn't take the add-ons off
+    for (const sl of AD.SLOTS) if (state.addons[sl.id] !== AD.DEFAULTS[sl.id]) window.__orderFromAddons(sl.id, state.addons[sl.id], { seed: true });
+  }
+  orderChanged({ refit: true });
+  const b = orderBody();
+  toast(`Body: ${bodyShort(b)}, ${b.id}.` + (notes.length ? ` ${notes.slice(0, 2).join('. ')}.` : ''));
+}
+function pickOption(id, on, opts = {}) {
+  const o = state.order, p = CAT.byId.get(id);
+  if (!p) return;
+  if (!on) {
+    delete o.sel[id];
+    const notes = normalizeOrder();
+    orderChanged();
+    if (!opts.quiet) toast(`Took off ${p.name}.` + (notes.length ? ` ${notes.join('. ')}.` : ''));
+    return;
+  }
+  const why = optionFit(p);
+  if (why) { if (!opts.quiet) toast(`${p.name}: ${why}.`); return false; }
+  if (p.requires.length && !meets(p.requires, chosenFams())) { if (!opts.quiet) toast(`${p.name} needs ${reqText(p.requires)} first.`); return false; }
+  const off = conflictsOf(p, o.sel);
+  for (const q of off) delete o.sel[q.id];
+  // another member of the same family swaps in place
+  for (const k of Object.keys(o.sel)) if (k !== id && CAT.byId.get(k)?.fam === p.fam && p.fam !== p.id) delete o.sel[k];
+  if (p.group === 'PAINT' && !opts.quiet) o.paintSet = true;
+  o.sel[id] = { qty: Math.min(opts.qty || (o.sel[id] && o.sel[id].qty) || 1, p.qtyMax), side: opts.side || (o.sel[id] && o.sel[id].side) || (p.side === 'choose' ? 'RS' : '') };
+  const notes = normalizeOrder();
+  orderChanged();
+  if (!opts.quiet) {
+    const gone = off.map((q) => q.name);
+    toast(`Added ${p.name}.` + (gone.length ? ` Replaced ${gone.slice(0, 2).join(' and ')}.` : '') + (notes.length ? ` ${notes.slice(0, 2).join('. ')}.` : ''));
+  }
+  return true;
+}
+
+// ---- lines, totals and placement on the body --------------------------
+function bodyGeo(info) {
+  const L = info.L, xF = 0, xCab = -3, axle = xCab + info.ca;
+  const hzL = L >= 132 ? 50 : L >= 108 ? 46 : 42;
+  const hzA = clamp(axle - hzL / 2, xF + 22, L - hzL - 22), hzB = hzA + hzL;
+  const fronts = hzA > 46 ? [[0, hzA / 2], [hzA / 2, hzA]] : [[0, hzA]];
+  return { L, hzA, hzB, fronts };
+}
+const MOUNTS = {
+  BODY: ['Whole body', (g) => [g.L / 2, 17, 0], 'none'],
+  FLOOR: ['Cargo floor', (g) => [g.L / 2, 0, 0]],
+  'TOP-BOTH': ['Top of both side compartments', (g) => [g.L / 2, 34, 37], 'both'],
+  'CS-SIDE': ['Curbside compartments', (g) => [g.L / 2, 14, -45]],
+  'BOTH-SIDES': ['Every compartment, both sides', (g) => [g.L / 2, 14, 45], 'both'],
+  'RS-FRONT-VERT': ['Roadside front vertical compartment', (g) => [g.fronts[0][1] / 2 + g.fronts[0][0] / 2, 20, 37]],
+  'CS-FRONT-VERT': ['Curbside front vertical compartment', (g) => [g.fronts[0][1] / 2 + g.fronts[0][0] / 2, 20, -37]],
+  'FRONT-VERT': ['Front vertical compartment', (g) => [(g.fronts[0][0] + g.fronts[0][1]) / 2, 14, 37], 'side'],
+  'FRONT-VERT2': ['Second front vertical compartment', (g) => { const f = g.fronts[1] || g.fronts[0]; return [(f[0] + f[1]) / 2, 14, 37]; }, 'side'],
+  'REAR-VERT': ['Rear vertical compartment', (g) => [(g.hzB + g.L) / 2, 14, 37], 'side'],
+  'THRU-FRONT': ['Front compartments, through the body', (g) => [(g.fronts[0][0] + g.fronts[g.fronts.length - 1][1]) / 2, 14, 0]],
+  'FRONT-BULKHEAD': ['Front bulkhead, facing the cargo bed', () => [1, 20, 0]],
+  'BED-COVER': ['Over the cargo bed', (g) => [g.L / 2, 34, 0]],
+  OVERHEAD: ['Overhead rack, over the compartments', (g) => [g.L * 0.4, 62, 0]],
+  'SIDE-RACK': ['Side of the body, on the compartment tops', (g) => [g.L / 2, 40, 47], 'both'],
+  'CAB-PROTECT': ['Behind the cab, on the front of the body', () => [-4, 36, 0]],
+  'REAR-CORNER-RS': ['Roadside rear corner, on the rear vertical compartment', (g) => [g.L - 8, 34, 37]],
+  'REAR-BUMPER': ['Rear bumper', (g) => [g.L + 5, -10, 0]],
+  TAILGATE: ['Tailgate', (g) => [g.L, 6, 0]],
+  'REAR-HITCH': ['Receiver under the rear bumper', (g) => [g.L + 9, -14, 0]],
+  REAR: ['Rear of the body', (g) => [g.L, 10, 0]],
+  'WHEELHOUSE-BOTH': ['Behind both rear wheels', (g) => [g.hzB + 3, -10, 44], 'both'],
+  'WHEELHOUSE-CS': ['Curbside wheelhouse', (g) => [(g.hzA + g.hzB) / 2, 6, -45]],
+  'WHEELHOUSE-RS': ['Roadside wheelhouse panel', (g) => [(g.hzA + g.hzB) / 2, 6, 45]],
+  'FRONT-BOTH': ['Front of both side compartments', () => [1, 30, 37], 'both'],
+  ELECTRICAL: ['Wiring at the rear lights', null],
+  CHASSIS: ['Body to chassis mounting', null],
+  CAB: ['In the cab', null]
+};
+function placeLine(p, side, g) {
+  const m = MOUNTS[p.mount] || [p.mount ? p.mount.toLowerCase().replace(/-/g, ' ') : '—', null];
+  let [label, fn, kind] = m;
+  let xyz = fn ? fn(g) : null;
+  if (p.id === 'LH-AL-CHK') xyz = [g.hzA - 4, -2, -45];
+  if (p.id === 'RH-AL-CHK') xyz = [g.hzB + 4, -2, -45];
+  let sideTxt = kind === 'both' ? 'Both' : '';
+  if (side === 'RS' || side === 'CS') { sideTxt = side === 'RS' ? 'Roadside' : 'Curbside'; if (xyz) xyz = [xyz[0], xyz[1], (side === 'RS' ? 1 : -1) * Math.abs(xyz[2])]; }
+  else if (xyz && kind !== 'both' && kind !== 'side') sideTxt = xyz[2] > 1 ? 'Roadside' : xyz[2] < -1 ? 'Curbside' : '';
+  if (kind === 'side' && !side) sideTxt = 'Roadside';
+  if (kind === 'none') xyz = null;
+  return { loc: label, side: sideTxt, xyz };
+}
+function orderLines() {
+  const ctx = orderCtx();
+  if (!ctx.body) return null;
+  const g = bodyGeo(ctx.info);
+  const lines = [];
+  const add = (p, qty, side, auto, reason) => {
+    const pl = placeLine(p, side, g);
+    lines.push({ p, qty, side, auto, reason, ...pl, price: p.price, wt: p.wt });
+  };
+  add(ctx.body, 1, '', false, '');
+  const cats = [...CAT_ORDER, ...new Set(CAT.parts.map((p) => p.cat))];
+  const sel = Object.entries(state.order.sel).map(([id, v]) => [CAT.byId.get(id), v]).filter(([p]) => p);
+  sel.sort((a, b) => cats.indexOf(a[0].cat) - cats.indexOf(b[0].cat) || CAT.parts.indexOf(a[0]) - CAT.parts.indexOf(b[0]));
+  for (const [p, v] of sel) add(p, v.qty || 1, v.side || '', false, '');
+  for (const a of autoLines(ctx)) add(a.p, a.qty, a.side, true, a.reason);
+  let n = 0;
+  for (const l of lines) l.n = l.xyz ? ++n : null;
+  let price = 0, wt = 0, unpriced = [];
+  for (const l of lines) {
+    if (l.price == null) unpriced.push(l); else price += l.price * l.qty;
+    if (l.wt != null) wt += l.wt * l.qty;
+  }
+  const warn = orderWarnings(ctx, lines);
+  return { ctx, g, lines, price, wt, unpriced, warn };
+}
+function orderWarnings(ctx, lines) {
+  const w = [];
+  if (!ctx.chassis) w.push('Pick the chassis to check fitment and add the light harness and mounting kits it needs.');
+  const bf = ctx.chassis ? bodyFitReasons(ctx.body, ctx.chassis) : [];
+  if (bf.length) w.push(`This body ${bf.join(' and ')}.`);
+  const fams = new Set(lines.map((l) => l.p.fam));
+  if (/Ready Now/i.test(ctx.body.notes) || ctx.body.page === 'SB-1') {
+    if (lines.length > 2) w.push('Reading sells this body as a Ready Now body and says Ready Now bodies can\'t be modified. Options mean a configured body, whose base price is blank in this copy of the list, so ask Reading for the configured price.');
+    else w.push('The body price is Reading\'s Ready Now price. The configurable base price table on page SB-2 is blank in this copy of the list.');
+  }
+  if (!fams.has('BUMPER')) w.push('Reading ships bumpers loose and says one must be ordered with the body. Pick one under Bumpers, tailgates and hitches.');
+  if (!fams.has('HARNESS') && !fams.has('NO-LIGHTS') && ctx.chassis) w.push('The light harness is chassis specific and isn\'t listed for this chassis. Ask Reading which harness it needs.');
+  if (ctx.chassis && ctx.chassis.make === 'Ford' && !fams.has('DEF-CUP')) w.push('A diesel Ford needs a DEF fill cup and a fuel fill cutout. Add them if this chassis is diesel.');
+  if ((fams.has('LATCH-MATIC') || fams.has('LM-LED') || fams.has('C2-60')) && (fams.has('TANK-COMP') || fams.has('TANK-COMP-RS'))) w.push('Reading says Latch-Matic can\'t be used with a vented compartment.');
+  if (fams.has('CRANE') && fams.has('LADDER-OH')) w.push('The 3D truck can\'t show the crane and the overhead ladder rack together, because the crane sits where the rack\'s rear upright was. Check the layout with Reading.');
+  for (const l of lines) if (/confirm the count/i.test(l.p.notes)) w.push(`${l.p.name}: the list prices it each but doesn't say how many a rack needs. Confirm the count with Reading.`);
+  return w;
+}
+const fmtMoney = (v) => (v == null ? '—' : `${v < 0 ? '−' : ''}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+
+// ---- the Order pane ---------------------------------------------------
+const openCats = new Set(['Body construction', 'Compartments and storage', 'Bumpers, tailgates and hitches']);
+function renderOrder() {
+  const box = $('order'); if (!box) return;
+  const top = box.scrollTop;
+  const act = document.activeElement, focusId = act && box.contains(act) ? (act.id || (act.dataset && act.dataset.id ? `[data-id="${act.dataset.id}"]` : '')) : '';
+  try { renderOrderInner(box); } finally {
+    box.scrollTop = top;
+    if (focusId) { const n = focusId.startsWith('[') ? box.querySelector(focusId) : document.getElementById(focusId); if (n && n.focus) n.focus({ preventScroll: true }); }
+  }
+}
+function renderOrderInner(box) {
+  box.replaceChildren();
+  const o = state.order;
+  // where the sheet came from
+  const src = CAT.source;
+  const fileIn = el('input', { type: 'file', accept: '.csv,text/csv', hidden: true, id: 'cat-file' });
+  fileIn.addEventListener('change', () => { const f = fileIn.files[0]; fileIn.value = ''; if (f) loadCatalogFile(f); });
+  box.append(el('div', { class: 'section ord-src' },
+    el('div', { class: 'row-between' },
+      el('span', { class: 'lbl', style: 'margin:0', text: 'Parts sheet' }),
+      el('div', { style: 'display:flex;gap:2px' },
+        el('button', { class: 'btn', type: 'button', id: 'cat-load', title: 'Load an edited parts sheet (.csv)', onclick: () => fileIn.click() }, icon('upload'), 'Load'),
+        el('button', { class: 'btn', type: 'button', id: 'cat-download', title: 'Download the parts sheet to edit in a spreadsheet', onclick: downloadCatalog }, icon('download'), 'Download'),
+        src.kind === 'file' ? el('button', { class: 'btn', type: 'button', id: 'cat-reset', title: 'Go back to the built-in parts sheet', onclick: resetCatalog }, icon('reset')) : null)),
+    el('p', { class: 'note', style: 'margin:0' }, `${CAT.parts.length} parts and ${CAT.chassis.length} chassis from ${src.kind === 'file' ? `${src.name}, loaded in this browser` : src.name}. `, el('b', { text: 'Prices may be out of date:' }), ` they come from ${PRICE_SOURCE}.`),
+    CAT.problems.length ? el('p', { class: 'note warn', style: 'margin:0', text: `${CAT.problems.length} rows need a look: ${CAT.problems.slice(0, 3).join('; ')}${CAT.problems.length > 3 ? '…' : ''}` }) : null,
+    fileIn));
+
+  // 1 chassis
+  const makes = [...new Set(CAT.chassis.map((c) => c.make))];
+  const makeSel = el('select', { class: 'ctl', id: 'ord-make', 'aria-label': 'Chassis make' }, el('option', { value: '', text: 'Any make' }), ...makes.map((m) => el('option', { value: m, text: makeName(m) })));
+  makeSel.value = o.make || '';
+  makeSel.addEventListener('change', () => { o.make = makeSel.value; const ch = orderChassis(); if (ch && o.make && ch.make !== o.make) o.chassis = ''; orderChanged(); });
+  const chList = CAT.chassis.filter((c) => !o.make || c.make === o.make);
+  const chSel = el('select', { class: 'ctl', id: 'ord-chassis', 'aria-label': 'Chassis' }, el('option', { value: '', text: 'Not picked yet' }), ...chList.map((c) => el('option', { value: c.id, text: chassisLabel(c) })));
+  chSel.value = o.chassis || '';
+  chSel.addEventListener('change', () => {
+    o.chassis = chSel.value; const ch = orderChassis(); if (ch) o.make = ch.make;
+    const b = orderBody(); const why = b && ch ? bodyFitReasons(b, ch) : [];
+    const notes = normalizeOrder(); orderChanged();
+    if (ch) toast(`Chassis: ${chassisLabel(ch)}.` + (why.length ? ` Your body ${why.join(' and ')}.` : '') + (notes.length ? ` ${notes.slice(0, 2).join('. ')}.` : ''));
+  });
+  const ch = orderChassis();
+  box.append(el('div', { class: 'section' },
+    el('span', { class: 'lbl', text: '1  Chassis' }),
+    el('div', { class: 'ord-two' }, makeSel, chSel),
+    ch && ch.notes ? el('p', { class: 'note', style: 'margin:0', text: ch.notes }) : null));
+
+  // 2 body maker
+  const makers = [...new Set(bodies().map((b) => b.mfr))];
+  if (!makers.includes(o.maker)) o.maker = makers[0] || '';
+  box.append(el('div', { class: 'section' },
+    el('span', { class: 'lbl', text: '2  Body maker' }),
+    el('div', { class: 'chips', role: 'group', 'aria-label': 'Body maker' },
+      ...makers.map((m) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(o.maker === m), onclick: () => { o.maker = m; orderChanged(); } }, m)),
+      el('span', { class: 'chip plGhost', title: 'Add their rows to the parts sheet to see them here', text: 'Others: add to the sheet' })),
+    el('p', { class: 'note', style: 'margin:0', text: 'Reading SL and Classic II service bodies are loaded. Other makers, and Reading\'s Cranemaster and HD bodies, need their rows added to the parts sheet.' })));
+
+  // 3 body
+  const series = [...new Set(bodies().filter((b) => b.mfr === o.maker).map((b) => bodyInfo(b).series))];
+  const list = bodies().filter((b) => b.mfr === o.maker && (o.series === 'all' || bodyInfo(b).series === o.series));
+  const fit = [], nofit = [];
+  for (const b of list) (bodyFitReasons(b).length ? nofit : fit).push(b);
+  const card = (b) => {
+    const i = bodyInfo(b), why = bodyFitReasons(b), on = o.body === b.id;
+    return el('button', { type: 'button', class: 'ord-body' + (why.length ? ' na' : ''), role: 'radio', 'aria-checked': String(on), 'data-id': b.id, onclick: () => pickBody(b.id) },
+      el('b', { text: bodyShort(b) }),
+      el('span', { class: 'mono', text: b.id }),
+      el('span', { text: `${i.ca}" C/A · ${fmtLb(b.wt)} · ${b.makes.map(makeName).join(', ')}` }),
+      why.length ? el('span', { class: 'why', text: `Doesn't fit: ${why.join(', ')}` }) : null,
+      el('em', { text: fmtMoney(b.price) }));
+  };
+  const bodySec = el('div', { class: 'section' },
+    el('span', { class: 'lbl', text: '3  Body' }),
+    series.length > 1 ? el('div', { class: 'chips', role: 'group', 'aria-label': 'Body series' },
+      ...['all', ...series].map((s) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(o.series === s), onclick: () => { o.series = s; orderChanged(); } }, s === 'all' ? 'All' : SERIES_NAME[s] || s))) : null,
+    el('div', { class: 'ord-bodies', role: 'radiogroup', 'aria-label': 'Body' }, ...fit.map(card)),
+    !fit.length ? el('p', { class: 'note', style: 'margin:0', text: ch ? `No ${o.maker} body in the sheet fits a ${ch.wheels} chassis with a ${ch.ca}" C/A.` : 'No bodies match.' }) : null);
+  if (nofit.length) {
+    const d = el('details', { class: 'ord-more' }, el('summary', { text: `${nofit.length} more don't fit this chassis` }), el('div', { class: 'ord-bodies' }, ...nofit.map(card)));
+    if (nofit.some((b) => b.id === o.body)) d.open = true;
+    bodySec.append(d);
+  }
+  box.append(bodySec);
+
+  const b = orderBody();
+  if (!b) { box.append(el('div', { class: 'section' }, el('p', { class: 'note', style: 'margin:0', text: 'Pick a body to see the options that fit it, with prices and weights.' }))); renderOrderFoot(); return; }
+
+  // 4 options by category
+  const ctx = orderCtx();
+  const autos = autoLines(ctx);
+  const autoIds = new Set(autos.map((a) => a.p.id));
+  const optSec = el('div', { class: 'section' }, el('span', { class: 'lbl', text: '4  Options' }));
+  const fams = new Map();
+  for (const p of CAT.parts) {
+    if (p.cat === 'Service bodies') continue;
+    if (p.mfr && p.mfr !== b.mfr && !/^choose/i.test(p.mfr)) continue;
+    const k = p.cat + '\u0000' + p.fam;
+    if (!fams.has(k)) fams.set(k, []);
+    fams.get(k).push(p);
+  }
+  const cats = [...CAT_ORDER, ...new Set(CAT.parts.map((p) => p.cat))].filter((c, i, a) => a.indexOf(c) === i && c !== 'Service bodies');
+  for (const cat of cats) {
+    const rows = [], na = [];
+    let count = 0;
+    for (const [k, members] of fams) {
+      if (!k.startsWith(cat + '\u0000')) continue;
+      const ok = members.filter((p) => !optionFit(p, ctx));
+      if (!ok.length) { na.push([members[0], optionFit(members[0], ctx)]); continue; }
+      const chosen = ok.find((p) => o.sel[p.id]) || members.find((p) => o.sel[p.id]);
+      const auto = !chosen && ok.find((p) => autoIds.has(p.id));
+      if (chosen || auto) count++;
+      rows.push(optRow(ok, chosen, auto && autos.find((a) => a.p.id === auto.id)));
+    }
+    if (!rows.length && !na.length) continue;
+    const d = el('details', { class: 'ord-cat', 'data-cat': cat }, el('summary', {}, el('span', { text: cat }), count ? el('span', { class: 'tab-badge', text: String(count) }) : null));
+    d.open = openCats.has(cat);
+    d.addEventListener('toggle', () => { if (d.open) openCats.add(cat); else openCats.delete(cat); });
+    d.append(...rows);
+    if (na.length) d.append(el('details', { class: 'ord-more' }, el('summary', { text: `${na.length} more don't fit this build` }),
+      ...na.map(([p, why]) => el('div', { class: 'opt na' }, el('span'), el('div', {}, el('b', { text: p.name }), el('span', { class: 'mono', text: p.id }), el('span', { class: 'why', text: why })), el('em', { text: fmtMoney(p.price) })))));
+    optSec.append(d);
+  }
+  box.append(optSec);
+
+  // 5 the 3D model
+  const sync = el('input', { type: 'checkbox', id: 'ord-drive' });
+  sync.checked = o.drive !== false;
+  sync.addEventListener('change', () => { o.drive = sync.checked; persist(); if (o.drive) applyOrderTo3D(true); renderOrder(); });
+  const how = state.mode === 'body' ? 'The configurable body follows this order: its size, aluminum, top boxes, "B" side, locks, wheel chocks, tailgate and ladder rack.'
+    : state.mode === 'truck' ? 'The detailed truck is a fixed 108" body, so it follows only the paint, crane, bumper, tailgate and ladder rack from this order. Switch to the configurable body to see the body you picked.'
+      : 'Your own model doesn\'t change with the order. Place the order\'s equipment on it from Build, under Place pieces.';
+  box.append(el('div', { class: 'section' },
+    el('span', { class: 'lbl', text: '5  See it in 3D' }),
+    el('label', { class: 'opt', for: 'ord-drive', style: 'grid-template-columns:20px 1fr' }, sync, el('div', {}, el('b', { text: 'Show this order on the 3D model' }), el('span', { text: how }))),
+    state.mode !== 'body' ? el('button', { class: 'btn outline', type: 'button', id: 'ord-see-body', onclick: () => { o.drive = true; persist(); switchModel('body'); } }, icon('body'), 'Show this body in 3D') : null));
+  renderOrderFoot();
+}
+function optRow(ok, chosen, auto) {
+  const o = state.order;
+  const cur = chosen || (auto && auto.p) || ok.find((p) => p.id === variantPref.get(p.fam)) || ok[0];
+  const on = !!chosen, locked = !!auto && !chosen;
+  const id = `ord-${cur.id.replace(/[^A-Za-z0-9_-]/g, '_')}`;
+  const input = el('input', { type: 'checkbox', id });
+  input.checked = on || locked;
+  input.disabled = locked;
+  const reqMissing = cur.requires.length && !meets(cur.requires, chosenFams());
+  input.addEventListener('change', () => {
+    if (input.checked) { if (pickOption(cur.id, true) === false) input.checked = false; }
+    else pickOption(cur.id, false);
+  });
+  const meta = el('div', {}, el('b', { text: cur.name }));
+  if (ok.length > 1) {
+    const vs = el('select', { class: 'ctl sm', 'aria-label': `${cur.name}: version` }, ...ok.map((p) => el('option', { value: p.id, text: variantLabel(p, ok) })));
+    vs.value = cur.id;
+    vs.addEventListener('change', () => {
+      const nid = vs.value;
+      if (on) { pickOption(nid, true, { quiet: false, qty: o.sel[cur.id]?.qty, side: o.sel[cur.id]?.side }); }
+      else { const p = CAT.byId.get(nid); variantPref.set(p.fam, nid); renderOrder(); }
+    });
+    meta.append(vs);
+  } else meta.append(el('span', { class: 'mono', text: cur.id }));
+  const extra = [];
+  if (on && cur.qtyMax > 1) {
+    const q = el('input', { type: 'number', class: 'ctl sm qty', min: '1', max: String(cur.qtyMax), value: String(o.sel[cur.id].qty || 1), 'aria-label': `${cur.name}: quantity` });
+    q.addEventListener('change', () => { o.sel[cur.id].qty = clamp(Math.round(+q.value || 1), 1, cur.qtyMax); orderChanged(); });
+    extra.push(el('span', { class: 'ord-qty' }, 'Qty ', q));
+  }
+  if (on && cur.side === 'choose') {
+    const s = el('select', { class: 'ctl sm', 'aria-label': `${cur.name}: side` }, el('option', { value: 'RS', text: 'Roadside' }), el('option', { value: 'CS', text: 'Curbside' }));
+    s.value = o.sel[cur.id].side || 'RS';
+    s.addEventListener('change', () => { o.sel[cur.id].side = s.value; orderChanged(); });
+    extra.push(s);
+  }
+  if (extra.length) meta.append(el('div', { class: 'ord-ctl' }, ...extra));
+  if (locked) meta.append(el('span', { class: 'ok', text: auto.reason }));
+  else if (reqMissing && !on) meta.append(el('span', { class: 'why', text: `Needs ${reqText(cur.requires)}` }));
+  if (cur.notes && (on || locked)) meta.append(el('span', { text: cur.notes }));
+  const tags = [];
+  if (cur.basis && cur.basis !== 'installed' && cur.basis !== 'list') tags.push(cur.basis);
+  if (cur.price == null) tags.push('price not listed');
+  if (tags.length) meta.append(el('span', { class: 'ord-tags', text: tags.join(' · ') }));
+  const right = el('em', {}, el('span', { text: fmtMoney(cur.price) }), el('span', { class: 'wt', text: cur.wt != null ? (cur.wt > 0 ? '+' : '') + fmtLb(cur.wt) : '' }));
+  return el('label', { class: 'opt ord-opt' + (on ? ' on' : '') + (locked ? ' auto' : '') + (reqMissing && !on ? ' na' : ''), for: id, 'data-fam': cur.fam }, input, meta, right);
+}
+const variantPref = new Map();
+function variantLabel(p, all) {
+  // name the difference between the versions, not the whole name again
+  const words = (s) => s.split(/,\s*/);
+  const base = words(all[0].name);
+  const diff = words(p.name).filter((w) => !all.every((q) => words(q.name).includes(w)));
+  const bits = [];
+  if (diff.length) bits.push(diff.join(', '));
+  if (p.mat && all.some((q) => q.mat !== p.mat)) bits.push(p.mat);
+  if (p.basis && all.some((q) => q.basis !== p.basis)) bits.push(p.basis);
+  if (!bits.length && base.length) bits.push(p.id);
+  return `${p.id} · ${bits.join(', ')} · ${fmtMoney(p.price)}`;
+}
+function renderOrderFoot() {
+  const f = $('order-foot'); if (!f) return;
+  const r = orderLines();
+  if (!r) { f.replaceChildren(el('span', { class: 'note', text: 'Pick a body to start an order.' })); f.classList.add('empty'); return; }
+  f.classList.remove('empty');
+  const opts = r.lines.length - 1;
+  f.replaceChildren(
+    el('div', { class: 'ord-tot' },
+      el('b', { id: 'ord-total', text: fmtMoney(r.price) }),
+      el('span', { text: `${fmtLb(r.wt)} · body + ${opts} item${opts === 1 ? '' : 's'}${r.unpriced.length ? ` · ${r.unpriced.length} without a price` : ''}` }),
+      el('span', { class: 'ord-src-note', text: 'List prices, Reading 12/11/2018' })),
+    el('button', { class: 'btn primary', type: 'button', id: 'btn-buildsheet', onclick: openBuildSheet }, icon('sheet'), 'Build sheet'));
+}
+let orderSaveT = 0;
+function orderChanged(opts = {}) {
+  persist();
+  renderOrder();
+  if (state.order.drive !== false) {
+    clearTimeout(orderSaveT);
+    orderSaveT = setTimeout(() => applyOrderTo3D(opts.refit), opts.quiet ? 0 : 60);
+  }
+}
+
+// ---- the 3D model follows the order -----------------------------------
+const LEGACY = {
+  '33906173': ['SPACEMAKER-BOX', 'SPACEMAKER-LIDS', 'SPACEMAKER-BRIGHT'], 'SML-BA-98-SW': ['SPACEMAKER-BRIGHT'], 'B-98-SW': ['B-SIDE'],
+  'ML-98A': ['MASTERLOCK', 'MASTERLOCK-B'], 'LM-98-108': ['LATCH-MATIC', 'LM-LED', 'C2-60'], 'LH-AL-CHK': ['LH-AL-CHK', 'RH-AL-CHK'],
+  'SB-010': ['LADDER-OH'], BUMPER: ['BUMPER'], 'AL-98SW': ['ALUMINUM']
+};
+const orderDrives = () => state.order.drive !== false && !!orderBody();
+window.__orderCfg = () => {
+  if (state.mode !== 'body' || !orderDrives()) return null;
+  if (state.body !== state.order.body) { state.body = state.order.body; persist(); }
+  const b = orderBody(), i = bodyInfo(b), f = chosenFams();
+  const has = (...x) => x.some((k) => f.has(k));
+  const cfg = {
+    bodyId: b.id, L: i.L, drw: i.drw, ca: i.ca,
+    aluminum: has('ALUMINUM'), topbox: has('SPACEMAKER-BOX', 'SPACEMAKER-LIDS', 'SPACEMAKER-BRIGHT'), brightLids: has('SPACEMAKER-BRIGHT'), bside: has('B-SIDE'),
+    ml: has('MASTERLOCK', 'MASTERLOCK-B'), lm: has('LATCH-MATIC', 'LM-LED', 'C2-60'), shelves: true, tailgate: !has('NO-TAILGATE'),
+    chock: has('LH-AL-CHK', 'RH-AL-CHK'), lights: !has('NO-LIGHTS'), rack: has('LADDER-OH'), tailgateVariant: 'SB-007'
+  };
+  cfg.active = { 'AL-98SW': cfg.aluminum, '33906173': cfg.topbox, 'SML-BA-98-SW': cfg.brightLids, 'B-98-SW': cfg.bside, 'ML-98A': cfg.ml, 'LM-98-108': cfg.lm, 'SB-006L1': true, 'SB-007': cfg.tailgate, 'LH-AL-CHK': cfg.chock, 'SB-009L': cfg.lights, 'SB-010': cfg.rack };
+  return cfg;
+};
+function partMeta(p, idOverride) {
+  return {
+    id: idOverride || p.id, name: p.name, system: p.cat === 'Service bodies' ? bodySystem() : 'storage', material: p.mat ? p.mat[0].toUpperCase() + p.mat.slice(1) : '—',
+    weight: p.wt != null ? `${p.wt} lb` : '', desc: [p.notes, p.price != null ? `List ${fmtMoney(p.price)}${p.basis ? `, ${p.basis}` : ''} (${PRICE_SOURCE}).` : 'No list price.'].filter(Boolean).join(' '),
+    dimensions: p.cat === 'Service bodies' ? `${bodyInfo(p).L}" long, 40" high, ${bodyInfo(p).ca}" C/A` : '', price: p.price
+  };
+}
+function bodySystem() { const f = FACTORY_CATALOG.find((c) => c.id === 'SLS098SRW1FA021201'); return (f && f.system) || 'structure'; }
+window.__orderMeta = (id) => {
+  if (state.mode !== 'body' || !orderDrives()) {
+    const p = CAT.byId.get(id);
+    if (p && p.cat === 'Service bodies' && BODY_MODELS[id] && BODY_MODELS[id].fromSheet) return { meta: partMeta(p), kind: 'catalog' };
+    return null;
+  }
+  if (id === state.order.body) return { meta: partMeta(orderBody()), kind: 'catalog' };
+  const fams = LEGACY[id];
+  if (!fams) return null;
+  const hit = Object.keys(state.order.sel).map((k) => CAT.byId.get(k)).find((p) => p && fams.includes(p.fam));
+  if (!hit) return null;
+  const base = FACTORY_CATALOG.find((c) => c.id === id) || {};
+  return { meta: { ...partMeta(hit, hit.id), system: base.system || 'storage' }, kind: 'catalog' };
+};
+function addonsFromOrder() {
+  const f = chosenFams(), sel = Object.keys(state.order.sel);
+  return AD.clean({
+    bumper: sel.includes('BUMPER-HD-PINTLE') ? 'hd' : 'std',
+    tailgate: sel.includes('TAILGATE-MESH') ? 'mesh' : f.has('NO-TAILGATE') ? 'none' : 'std',
+    crane: f.has('CRANE') ? 'e32' : 'none',
+    rack: f.has('LADDER-OH') ? 'on' : 'off'
+  });
+}
+let syncingFromAddons = false;
+function applyOrderTo3D(refit) {
+  if (!orderDrives() || syncingFromAddons) return;
+  const b = orderBody();
+  if (state.mode === 'body') {
+    const was = state.body;
+    state.body = b.id; persist();
+    rebuild({ refit: refit || was !== b.id, keepSelection: true });
+  } else if (state.mode === 'truck') {
+    const next = addonsFromOrder();
+    const paint = Object.keys(state.order.sel).map((k) => CAT.byId.get(k)).find((p) => p && p.group === 'PAINT');
+    const hx = paint && state.order.paintSet && (paint.model.find((m) => m.startsWith('paint:')) || '').slice(6);
+    if (hx && /^#[0-9a-f]{6}$/i.test(hx)) {
+      const named = PAINTS.find((q) => q.hex.toLowerCase() === hx.toLowerCase());
+      if (named) { if (state.paint.body !== named.id) setPaint('body', named.id); }
+      else if (state.paint.body !== 'custom' || (state.paint.bodyHex || '').toLowerCase() !== hx.toLowerCase()) setPaint('body', 'custom', hx);
+    }
+    if (AD.SLOTS.some((s) => state.addons[s.id] !== next[s.id])) {
+      state.addons = next;
+      if (next.crane === 'none') { state.craneWork = false; craneCur = 0; }
+      persist();
+      if (truckAsset) rebuild({ keepSelection: true });
+    }
+  }
+}
+// changing an add-on in Build updates the order, so the two stay in step
+window.__orderFromAddons = (slot, id, opt = {}) => {
+  if (!orderDrives()) return;
+  const o = state.order, ctx = orderCtx();
+  const famPick = (fam) => CAT.parts.find((p) => p.fam === fam && !optionFit(p, ctx) && (variantPref.get(fam) ? p.id === variantPref.get(fam) : true)) || CAT.parts.find((p) => p.fam === fam && !optionFit(p, ctx));
+  const dropFam = (fam) => { for (const k of Object.keys(o.sel)) if (CAT.byId.get(k)?.fam === fam) delete o.sel[k]; };
+  syncingFromAddons = true;
+  try {
+    if (slot === 'bumper') {
+      if (id === 'hd') pickOption('BUMPER-HD-PINTLE', true, { quiet: true });
+      else delete o.sel['BUMPER-HD-PINTLE'];
+    } else if (slot === 'tailgate') {
+      delete o.sel['TAILGATE-MESH']; dropFam('NO-TAILGATE');
+      if (id === 'mesh') pickOption('TAILGATE-MESH', true, { quiet: true });
+      if (id === 'none') { const p = famPick('NO-TAILGATE'); if (p) pickOption(p.id, true, { quiet: true }); }
+    } else if (slot === 'crane') {
+      if (id === 'none') dropFam('CRANE');
+      else if (!chosenFams().has('CRANE')) {
+        if (!meets(['CRANE-REINF|CM3'], chosenFams())) { const r = famPick('CRANE-REINF'); if (r) pickOption(r.id, true, { quiet: true, side: 'RS' }); }
+        if (!pickOption('CRANE-3200-E', true, { quiet: true })) setTimeout(() => toast('The crane isn\'t in the order: Reading lists crane reinforcement for steel Classic II bodies only.'), 1200);
+      }
+      if (id !== 'none') dropFam('LADDER-OH');
+    } else if (slot === 'rack') {
+      if (id === 'off') dropFam('LADDER-OH');
+      else if (!chosenFams().has('LADDER-OH')) { const p = famPick('LADDER-OH'); if (p) pickOption(p.id, true, { quiet: true }); dropFam('CRANE'); }
+    }
+    normalizeOrder(); persist();
+  } finally { syncingFromAddons = false; }
+  if (!opt.seed) renderOrder();
+};
+
+// ---- Build pane in body mode: the order is the source --------------------
+window.__orderBuildPane = (box) => {
+  if (state.mode !== 'body' || !orderDrives() || state.body !== state.order.body) return false;
+  const r = orderLines();
+  box.append(el('div', { class: 'section' },
+    el('span', { class: 'lbl', text: 'Body from your order' }),
+    el('p', { class: 'desc', style: 'margin:0' }, el('b', { text: `${bodyShort(r.ctx.body)} · ${r.ctx.body.id}` }), r.ctx.chassis ? ` on a ${chassisLabel(r.ctx.chassis)}` : ''),
+    el('div', { class: 'stat-row' },
+      el('div', { class: 'stat' }, el('b', { text: fmtMoney(r.price) }), el('span', { text: 'List price' })),
+      el('div', { class: 'stat' }, el('b', { text: fmtLb(r.wt) }), el('span', { text: 'Est. weight' })),
+      el('div', { class: 'stat' }, el('b', { text: String(r.lines.length - 1) }), el('span', { text: 'Options' }))),
+    el('button', { class: 'btn outline', type: 'button', id: 'build-edit-order', onclick: () => { setLeftOpen(true); $('tab-order').click(); } }, icon('list'), 'Change it in Order'),
+    el('p', { class: 'note', style: 'margin:0', text: 'The 3D body is drawn from the order. Options that change its shape: aluminum, top boxes, "B" side, locks, wheel chocks, tailgate and the overhead ladder rack. Classic II bodies use the same 3D shape, sized to the body. To go back to the old body list, turn off Show this order on the 3D model in Order.' })));
+  const truck = el('input', { type: 'checkbox', id: 'chk-truck' });
+  truck.checked = state.showTruck;
+  truck.addEventListener('change', () => { state.showTruck = truck.checked; persist(); refreshMaterials(true); renderTree(); });
+  box.append(el('div', { class: 'section' },
+    el('label', { class: 'opt', for: 'chk-truck', style: 'grid-template-columns:20px 1fr' }, truck, el('div', {}, el('b', { text: 'Show the truck' }), el('span', { text: 'Cab, frame and wheels for scale' })))));
+  if (window.__placeSection) box.append(window.__placeSection());
+  updateTitleBlock(r.wt);
+  return true;
+};
+
+// ---- parts sheet files ------------------------------------------------
+function downloadCatalog() {
+  const parts = CAT.parts.map((p) => p.raw), cols = [...PART_COLS, ...CAT.extra];
+  downloadBlob(new Blob([toCSV(parts, cols)], { type: 'text/csv' }), 'parts.csv');
+  setTimeout(() => downloadBlob(new Blob([toCSV(CAT.chassis.map((c) => c.raw), CHASSIS_COLS)], { type: 'text/csv' }), 'chassis.csv'), 400);
+  toast('Downloaded parts.csv and chassis.csv. Edit them in a spreadsheet, then load parts.csv here or put both in the catalog folder next to the page.');
+}
+async function loadCatalogFile(file) {
+  try {
+    const text = await file.text();
+    const head = parseCSV(text).head;
+    if (head.includes('chassis_id') && !head.includes('part_id')) {
+      const c = buildCatalog(CAT.source.kind === 'file' ? JSON.parse(localStorage.getItem(CAT_KEY) || '{}').parts || embeddedText('cat-parts') : embeddedText('cat-parts'), text, { kind: 'file', name: file.name });
+      saveCatalog(c, null, text, file.name); return;
+    }
+    const c = buildCatalog(text, embeddedText('cat-chassis'), { kind: 'file', name: file.name });
+    saveCatalog(c, text, null, file.name);
+  } catch (err) { toast(`Couldn't use that sheet: ${String(err.message || err).slice(0, 140)}`); }
+}
+function saveCatalog(c, partsText, chassisText, name) {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(CAT_KEY) || '{}') || {}; } catch { saved = {}; }
+  const next = { parts: partsText || saved.parts || embeddedText('cat-parts'), chassis: chassisText || saved.chassis || embeddedText('cat-chassis'), name };
+  try { localStorage.setItem(CAT_KEY, JSON.stringify(next)); } catch { toast('This browser couldn\'t save the sheet, so it lasts until you reload.'); }
+  CAT = c;
+  registerOrderBodies();
+  const notes = normalizeOrder();
+  orderChanged({ refit: true });
+  toast(`Loaded ${name}: ${c.parts.length} parts.` + (c.problems.length ? ` ${c.problems.length} rows need a look.` : '') + (notes.length ? ` ${notes.slice(0, 2).join('. ')}.` : ''));
+}
+function resetCatalog() {
+  try { localStorage.removeItem(CAT_KEY); } catch { /* nothing saved */ }
+  CAT = buildCatalog(embeddedText('cat-parts'), embeddedText('cat-chassis'), { kind: 'built-in', name: 'built-in parts sheet' });
+  registerOrderBodies(); normalizeOrder(); orderChanged();
+  toast('Back to the built-in parts sheet.');
+  loadSiteCatalog();
+}
+
+// ---- build sheet ------------------------------------------------------
+function orderRef(r) {
+  const s = JSON.stringify([r.ctx.body.id, r.ctx.chassis && r.ctx.chassis.id, r.lines.map((l) => [l.p.id, l.qty, l.side])]);
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'SBI-' + (h >>> 0).toString(36).toUpperCase().padStart(7, '0').slice(0, 7);
+}
+function placedRows() {
+  const d = datum();
+  return state.placed.map((pl) => {
+    const p = partById.get(pl.id);
+    const pos = V(...pl.pos);
+    const inch = d.toInches(pos);
+    return { id: pl.id, name: pl.name, piece: pl.piece, x: inch.x, y: inch.y, z: inch.z, rot: ((pl.rot || 0) * 180 / Math.PI) % 360, onModel: !!p, datum: d.label };
+  });
+}
+function lineSide(l) { return l.side || ''; }
+function buildSheetHtml(img) {
+  const r = orderLines(); if (!r) return '';
+  const ref = orderRef(r), date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const title = state.order.name || `${r.ctx.body.mfr} ${bodyShort(r.ctx.body)} service body`;
+  const paint = r.lines.find((l) => l.p.group === 'PAINT');
+  const fact = (k, v) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`;
+  const row = (l) => `<tr${l.auto ? ' class="auto"' : ''}><td class="n">${l.n ?? ''}</td><td class="mono nowrap">${esc(l.p.id)}</td><td>${esc(l.p.name)}${l.auto ? `<div class="sh-sub">${esc(l.reason)}</div>` : ''}${l.p.basis && !/installed|list/.test(l.p.basis) ? `<div class="sh-sub">${esc(l.p.basis)}</div>` : ''}</td><td>${esc(l.loc)}</td><td>${esc(l.side)}</td><td class="n">${l.qty}</td><td class="n">${l.wt == null ? '—' : fmtLb(l.wt * l.qty)}</td><td class="n">${l.price == null ? 'Ask' : fmtMoney(l.price * l.qty)}</td></tr>`;
+  const coords = r.lines.filter((l) => l.xyz).map((l) => `<tr><td class="n">${l.n}</td><td class="mono nowrap">${esc(l.p.id)}</td><td>${esc(l.loc)}</td><td class="n">${l.xyz[0].toFixed(1)}</td><td class="n">${l.xyz[1].toFixed(1)}</td><td class="n">${l.xyz[2].toFixed(1)}</td></tr>`).join('');
+  const placed = placedRows();
+  const placedHtml = placed.length ? `<h3>Pieces placed on the model</h3><table class="parts"><thead><tr><th>Piece</th><th class="n">X</th><th class="n">Y</th><th class="n">Z</th><th class="n">Turned</th></tr></thead><tbody>${placed.map((p) => `<tr><td>${esc(p.name)}</td><td class="n">${p.x.toFixed(1)}"</td><td class="n">${p.y.toFixed(1)}"</td><td class="n">${p.z.toFixed(1)}"</td><td class="n">${Math.round(p.rot)}°</td></tr>`).join('')}</tbody></table><p class="sh-note">${esc(placed[0].datum)}</p>` : '';
+  return `<div class="sh-head"><div><div class="sh-eyebrow">Build sheet</div><h1>${esc(title)}</h1></div><div class="sh-meta"><span><b>${esc(ref)}</b></span><span>${esc(date)}</span><span>Not an order or a quote</span></div></div>
+${img ? `<img class="sh-img" src="${img}" alt="3D view of the build">` : ''}
+<dl class="sh-facts">${fact('Chassis', r.ctx.chassis ? chassisLabel(r.ctx.chassis) : 'Not picked')}${fact('Body', `${r.ctx.body.mfr} ${bodyShort(r.ctx.body)}, ${r.ctx.body.id}`)}${fact('Construction', material() === 'aluminum' ? 'Aluminum' : 'Steel')}${fact('Paint', paint ? paint.p.name.replace(/^Body and bumper powder coat, /, '') : 'Not picked')}${fact('List price', fmtMoney(r.price) + (r.unpriced.length ? ` + ${r.unpriced.length} unpriced` : ''))}${fact('Est. upfit weight', fmtLb(r.wt))}</dl>
+<h3>What's ordered</h3>
+<table class="parts"><thead><tr><th class="n">Map</th><th>Code</th><th>Description</th><th>Where it goes</th><th>Side</th><th class="n">Qty</th><th class="n">Weight</th><th class="n">List price</th></tr></thead>
+<tbody>${r.lines.map(row).join('')}</tbody>
+<tfoot><tr><td></td><td colspan="5">Total${r.unpriced.length ? ` (${r.unpriced.length} item${r.unpriced.length > 1 ? 's' : ''} without a list price)` : ''}</td><td class="n">${fmtLb(r.wt)}</td><td class="n">${fmtMoney(r.price)}</td></tr></tfoot></table>
+<h3>Where each item goes</h3>
+${layoutSvg(r)}
+<table class="parts coords"><thead><tr><th class="n">Map</th><th>Code</th><th>Location</th><th class="n">X in</th><th class="n">Y in</th><th class="n">Z in</th></tr></thead><tbody>${coords}</tbody></table>
+<p class="sh-note">X is measured back from the front bulkhead, Y up from the cargo floor and Z out from the centreline, positive to the roadside. Locations come from the mount point in the parts sheet and are approximate, for orientation only.</p>
+${placedHtml}
+${r.warn.length ? `<h3>Check before ordering</h3><ul class="sh-list">${r.warn.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
+<p class="sh-note"><b>Prices:</b> ${esc(PRICE_WARN)}</p>`;
+}
+function layoutSvg(r) {
+  const g = r.g, W = 720, pad = 34, k = (W - pad * 2) / (g.L + 28), H = Math.round(94 * k + 70);
+  const X = (x) => pad + (x + 14) * k, Z = (z) => 30 + (47 - z) * k;
+  const rect = (x0, x1, z0, z1, cls) => `<rect x="${X(x0).toFixed(1)}" y="${Z(z1).toFixed(1)}" width="${((x1 - x0) * k).toFixed(1)}" height="${((z1 - z0) * k).toFixed(1)}" class="${cls}"/>`;
+  let s = `<svg class="sh-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Top view of the body with numbered item locations" xmlns="http://www.w3.org/2000/svg"><style>.bd{fill:#f8fafc;stroke:#111827;stroke-width:1.4}.cp{fill:#eef2f7;stroke:#94a3b8;stroke-width:.8}.wh{fill:#e2e8f0;stroke:#94a3b8;stroke-dasharray:3 2}.cab{fill:#fff;stroke:#cbd5e1}.mk{fill:#e39200;stroke:#fff;stroke-width:1.2}.mt{font:600 9px Inter,system-ui,sans-serif;fill:#fff;text-anchor:middle}.lb{font:500 10px Inter,system-ui,sans-serif;fill:#6b7280}</style>`;
+  s += `<rect x="${X(-14) - 18}" y="${Z(40)}" width="${(14 * k + 16).toFixed(1)}" height="${(80 * k).toFixed(1)}" rx="6" class="cab"/>`;
+  s += rect(0, g.L, -47, 47, 'bd');
+  for (const zs of [1, -1]) {
+    const z0 = zs > 0 ? 27.5 : -47, z1 = zs > 0 ? 47 : -27.5;
+    s += rect(0, g.L, z0, z1, 'cp');
+    s += rect(g.hzA, g.hzB, z0, z1, 'wh');
+    for (const [a] of g.fronts.slice(1)) s += `<line x1="${X(a)}" y1="${Z(z1)}" x2="${X(a)}" y2="${Z(z0)}" stroke="#94a3b8" stroke-width=".8"/>`;
+  }
+  s += `<text x="${X(g.L / 2)}" y="${Z(47) - 8}" class="lb" text-anchor="middle">Curbside</text><text x="${X(g.L / 2)}" y="${Z(-47) + 16}" class="lb" text-anchor="middle">Roadside</text>`;
+  s += `<text x="${X(-14) - 10}" y="${Z(0) + 3}" class="lb" text-anchor="middle" transform="rotate(-90 ${X(-14) - 10} ${Z(0)})">Cab</text><text x="${X(g.L) + 16}" y="${Z(0) + 3}" class="lb" text-anchor="middle" transform="rotate(90 ${X(g.L) + 16} ${Z(0)})">Rear</text>`;
+  // markers: nudge apart when two land on the same spot
+  const used = [];
+  for (const l of r.lines) {
+    if (!l.xyz) continue;
+    let cx = X(clamp(l.xyz[0], -12, g.L + 12)), cy = Z(-l.xyz[2]);
+    for (let t = 0; t < 12 && used.some(([a, b]) => Math.hypot(a - cx, b - cy) < 15); t++) cx += 15;
+    used.push([cx, cy]);
+    s += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7.5" class="mk"/><text x="${cx.toFixed(1)}" y="${(cy + 3).toFixed(1)}" class="mt">${l.n}</text>`;
+  }
+  return s + '</svg>';
+}
+const SHEET_EXTRA = `.sheet .sh-sub{font-size:11px;color:#6b7280}.sheet tr.auto td{background:#fffbeb}.sheet .sh-svg{display:block;width:100%;height:auto;margin:4px 0 10px}.sheet .sh-list{margin:0;padding-left:18px;font-size:12px}.sheet .sh-list li{margin:3px 0}.sheet table.coords{margin-top:4px}`;
+let sheetImg = '';
+function openBuildSheet() {
+  if (!orderBody()) { toast('Pick a body first.'); return; }
+  if (presenting) setPresent(false);
+  const helper = tc && (tc.getHelper ? tc.getHelper() : tc), hv = helper && helper.visible;
+  if (helper) helper.visible = false;
+  try { sheetImg = parts.length ? renderStill(1600, 900) : ''; } catch { sheetImg = ''; }
+  if (helper) helper.visible = hv;
+  $('build-sheet').innerHTML = buildSheetHtml(sheetImg);
+  openModal('modal-buildsheet');
+}
+function buildSheetStandalone() {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(orderRef(orderLines()))} build sheet</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>body{margin:0;background:#f3f4f6}.sheet{max-width:880px;margin:24px auto;padding:36px 40px;box-shadow:0 2px 20px rgba(0,0,0,.08)}@media print{body{background:#fff}.sheet{margin:0;box-shadow:none;padding:0}@page{margin:12mm}}${SHEET_CSS}${SHEET_EXTRA}</style></head>
+<body><main class="sheet">${$('build-sheet').innerHTML}</main></body></html>`;
+}
+function buildSheetData() {
+  const r = orderLines(); if (!r) return null;
+  return {
+    format: 'service-body-build/1', ref: orderRef(r), created: new Date().toISOString(), name: state.order.name || '',
+    priceSource: PRICE_SOURCE, priceNote: PRICE_WARN, partsSheet: CAT.source.name,
+    chassis: r.ctx.chassis ? { id: r.ctx.chassis.id, make: r.ctx.chassis.make, model: r.ctx.chassis.model, cab: r.ctx.chassis.cab, rearWheels: r.ctx.chassis.wheels, ca: r.ctx.chassis.ca } : null,
+    body: { id: r.ctx.body.id, manufacturer: r.ctx.body.mfr, name: r.ctx.body.name, series: r.ctx.info.series, length: r.ctx.info.L, rearWheels: r.ctx.info.drw ? 'DRW' : 'SRW', construction: material() },
+    datum: 'X from the front bulkhead, Y up from the cargo floor, Z from the centreline (+ roadside), inches',
+    lines: r.lines.map((l) => ({ map: l.n, part_id: l.p.id, manufacturer: l.p.mfr, category: l.p.cat, description: l.p.name, qty: l.qty, side: l.side, location: l.loc, mount_point: l.p.mount, x_in: l.xyz ? +l.xyz[0].toFixed(1) : null, y_in: l.xyz ? +l.xyz[1].toFixed(1) : null, z_in: l.xyz ? +l.xyz[2].toFixed(1) : null, weight_lbs: l.wt, unit_price: l.price, line_price: l.price == null ? null : +(l.price * l.qty).toFixed(2), price_basis: l.p.basis, added_because: l.auto ? l.reason : '' })),
+    placed: placedRows().map((p) => ({ name: p.name, piece: p.piece, x_in: +p.x.toFixed(1), y_in: +p.y.toFixed(1), z_in: +p.z.toFixed(1), rotation_deg: Math.round(p.rot), datum: p.datum })),
+    totals: { list_price: +r.price.toFixed(2), weight_lbs: Math.round(r.wt), unpriced_items: r.unpriced.map((l) => l.p.id) },
+    checks: r.warn
+  };
+}
+function buildSheetCSV() {
+  const d = buildSheetData();
+  const cols = ['map', 'part_id', 'manufacturer', 'category', 'description', 'qty', 'side', 'location', 'mount_point', 'x_in', 'y_in', 'z_in', 'weight_lbs', 'unit_price', 'line_price', 'price_basis', 'added_because'];
+  let out = toCSV(d.lines, cols);
+  out += toCSV([{ map: '', part_id: 'TOTAL', description: `${d.lines.length} lines`, weight_lbs: d.totals.weight_lbs, line_price: d.totals.list_price }], cols).split('\r\n').slice(1).join('\r\n');
+  out += `\r\n"${PRICE_WARN.replace(/"/g, '""')}"\r\n`;
+  return out;
+}
+function sheetSlug() { return (orderRef(orderLines()) + '-build-sheet').toLowerCase(); }
+
+// ---------------------------------------------------------------------
+// Place pieces: drop equipment onto any model (the built-in truck, the
+// configurable body or one you open), then move, turn or delete it.
+// ---------------------------------------------------------------------
+const PIECES = [
+  { id: 'crane', name: '3,200 lb electric crane', short: 'Crane', icon: 'ad-crane', desc: 'Telescopic electric crane on its base plate, boom stowed.' },
+  { id: 'topbox', name: 'Top-mount toolbox, 48"', short: 'Top box', icon: 'body', desc: 'Low steel box that sits on a compartment top, with a lift-up lid.' },
+  { id: 'crossover', name: 'Crossover toolbox, 70"', short: 'Crossover box', icon: 'body', desc: 'Diamond plate box across the body behind the cab, with a lid on each side.' },
+  { id: 'beacon', name: 'Amber LED beacon', short: 'Beacon', icon: 'sun', desc: 'Magnetic amber strobe for the roof or a rack.' },
+  { id: 'lightbar', name: 'Amber LED light bar, 48"', short: 'Light bar', icon: 'sun', desc: 'Low-profile warning light bar on two feet.' },
+  { id: 'file', name: 'Your own piece (.glb)', short: 'Open a file', icon: 'upload', desc: 'Any glTF binary. Sizes are read in metres, as glTF stores them.' }
+];
+const PIECE = Object.fromEntries(PIECES.map((p) => [p.id, p]));
+const fileModels = new Map(); // id -> THREE.Object3D, this session only
+let placing = null, plGhost = null, tc = null, tcEat = false, tcMode = 'translate';
+function pieceObject(kind, fileKey) {
+  const G = AD._g;
+  const grp = (list, name) => { const B = new AD.Bucket(); for (const [k, g] of list) B.add(k, g); return B.group(name); };
+  if (kind === 'crane') {
+    const c = AD.crane();
+    const [bx, by, bz] = AD.CRANE.base;
+    c.root.position.set(-bx, -(by - 1), -bz);
+    // the boom rest stands on the compartment top in front of the crane: keep it with the crane
+    const g = new THREE.Group(); g.add(c.root); g.userData.rig = c.rig; return g;
+  }
+  if (kind === 'topbox') {
+    const L = 48, W = 16, H = 14;
+    return grp([['paint', G.cbox(L, H - 1.2, W, 0.25, 0, (H - 1.2) / 2, 0)], ['paint', G.cbox(L + 0.6, 1.2, W + 0.6, 0.2, 0, H - 0.6, 0)],
+      ['black', G.cbox(L - 2, 0.5, 0.4, 0.1, 0, H - 2.6, W / 2 + 0.2)], ['zinc', G.cbox(3, 1.2, 0.7, 0.15, -L / 4, H - 3.2, W / 2 + 0.4)], ['zinc', G.cbox(3, 1.2, 0.7, 0.15, L / 4, H - 3.2, W / 2 + 0.4)],
+      ['rubber', G.cbox(L, 0.6, W, 0.1, 0, 0.3, 0)]], 'Top-mount toolbox');
+  }
+  if (kind === 'crossover') {
+    const L = 20, W = 70, H = 13;
+    return grp([['tread', G.cbox(L, H, W, 0.3, 0, H / 2, 0)], ['tread', G.cbox(L + 1.2, 1.0, W + 1.2, 0.2, 0, H + 0.5, 0)],
+      ['black', G.cbox(0.4, 0.5, W - 2, 0.1, L / 2 + 0.7, H + 0.2, 0)], ['chrome', G.cbox(0.8, 1.2, 4, 0.2, L / 2 + 0.9, H - 1.6, 18)], ['chrome', G.cbox(0.8, 1.2, 4, 0.2, L / 2 + 0.9, H - 1.6, -18)],
+      ['tread', G.cbox(L, 4, 10, 0.3, 0, -2, W / 2 - 5)], ['tread', G.cbox(L, 4, 10, 0.3, 0, -2, -W / 2 + 5)]], 'Crossover toolbox');
+  }
+  if (kind === 'beacon') {
+    const g = grp([['black', G.cyl(3.0, 1.2, 'y', 0, 0.6, 0, 32)], ['black', G.cyl(2.7, 0.5, 'y', 0, 1.45, 0, 32)]], 'Beacon base');
+    const lens = new THREE.Mesh(G.cyl(2.3, 4.2, 'y', 0, 3.8, 0, 32, 1.9), stdMat({ color: 0xffa31a, emissive: 0xff7a00, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0, transparent: true, opacity: 0.88, name: 'Amber lens' }));
+    lens.name = 'Beacon lens'; g.add(lens); return g;
+  }
+  if (kind === 'lightbar') {
+    const g = grp([['black', G.cbox(48, 1.4, 10, 0.3, 0, 3.8, 0)], ['black', G.cbox(2, 3.2, 3, 0.2, -18, 1.6, 0)], ['black', G.cbox(2, 3.2, 3, 0.2, 18, 1.6, 0)], ['zinc', G.cbox(5, 0.4, 5, 0.1, -18, 0.2, 0)], ['zinc', G.cbox(5, 0.4, 5, 0.1, 18, 0.2, 0)]], 'Light bar');
+    const lens = new THREE.Mesh(G.cbox(47, 2.2, 9, 0.6, 0, 5.6, 0), stdMat({ color: 0xffa31a, emissive: 0xff7a00, emissiveIntensity: 0.5, roughness: 0.3, metalness: 0, transparent: true, opacity: 0.85, name: 'Amber lens' }));
+    lens.name = 'Light bar lens'; g.add(lens); return g;
+  }
+  if (kind === 'file') {
+    const src = fileModels.get(fileKey);
+    return src ? src.clone(true) : null;
+  }
+  return null;
+}
+// scene units per inch: 1 on the built-in models; on a model you open, glTF metres scaled to the scene
+const unitK = () => (state.mode === 'imported' ? (state.importUnitScale || 1) / 39.37 : 1); // importUnitScale is scene units per metre
+function datum() {
+  const k = unitK();
+  if (state.mode === 'body' && modelInfo.geo) {
+    const g = modelInfo.geo;
+    return { label: 'Measured in inches from the body datum: X back from the front bulkhead, Y up from the cargo floor, Z out from the centreline, positive to the roadside.', toInches: (v) => V(v.x - g.xF, v.y, v.z) };
+  }
+  if (state.mode === 'truck') {
+    const b = truckBodyBox();
+    return { label: 'Measured in inches from the body: X back from the front of the compartments, Y up from the cargo floor, Z out from the centreline, positive to the roadside.', toInches: (v) => V(v.x - b.x0, v.y - b.floor, v.z) };
+  }
+  const bb = new THREE.Box3();
+  for (const p of parts) if (p.system === 'imported') bb.union(new THREE.Box3().setFromObject(p.group));
+  const x0 = bb.isEmpty() ? 0 : bb.min.x;
+  return { label: 'Measured in inches on your model: X from its end at the left of the side view, Y up from the ground, Z out from its centreline.', toInches: (v) => V((v.x - x0) / k, (v.y - GROUND_Y) / k, v.z / k) };
+}
+let _truckBox = null;
+function truckBodyBox() {
+  if (_truckBox && _truckBox.asset === truckAsset) return _truckBox;
+  const bb = new THREE.Box3();
+  for (const p of parts) if (/^(RS|CS)-HOUSING$/.test(p.id) && !p.dataOnly) bb.union(new THREE.Box3().setFromObject(p.group));
+  const floor = partById.get('BED');
+  let fy = 0;
+  if (floor) fy = new THREE.Box3().setFromObject(floor.group).max.y;
+  _truckBox = { asset: truckAsset, x0: bb.isEmpty() ? -TRUCK_INFO.L / 2 : bb.min.x, floor: fy };
+  return _truckBox;
+}
+function placedMeta(pl) {
+  const piece = PIECE[pl.piece] || PIECE.file;
+  return { id: pl.id, name: pl.name || piece.name, system: 'equip', material: '—', weight: pl.weight || '', desc: `${piece.desc} Placed by you: drag the arrows to move it or the ring to turn it.`, nodePath: `equip/placed/${pl.id}` };
+}
+window.__placedBuild = () => {
+  _truckBox = null;
+  for (const pl of state.placed) {
+    if (partById.has(pl.id)) continue;
+    const obj = pieceObject(pl.piece, pl.file);
+    if (!obj) continue;
+    const holder = new THREE.Group(); holder.add(obj); holder.scale.setScalar(unitK());
+    holder.updateMatrixWorld(true);
+    const spec = new PartSpec(pl.id, V(0, 0, 0)); spec.add(holder);
+    const part = makePart(spec, { ...placedMeta(pl), baseId: pl.id }, { kind: 'placed', custom: true, ownsGeometry: pl.piece !== 'file' && pl.piece !== 'crane' });
+    part.placed = pl;
+    part.placedCenter = part.basePos.clone();
+    part.explode.set(0, 0, 0);
+    if (obj.userData.rig) AD.poseCrane(obj.userData.rig, 0);
+    poseFromRecord(part);
+    registerPart(part);
+  }
+};
+const _yAxis = new THREE.Vector3(0, 1, 0);
+function poseFromRecord(part) {
+  const pl = part.placed;
+  part.group.rotation.set(0, pl.rot || 0, 0);
+  part.basePos.copy(part.placedCenter).applyAxisAngle(_yAxis, pl.rot || 0).add(V(...pl.pos));
+  part.group.position.copy(part.basePos);
+}
+function recordFromPose(part) {
+  const pl = part.placed;
+  pl.rot = part.group.rotation.y;
+  part.basePos.copy(part.group.position);
+  const off = part.placedCenter.clone().applyAxisAngle(_yAxis, pl.rot);
+  pl.pos = part.group.position.clone().sub(off).toArray().map((v) => Math.round(v * 1000) / 1000);
+}
+window.__placedRemove = (id) => {
+  const i = state.placed.findIndex((p) => p.id === id);
+  if (i < 0) return false;
+  state.placed.splice(i, 1);
+  detachGizmo();
+  return true;
+};
+function newPlacedId(piece) {
+  const base = piece === 'file' ? 'PIECE' : piece.toUpperCase();
+  let n = 1; while (partById.has(`${base}-${n}`) || state.placed.some((p) => p.id === `${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
+// placing: a see-through copy follows the pointer and snaps onto whatever it's over
+function startPlacing(piece, fileKey, name) {
+  cancelPlacing();
+  if (state.tool !== 'select') setTool('select');
+  if (state.explodeTarget > 0.05) setExplodeTarget(0);
+  const obj = pieceObject(piece, fileKey);
+  if (!obj) return;
+  plGhost = new THREE.Group(); plGhost.add(obj); plGhost.scale.setScalar(unitK());
+  plGhost.traverse((m) => {
+    if (!m.isMesh) return;
+    m.material = (Array.isArray(m.material) ? m.material : [m.material]).map((x) => { const c = x.clone(); c.transparent = true; c.opacity = 0.45; c.depthWrite = false; return c; });
+    if (m.material.length === 1) m.material = m.material[0];
+    m.raycast = () => {};
+  });
+  if (obj.userData.rig) AD.poseCrane(obj.userData.rig, 0);
+  plGhost.visible = false;
+  scene.add(plGhost);
+  placing = { piece, fileKey, name, rot: 0 };
+  viewportEl.classList.add('placing');
+  const bar = $('place-bar');
+  bar.querySelector('.hint').replaceChildren(el('b', { text: name || PIECE[piece].name }), ': click where it goes. ', el('b', { text: 'R' }), ' turns it, ', el('b', { text: 'Esc' }), ' stops.');
+  bar.hidden = false; $('place-tools').hidden = true;
+  if (isNarrow()) setLeftOpen(false);
+  invalidate();
+}
+function cancelPlacing() {
+  if (!placing) return;
+  placing = null;
+  if (plGhost) { scene.remove(plGhost); plGhost.traverse((m) => { if (m.isMesh) (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => x.dispose()); }); plGhost = null; }
+  viewportEl.classList.remove('placing');
+  syncPlaceBar();
+  invalidate();
+}
+const _plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+function placePoint(clientX, clientY) {
+  const hit = pickAt(clientX, clientY);
+  const snap = 0.5 * unitK();
+  let p;
+  if (hit) p = hit.point.clone();
+  else {
+    _plane.constant = -GROUND_Y;
+    p = new THREE.Vector3();
+    if (!raycaster.ray.intersectPlane(_plane, p)) return null;
+  }
+  p.x = Math.round(p.x / snap) * snap; p.z = Math.round(p.z / snap) * snap; p.y = Math.round(p.y / (snap / 5)) * (snap / 5);
+  return { p, on: hit ? hit.object.userData.part : null };
+}
+function moveGhost(e) {
+  if (!placing || !plGhost) return;
+  const r = placePoint(e.clientX, e.clientY);
+  if (!r) { plGhost.visible = false; invalidate(); return; }
+  plGhost.position.copy(r.p); plGhost.rotation.set(0, placing.rot, 0); plGhost.visible = true;
+  placing.over = r.on;
+  invalidate();
+}
+function dropAt(clientX, clientY) {
+  const r = placePoint(clientX, clientY);
+  if (!r) return false;
+  const pc = placing;
+  const id = newPlacedId(pc.piece);
+  const rec = { id, piece: pc.piece, name: pc.name || PIECE[pc.piece].name, pos: r.p.toArray().map((v) => Math.round(v * 1000) / 1000), rot: pc.rot };
+  if (pc.piece === 'file') rec.file = pc.fileKey;
+  state.placed.push(rec);
+  cancelPlacing();
+  persist();
+  rebuild({ keepSelection: true });
+  selectPart(id);
+  toast(`${rec.name} placed${r.on ? ` on ${r.on.meta.name}` : ''}. Drag the arrows to move it, or switch to Turn.`);
+  return true;
+}
+window.__placeClick = (e) => {
+  if (tcEat) { tcEat = false; return true; }
+  if (!placing) return false;
+  dropAt(e.clientX, e.clientY);
+  return true;
+};
+// transform gizmo on the selected piece
+let TCClass = null, tcLoading = null;
+async function ensureGizmo() {
+  if (tc) return tc;
+  if (!TCClass) {
+    if (!tcLoading) tcLoading = import('three/addons/controls/TransformControls.js').then((m) => { TCClass = m.TransformControls; });
+    await tcLoading;
+  }
+  if (tc) return tc;
+  tc = new TCClass(camera, renderer.domElement);
+  tc.setSize(isNarrow() ? 1.15 : 0.9);
+  tc.addEventListener('change', () => invalidate());
+  tc.addEventListener('dragging-changed', (e) => {
+    controls.enabled = !e.value;
+    if (!e.value) { const p = tc.object && tc.object.userData.part; if (p && p.placed) { recordFromPose(p); persist(); renderDetails(); } }
+  });
+  tc.addEventListener('mouseDown', () => { tcEat = true; });
+  tc.addEventListener('objectChange', () => { const p = tc.object && tc.object.userData.part; if (p && p.placed) { recordFromPose(p); fillPlacedFields(p); } });
+  const helper = tc.getHelper ? tc.getHelper() : tc;
+  helper.userData.noExport = true;
+  scene.add(helper);
+  setGizmoMode(tcMode);
+  return tc;
+}
+function setGizmoMode(m) {
+  tcMode = m;
+  if (tc) {
+    tc.setMode(m);
+    const k = unitK();
+    tc.setTranslationSnap(0.5 * k); tc.setRotationSnap(THREE.MathUtils.degToRad(15));
+    tc.showX = m !== 'rotate'; tc.showZ = m !== 'rotate'; tc.showY = true;
+  }
+  for (const b of $$('#place-tools [data-mode]')) b.setAttribute('aria-pressed', String(b.dataset.mode === m));
+  invalidate();
+}
+async function attachGizmo(part) {
+  const t = await ensureGizmo();
+  if (state.selected !== part.id) return;
+  if (t.camera !== camera) t.camera = camera;
+  t.attach(part.group);
+  invalidate();
+}
+function detachGizmo() { if (tc) { tc.detach(); invalidate(); } }
+function syncPlaceBar() {
+  const p = state.selected && partById.get(state.selected);
+  const show = !!(p && p.placed) && !placing && !presenting;
+  const bar = $('place-bar');
+  if (placing) { bar.hidden = false; $('place-tools').hidden = true; return; }
+  bar.hidden = !show;
+  $('place-tools').hidden = !show;
+  if (show) bar.querySelector('.hint').replaceChildren(el('b', { text: p.meta.name }));
+}
+window.__placedSelect = () => {
+  const p = state.selected && partById.get(state.selected);
+  if (p && p.placed && !placing) attachGizmo(p); else detachGizmo();
+  syncPlaceBar();
+};
+function fillPlacedFields(p) {
+  const box = $('pl-fields'); if (!box || !p || !p.placed) return;
+  const d = datum(), v = d.toInches(V(...p.placed.pos));
+  const set = (k, val) => { const i = box.querySelector(`[data-k="${k}"]`); if (i && document.activeElement !== i) i.value = String(Math.round(val * 10) / 10); };
+  set('x', v.x); set('y', v.y); set('z', v.z); set('rot', ((p.placed.rot || 0) * 180 / Math.PI + 360) % 360);
+}
+window.__placedDetails = (p) => {
+  let box = $('pl-fields');
+  if (!p || !p.placed) { if (box) box.hidden = true; $('act-delete').replaceChildren(icon('trash'), 'Remove custom part'); return; }
+  if (!box) {
+    box = el('div', { id: 'pl-fields', class: 'pl-fields' });
+    $('det-specs').after(box);
+  }
+  box.hidden = false;
+  const d = datum();
+  const field = (k, label, unit) => {
+    const i = el('input', { type: 'number', step: k === 'rot' ? '15' : '0.5', class: 'ctl sm', 'data-k': k, 'aria-label': `${label} in ${unit === '°' ? 'degrees' : 'inches'}` });
+    i.addEventListener('change', () => setPlacedField(k, +i.value));
+    return el('label', {}, el('span', { text: label }), i, el('em', { text: unit }));
+  };
+  box.replaceChildren(el('span', { class: 'lbl', text: 'Position on the body' }), el('div', { class: 'pl-grid' }, field('x', 'X', 'in'), field('y', 'Y', 'in'), field('z', 'Z', 'in'), field('rot', 'Turn', '°')),
+    el('p', { class: 'note', style: 'margin:0', text: d.label }));
+  fillPlacedFields(p);
+  $('act-delete').replaceChildren(icon('trash'), 'Delete this piece');
+};
+function setPlacedField(k, val) {
+  const p = state.selected && partById.get(state.selected);
+  if (!p || !p.placed || !Number.isFinite(val)) return;
+  const d = datum();
+  const cur = d.toInches(V(...p.placed.pos));
+  if (k === 'rot') p.placed.rot = THREE.MathUtils.degToRad(val);
+  else {
+    cur[k] = val;
+    // invert the datum transform by measuring how a step of one inch moves
+    const o = d.toInches(V(0, 0, 0)), ux = d.toInches(V(1, 0, 0)).x - o.x;
+    p.placed.pos = [(cur.x - o.x) / ux, (cur.y - o.y) / ux, (cur.z - o.z) / ux];
+  }
+  poseFromRecord(p); persist(); fillPlacedFields(p); invalidate();
+}
+function turnSelected(deg) {
+  const p = state.selected && partById.get(state.selected);
+  if (!p || !p.placed) return false;
+  p.placed.rot = (p.placed.rot || 0) + THREE.MathUtils.degToRad(deg);
+  poseFromRecord(p); persist(); fillPlacedFields(p); invalidate();
+  return true;
+}
+function deleteSelectedPiece() {
+  const p = state.selected && partById.get(state.selected);
+  if (!p || !p.placed) return;
+  window.__placedRemove(p.id);
+  persist(); selectPart(null); rebuild();
+  toast(`Deleted ${p.meta.name}.`);
+}
+async function openPieceFile(file) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (ext !== 'glb') { toast('Open a .glb file for a piece.'); return; }
+  try {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const gltf = await new Promise(async (res, rej) => new GLTFLoader().parse(await file.arrayBuffer(), '', res, rej));
+    const root = gltf.scene || gltf.scenes?.[0];
+    if (!root) throw new Error('The file has no scene.');
+    root.updateMatrixWorld(true);
+    // glTF stores metres: turn it into inches, standing on its base, centred over its footprint
+    const bb = new THREE.Box3().setFromObject(root), c = bb.getCenter(new THREE.Vector3());
+    const size = bb.getSize(new THREE.Vector3());
+    const big = Math.max(size.x, size.y, size.z);
+    const toIn = big > 60 ? 1 / 25.4 : 39.37; // a file in millimetres is read as millimetres
+    const g = new THREE.Group();
+    root.position.set(-c.x, -bb.min.y, -c.z);
+    const wrap = new THREE.Group(); wrap.add(root); wrap.scale.setScalar(toIn); g.add(wrap);
+    const key = `f${fileModels.size + 1}-${Date.now().toString(36)}`;
+    fileModels.set(key, g);
+    const name = file.name.replace(/\.glb$/i, '');
+    startPlacing('file', key, name);
+  } catch (err) { toast(`Couldn't open that piece: ${String(err.message || err).slice(0, 120)}`); }
+}
+window.__placeSection = () => {
+  const fileIn = el('input', { type: 'file', accept: '.glb,model/gltf-binary', hidden: true, id: 'piece-file' });
+  fileIn.addEventListener('change', () => { const f = fileIn.files[0]; fileIn.value = ''; if (f) openPieceFile(f); });
+  const grid = el('div', { class: 'pl-pieces' }, ...PIECES.map((p) => el('button', { type: 'button', class: 'pl-piece', 'data-piece': p.id, title: p.desc, onclick: () => (p.id === 'file' ? fileIn.click() : startPlacing(p.id)) }, icon(p.icon), el('span', { text: p.short }))));
+  const n = state.placed.length;
+  return el('div', { class: 'section', id: 'place-section' },
+    el('span', { class: 'lbl', text: 'Place pieces' }), grid, fileIn,
+    el('p', { class: 'note', style: 'margin:0', text: `Pick a piece, then click the spot on the model. It sits upright on whatever it lands on, so you can stack pieces too. Click a placed piece to move, turn or delete it.${n ? ` ${n} placed.` : ''}${fileModels.size || state.placed.some((p) => p.piece === 'file') ? ' Pieces from your own files last until you reload.' : ''}` }));
+};
+
+// ---- canvas, keys and gizmo housekeeping --------------------------------
+renderer.domElement.addEventListener('pointerdown', () => { tcEat = false; });
+renderer.domElement.addEventListener('pointermove', (e) => { if (placing) moveGhost(e); });
+renderer.domElement.addEventListener('pointerleave', () => { if (plGhost) { plGhost.visible = false; invalidate(); } });
+window.addEventListener('keydown', (e) => {
+  const t = e.target;
+  if (t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable)) return;
+  if (openModalId() || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (placing) {
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); cancelPlacing(); }
+    else if (e.key.toLowerCase() === 'r') { e.stopImmediatePropagation(); placing.rot += Math.PI / 2; if (plGhost) { plGhost.rotation.y = placing.rot; invalidate(); } }
+    return;
+  }
+  const p = state.selected && partById.get(state.selected);
+  if (!p || !p.placed) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); e.stopImmediatePropagation(); deleteSelectedPiece(); }
+  else if (e.key.toLowerCase() === 'g') { e.stopImmediatePropagation(); setGizmoMode('translate'); }
+  else if (e.key.toLowerCase() === 'r') { e.stopImmediatePropagation(); setGizmoMode('rotate'); }
+  else if (e.key === '[' || e.key === ']') { e.stopImmediatePropagation(); turnSelected(e.key === ']' ? 15 : -15); }
+}, true);
+$('place-done').addEventListener('click', () => { if (placing) cancelPlacing(); else selectPart(null); });
+for (const b of $$('#place-tools [data-mode]')) b.addEventListener('click', () => setGizmoMode(b.dataset.mode));
+$('place-delete').addEventListener('click', deleteSelectedPiece);
+
+// build sheet modal buttons
+$('bs-print').addEventListener('click', () => {
+  document.body.classList.add('printing-build');
+  const done = () => { document.body.classList.remove('printing-build'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  const t0 = performance.now();
+  try { window.print(); } catch { /* handled below */ }
+  if (performance.now() - t0 < 200) toast('If no print window opened, use Download HTML and print that file.');
+  setTimeout(done, 1500);
+});
+$('bs-html').addEventListener('click', () => downloadBlob(new Blob([buildSheetStandalone()], { type: 'text/html' }), `${sheetSlug()}.html`));
+$('bs-csv').addEventListener('click', () => downloadBlob(new Blob([buildSheetCSV()], { type: 'text/csv' }), `${sheetSlug()}.csv`));
+$('bs-json').addEventListener('click', () => downloadBlob(new Blob([JSON.stringify(buildSheetData(), null, 2)], { type: 'application/json' }), `${sheetSlug()}.json`));
+$('bs-glb').addEventListener('click', async () => {
+  const b = $('bs-glb'); b.disabled = true;
+  try { const blob = await exportGLB(2048); downloadBlob(blob, `${sheetSlug().replace(/-build-sheet$/, '')}.glb`); toast('Downloaded the 3D model of this build.'); }
+  catch (err) { toast(`Couldn't make the 3D file: ${String(err.message || err).slice(0, 100)}`); }
+  finally { b.disabled = false; }
+});
+$('bs-name').addEventListener('input', (e) => { state.order.name = e.target.value.slice(0, 80); persist(); });
+$('bs-name').addEventListener('change', () => { $('build-sheet').innerHTML = buildSheetHtml(sheetImg); });
+{ const st = document.createElement('style'); st.textContent = SHEET_EXTRA; document.head.append(st); }
+$('tab-order').addEventListener('click', () => renderOrder());
+window.__orderFacts = () => {
+  const b = orderBody(); if (!b || !orderDrives()) return null;
+  const r = orderLines();
+  return ['Order', `${bodyShort(b)}, ${fmtMoney(r.price)} list`];
+};
+window.__order = { get CAT() { return CAT; }, parseCSV, toCSV, buildCatalog, pickBody, pickOption, orderLines, autoLines, optionFit, bodyFitReasons, normalizeOrder, renderOrder, buildSheetHtml, buildSheetData, buildSheetCSV, openBuildSheet, startPlacing, dropAt, cancelPlacing, get placing() { return placing; }, get tc() { return tc; }, setGizmoMode, setPlacedField, turnSelected, deleteSelectedPiece, datum, placedRows, applyOrderTo3D, loadCatalogFile, resetCatalog, openPieceFile, fileModels };
+renderOrder();
+loadSiteCatalog();
 
 // ---------------------------------------------------------------------
 // Start up
