@@ -1222,6 +1222,70 @@ details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
 .ad-reset-box .btn.danger[data-armed="1"] { color: var(--section); border-color: var(--section); }
 .ad-reset-list li.more { display: block; color: var(--ink-3); font-size: 11.5px; }
 
+/* v11: crane check, clearance, quote, share and progress */
+.ck-row { display: grid; grid-template-columns: 92px 1fr 44px; gap: 8px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
+.ck-row input[type=range] { width: 100%; accent-color: var(--accent); min-height: 28px; }
+.ck-v { font: 600 12.5px/1 var(--font-body); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.ck-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ck-num { display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+.ck-in { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.ck-in .ctl { min-width: 0; width: 100%; }
+.ck-in em { font-style: normal; font-size: 11.5px; color: var(--ink-3); }
+.ck-out { display: grid; gap: 8px; }
+.ck-verdict { display: grid; gap: 2px; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.ck-verdict b { font-size: 13px; font-weight: 600; }
+.ck-verdict span { font-size: 12px; color: var(--ink-2); }
+.ck-verdict.ok { border-color: color-mix(in srgb, #1f9d55 45%, var(--line)); background: color-mix(in srgb, #1f9d55 9%, var(--surface-solid)); }
+.ck-verdict.ok b { color: color-mix(in srgb, #1f9d55 80%, var(--ink)); }
+.ck-verdict.over { border-color: color-mix(in srgb, #d64545 50%, var(--line)); background: color-mix(in srgb, #d64545 9%, var(--surface-solid)); }
+.ck-verdict.over b { color: color-mix(in srgb, #d64545 85%, var(--ink)); }
+#crane-check, #clear-check { display: grid; gap: 10px; }
+.btn.sm { height: 28px; padding: 0 10px; font-size: 12px; }
+.ord-stage { color: var(--accent-ink, var(--ink-2)) !important; font-weight: 500 !important; }
+.ord-back { justify-self: start; margin-top: 4px; }
+#order-foot { flex-wrap: wrap; }
+#btn-quote { flex: none; }
+.q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.q-f { display: grid; gap: 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+.q-f .ctl { width: 100%; min-width: 0; }
+textarea.ctl { height: auto; padding: 8px 10px; resize: vertical; font: inherit; }
+.q-lines { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.q-lines th { text-align: left; font: 600 11px/1.2 var(--font-body); color: var(--ink-3); padding: 6px 6px; border-bottom: 1px solid var(--line); }
+.q-lines td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.q-lines td b { display: block; font-weight: 500; }
+.q-lines td .mono { display: block; font: 400 11px/1.3 var(--font-mono); color: var(--ink-3); }
+.q-lines .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.q-lines .q-price { width: 96px; text-align: right; }
+.q-lines tr.q-miss td:last-child { color: var(--warn); }
+.q-tot { display: grid; gap: 4px; margin-left: auto; min-width: min(300px, 100%); font-size: 13px; }
+.q-tot > div { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.q-tot b { font-weight: 500; }
+.q-grand { border-top: 2px solid var(--ink); padding-top: 6px; margin-top: 2px; font-size: 16px; }
+.q-grand b { font-weight: 700; }
+.q-box { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.q-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: st; }
+.q-steps li { display: grid; grid-template-columns: 22px 1fr auto; gap: 2px 10px; align-items: center; padding: 6px 4px; border-radius: 8px; counter-increment: st; font-size: 13px; }
+.q-steps li::before { content: counter(st); grid-row: span 2; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--font-body); border: 1.5px solid var(--line-strong); color: var(--ink-3); }
+.q-steps li.done::before { content: '✓'; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.q-steps li.next { background: var(--surface-solid); }
+.q-steps li.next::before { border-color: var(--accent); color: var(--accent); }
+.q-steps li b { font-weight: 500; }
+.q-steps li:not(.done):not(.next) b { color: var(--ink-3); }
+.q-steps li > span { grid-column: 2; font-size: 11.5px; color: var(--ink-3); }
+.q-steps li > .btn { grid-column: 3; grid-row: 1 / span 2; }
+.q-ch li.more { display: block; }
+#quote-print { display: none; }
+#quote-body { display: grid; gap: 14px; }
+@media (max-width: 760px) { .q-lines .q-price { width: 78px; } .ck-row { grid-template-columns: 80px 1fr 40px; } }
+@media print {
+  body.printing-quote > *:not(#modal-quote) { display: none !important; }
+  body.printing-quote #modal-quote { position: static; display: block; padding: 0; background: #fff; backdrop-filter: none; }
+  body.printing-quote #modal-quote .modal { width: auto; max-height: none; box-shadow: none; border-radius: 0; overflow: visible; animation: none; background: #fff; }
+  body.printing-quote #modal-quote .modal-head, body.printing-quote #modal-quote .modal-foot, body.printing-quote #quote-body { display: none; }
+  body.printing-quote #quote-print { display: block; color: #111; font: 13px/1.45 system-ui, sans-serif; }
+  @page { margin: 14mm; }
+}
+
 </style>
 </head>
 <body>
@@ -1272,6 +1336,7 @@ details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
   <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 4.5v15"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
   <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -1659,6 +1724,29 @@ details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
   </div>
 </div>
 
+<div class="modal-wrap" id="modal-quote" hidden>
+  <div class="modal panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="q-title">
+    <div class="modal-head"><h2 id="q-title">Quote</h2><button class="btn icon" type="button" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="modal-body spec-scroll"><div id="quote-body"></div><div id="quote-print"></div></div>
+    <div class="modal-foot">
+      <button class="btn outline" id="q-download" type="button"><svg class="i sm"><use href="#i-download"/></svg>Download</button>
+      <button class="btn outline" id="q-print" type="button"><svg class="i sm"><use href="#i-print"/></svg>Print or save PDF</button>
+      <button class="btn primary" id="q-share" type="button"><svg class="i sm"><use href="#i-link"/></svg>Copy a link for the customer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-wrap" id="modal-openbuild" hidden>
+  <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="ob-title">
+    <div class="modal-head"><h2 id="ob-title">Open the shared build?</h2></div>
+    <div class="modal-body"><p class="desc" id="ob-text" style="margin:0"></p></div>
+    <div class="modal-foot">
+      <button class="btn outline" id="ob-keep" type="button">Keep mine</button>
+      <button class="btn primary" id="ob-open" type="button">Open it</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-wrap" id="modal-ar" hidden>
   <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="ar-title">
     <div class="modal-head"><h2 id="ar-title">3D model and AR</h2><button class="btn icon" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -1684,6 +1772,8 @@ details.ord-cat > summary .tab-badge { margin-left: auto; position: static; }
       <p class="desc" style="margin:0">Drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan. Click a part, its balloon or its row in the parts list to inspect it; double-click or double-tap it to zoom in. Press <b>O</b> to open every compartment door, the cab doors and the tailgate; the Build tab lists each compartment with its size and switches between the detailed service truck and the configurable catalog body. Drop a <span class="mono">.glb</span> or <span class="mono">.gltf</span> file anywhere to inspect your own model: each mesh becomes a part, grouped by the model's node names.</p>
       <p class="desc" style="margin:0"><b>Add-ons:</b> in Build, pick a heavy-duty pintle bumper, a full-height mesh tailgate or a 3,200 lb crane, or take the ladder rack off. Click a piece to fit it, or drag it onto the truck: it shows where it mounts before you let go. A crane takes the ladder rack off, because it sits where the rack's rear upright was.</p>
       <p class="desc" style="margin:0"><b>Notes:</b> press <b>N</b> (or Add note in the Notes tab) and click a spot on the truck to pin a note, then mark it Needs repair, Monitor, Good or Note. Notes are saved in this browser, print on the spec sheet and travel with share links. <b>3D and AR</b> downloads the truck as a .glb file and, on a phone or tablet with AR, stands it in your space at full size.</p>
+      <p class="desc" style="margin:0"><b>Crane and clearance:</b> in Build, with the crane fitted, turn on Check a lift, then set the swing, boom angle, extension and load. It shows the reach on the ground and whether the crane lifts that load there. Height and width clearance, at the end of Build, checks the truck against a door or bay.</p>
+      <p class="desc" style="margin:0"><b>Quotes and orders:</b> in Order, Quote turns the build into a customer quote with your prices, discount, labor, freight and tax. Copy a link for the customer and they open the same build, quote included. They can change it and use Send changes back, which lists what they changed, or approve it. Once approved, Send to the manufacturer emails the order and downloads the build sheet to attach. Mark each build step done as it happens and send a progress update.</p>
       <div class="shortcuts">
         <kbd class="k">E</kbd><span>Explode or assemble</span>
         <kbd class="k">O</kbd><span>Open or close doors, lids and tailgate</span>
@@ -3003,7 +3093,7 @@ function persist() {
       localStorage.setItem(STORE_KEY, JSON.stringify({
         theme: state.theme, body: state.body, options: state.options, variantSel: state.variantSel, data: state.data,
         custom: state.custom, notes: state.notes, explodeScale: state.explodeScale, views: state.views,
-        showTruck: state.showTruck, callouts: state.callouts, model: state.model, paint: state.paint, env: state.env, grid: state.grid, dims: state.dims, pins: window.__pinsSave ? window.__pinsSave() : state.pins, pinsOn: state.pinsOn, addons: state.addons, order: state.order, placed: state.placed
+        showTruck: state.showTruck, callouts: state.callouts, model: state.model, paint: state.paint, env: state.env, grid: state.grid, dims: state.dims, pins: window.__pinsSave ? window.__pinsSave() : state.pins, pinsOn: state.pinsOn, addons: state.addons, order: state.order, placed: state.placed, quote: state.quote
       }));
     } catch { /* storage unavailable: keep working without it */ }
   }, 250);
@@ -7619,8 +7709,9 @@ const AD = (() => {
     hook: CR.hookStow + 64 * seg(k, 0.65, 1)
   });
   // r: { slew, boomG, extG, hookG, kitG, line, run, cylG, rodMesh, rodEnd }
-  api.poseCrane = (r, k) => {
-    const a = api.craneAngles(k);
+  api.poseCrane = (r, k) => api.poseCraneAt(r, api.craneAngles(k));
+  // pose the rig from angles: { raise (rad), slew (rad), ext (in), hook (in) }
+  api.poseCraneAt = (r, a) => {
     r.slew.rotation.set(0, a.slew, 0);
     r.boomG.rotation.set(0, 0, -a.raise);
     r.extG.position.set(-a.ext, 0, 0);
@@ -10307,6 +10398,523 @@ window.__order = { get CAT() { return CAT; }, autoPlace, usualSpots, freeSpot, o
 renderOrder();
 loadSiteCatalog();
 
+// =====================================================================
+// v11: crane reach and load, clearance, quote, share with a customer,
+// send to the manufacturer and build progress
+// =====================================================================
+const ftIn = (inch) => {
+  if (!Number.isFinite(inch)) return '—';
+  const neg = inch < 0; let v = Math.abs(inch);
+  let ft = Math.floor(v / 12), i = Math.round(v - ft * 12);
+  if (i === 12) { ft++; i = 0; }
+  return `${neg ? '−' : ''}${ft}' ${i}"`;
+};
+const numIn = (v, d = 0) => { const n = parseFloat(String(v).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? n : d; };
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const niceDate = (iso) => { if (!iso) return ''; const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso); return Number.isNaN(+d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };
+
+// ---- crane reach and load --------------------------------------------
+const CK = { on: false, raise: 25, slew: 150, ext: 15, load: 500, moment: 9600, rated: 3200 };
+let ckViz = null;
+function ckAngles(k) {
+  // same order as the working pose: lift first, then swing, then extend and drop the hook
+  const C = AD.CRANE, e = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)), seg = (a, b) => e((k - a) / (b - a));
+  return {
+    raise: clamp(CK.raise, 0, C.raiseMax) * seg(0, 0.45) * Math.PI / 180,
+    slew: CK.slew * seg(0.3, 0.8) * Math.PI / 180,
+    ext: clamp(CK.ext, 0, C.extMax) * seg(0.55, 0.95),
+    hook: C.hookStow + 64 * seg(0.65, 1)
+  };
+}
+// reach and height of the sheave, in inches, for a boom angle and extension (crane coordinates)
+function ckGeom(raiseDeg, ext) {
+  const C = AD.CRANE, r = raiseDeg * Math.PI / 180;
+  const x = C.sheave[0] - ext, y = C.sheave[1];
+  const bx = x * Math.cos(r) + y * Math.sin(r), by = -x * Math.sin(r) + y * Math.cos(r);
+  const reach = Math.abs(C.pin[0] + bx), tipY = C.base[1] + C.pin[1] + by;
+  return { reach, tipH: tipY - GROUND_Y };
+}
+function ckCapacity(reachIn) { const ft = Math.max(reachIn / 12, 0.1); return Math.min(CK.rated, CK.moment / ft); }
+function ckRead() {
+  const g = ckGeom(CK.raise, CK.ext), max = ckGeom(0, AD.CRANE.extMax);
+  const cap = ckCapacity(g.reach);
+  const C = AD.CRANE, s = CK.slew * Math.PI / 180;
+  // hook over the ground, in truck coordinates (slew turns about +Y; the boom points along -X when stowed)
+  const hx = C.base[0] - g.reach * Math.cos(s), hz = C.base[2] + g.reach * Math.sin(s);
+  const outSide = Math.max(0, Math.abs(hz) - TRUCK_INFO.W / 2);
+  return { ...g, max: max.reach, cap, ok: CK.load <= cap, hx, hz, outSide };
+}
+let ckWorkedIt = false;
+function ckOn(on) {
+  CK.on = !!on && partById.has('CRANE');
+  if (CK.on && !state.craneWork) { ckWorkedIt = true; setCraneWork(true); }
+  else if (!CK.on && ckWorkedIt) { ckWorkedIt = false; if (state.craneWork) setCraneWork(false); }
+  ckVizSync(); applyAnimatedState(); invalidate();
+  const box = $('crane-check'); if (box) box.replaceWith(craneSection());
+}
+function ckVizSync() {
+  const want = CK.on && state.mode === 'truck' && partById.has('CRANE');
+  if (!want) { if (ckViz) { scene.remove(ckViz); ckViz.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); ckViz = null; } return; }
+  const C = AD.CRANE, r = ckRead();
+  if (!ckViz) { ckViz = new THREE.Group(); ckViz.name = 'Crane reach'; ckViz.renderOrder = 6; scene.add(ckViz); }
+  ckViz.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); });
+  ckViz.clear();
+  const y = GROUND_Y + 0.4;
+  const ring = (rad, color, dashed) => {
+    const pts = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; pts.push(new THREE.Vector3(C.base[0] + rad * Math.cos(a), y, C.base[2] + rad * Math.sin(a))); }
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    const m = dashed ? new THREE.LineDashedMaterial({ color, dashSize: 4, gapSize: 3, depthTest: false, transparent: true, opacity: 0.85 }) : new THREE.LineBasicMaterial({ color, depthTest: false, transparent: true, opacity: 0.95 });
+    const l = new THREE.Line(g, m); if (dashed) l.computeLineDistances(); l.renderOrder = 6; ckViz.add(l);
+  };
+  ring(r.max, 0x8a94a6, true);
+  ring(r.reach, r.ok ? 0x1f9d55 : 0xd64545, false);
+  // the spot under the hook, and the drop line from the boom tip
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(5, 32), new THREE.MeshBasicMaterial({ color: r.ok ? 0x1f9d55 : 0xd64545, transparent: true, opacity: 0.35, depthTest: false }));
+  disc.rotation.x = -Math.PI / 2; disc.position.set(r.hx, y, r.hz); disc.renderOrder = 6; ckViz.add(disc);
+  const dl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(r.hx, y, r.hz), new THREE.Vector3(r.hx, GROUND_Y + r.tipH, r.hz)]), new THREE.LineDashedMaterial({ color: 0x8a94a6, dashSize: 3, gapSize: 3, depthTest: false, transparent: true, opacity: 0.7 }));
+  dl.computeLineDistances(); dl.renderOrder = 6; ckViz.add(dl);
+}
+const _addonPose0 = window.__addonPose;
+window.__addonPose = () => {
+  _addonPose0();
+  const cr = partById.get('CRANE');
+  if (CK.on && cr && cr.addonRig && AD.poseCraneAt) AD.poseCraneAt(cr.addonRig, ckAngles(easeInOut(clamp(window.__ad.craneCur, 0, 1))));
+};
+function craneSection() {
+  const sec = el('div', { class: 'section', id: 'crane-check' });
+  const head = el('div', { class: 'row-between' }, el('span', { class: 'lbl', text: 'Crane reach and load' }));
+  const tg = el('input', { type: 'checkbox', id: 'chk-crane-check' }); tg.checked = CK.on;
+  tg.addEventListener('change', () => ckOn(tg.checked));
+  sec.append(head, el('label', { class: 'opt', for: 'chk-crane-check', style: 'grid-template-columns:20px 1fr' }, tg,
+    el('div', {}, el('b', { text: 'Check a lift' }), el('span', { text: 'Swing the boom where the load is and see what the crane can lift there. The reach shows on the ground.' }))));
+  if (!CK.on) return sec;
+  const out = el('div', { class: 'ck-out', id: 'ck-out', role: 'status' });
+  const paint = () => {
+    const r = ckRead();
+    out.replaceChildren(
+      el('div', { class: 'ck-verdict ' + (r.ok ? 'ok' : 'over') }, el('b', { text: r.ok ? `${fmtLb(CK.load)} is within what it lifts here` : `${fmtLb(CK.load)} is over what it lifts here` }),
+        el('span', { text: `About ${fmtLb(Math.floor(r.cap / 10) * 10)} at ${ftIn(r.reach)} from the crane's centre.` })),
+      el('div', { class: 'stat-row' },
+        el('div', { class: 'stat' }, el('b', { text: ftIn(r.reach) }), el('span', { text: 'Reach now' })),
+        el('div', { class: 'stat' }, el('b', { text: ftIn(r.max) }), el('span', { text: 'Longest reach' })),
+        el('div', { class: 'stat' }, el('b', { text: ftIn(r.tipH) }), el('span', { text: 'Boom tip height' }))),
+      el('p', { class: 'note', style: 'margin:0', text: `${r.outSide > 0 ? `The hook is ${ftIn(r.outSide)} out past the side of the body. ` : 'The hook is over the body. '}Set the outrigger down before every lift.` }));
+  };
+  const slider = (key, label, min, max, step, unit) => {
+    const v = el('output', { class: 'ck-v', text: `${CK[key]}${unit}` });
+    const inp = el('input', { type: 'range', min, max, step, value: CK[key], id: `ck-${key}`, 'aria-label': label });
+    inp.addEventListener('input', () => { CK[key] = +inp.value; v.textContent = `${CK[key]}${unit}`; paint(); ckVizSync(); applyAnimatedState(); invalidate(); });
+    return el('label', { class: 'ck-row', for: `ck-${key}` }, el('span', { text: label }), inp, v);
+  };
+  const num = (key, label, unit) => {
+    const inp = el('input', { type: 'number', class: 'ctl', id: `ck-${key}`, min: 0, step: key === 'moment' ? 100 : 10, value: CK[key], 'aria-label': label });
+    inp.addEventListener('input', () => { CK[key] = Math.max(0, numIn(inp.value, CK[key])); paint(); ckVizSync(); invalidate(); });
+    return el('label', { class: 'ck-num', for: `ck-${key}` }, el('span', { text: label }), el('span', { class: 'ck-in' }, inp, el('em', { text: unit })));
+  };
+  sec.append(
+    slider('slew', 'Swing', 0, 340, 5, '°'),
+    slider('raise', 'Boom angle', 0, AD.CRANE.raiseMax, 1, '°'),
+    slider('ext', 'Extension', 0, AD.CRANE.extMax, 1, '"'),
+    el('div', { class: 'ck-nums' }, num('load', 'Load', 'lb'), num('moment', 'Crane rating', 'ft-lb')),
+    out,
+    el('p', { class: 'note', style: 'margin:0', text: `Lifts up to ${CK.rated.toLocaleString('en-US')} lb close in, and less further out: the rating divided by the reach in feet. 9,600 ft-lb is 3,200 lb at 3 ft. Use the figure from your crane's own load chart, and count the hook and slings in the load.` }));
+  paint();
+  return sec;
+}
+
+// ---- height and width clearance ---------------------------------------
+const CL = { h: 12 * 12, w: 10 * 12, show: false };
+let clViz = null;
+function clMeasure() {
+  const list = visibleParts().filter((p) => !p.dataOnly);
+  const b = boundsOf(list);
+  if (b.isEmpty()) return null;
+  const k = unitK();
+  const ground = state.mode === 'imported' ? b.min.y : Math.min(b.min.y, GROUND_Y);
+  return { b, k, H: (b.max.y - ground) / k, W: (b.max.z - b.min.z) / k, L: (b.max.x - b.min.x) / k, ground };
+}
+function clVizSync() {
+  if (clViz) { scene.remove(clViz); clViz.traverse((m) => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); clViz = null; }
+  if (!CL.show) { invalidate(); return; }
+  const m = clMeasure(); if (!m) return;
+  const ok = m.H <= CL.h && m.W <= CL.w, k = m.k;
+  const x = m.b.min.x - 30 * k, zc = (m.b.min.z + m.b.max.z) / 2, y0 = m.ground, y1 = m.ground + CL.h * k, hw = CL.w * k / 2;
+  const pts = [[x, y0, zc - hw], [x, y1, zc - hw], [x, y1, zc - hw], [x, y1, zc + hw], [x, y1, zc + hw], [x, y0, zc + hw]].map((p) => new THREE.Vector3(...p));
+  clViz = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: ok ? 0x1f9d55 : 0xd64545, depthTest: false, transparent: true, opacity: 0.95 }));
+  clViz.name = 'Doorway'; clViz.renderOrder = 6; scene.add(clViz); invalidate();
+}
+function clearSection() {
+  const sec = el('div', { class: 'section', id: 'clear-check' }, el('span', { class: 'lbl', text: 'Height and width clearance' }));
+  const m = clMeasure();
+  if (!m) return sec;
+  const out = el('div', { class: 'ck-out', role: 'status' });
+  const paint = () => {
+    const r = clMeasure(); if (!r) return;
+    const dh = CL.h - r.H, dw = CL.w - r.W, ok = dh >= 0 && dw >= 0;
+    out.replaceChildren(
+      el('div', { class: 'ck-verdict ' + (ok ? 'ok' : 'over') }, el('b', { text: ok ? `Fits through a ${ftIn(CL.h)} by ${ftIn(CL.w)} door` : `Won't fit through a ${ftIn(CL.h)} by ${ftIn(CL.w)} door` }),
+        el('span', { text: [dh >= 0 ? `${ftIn(dh)} to spare overhead` : `${ftIn(-dh)} too tall`, dw >= 0 ? `${ftIn(dw)} to spare across` : `${ftIn(-dw)} too wide`].join(', ') + '.' })),
+      el('div', { class: 'stat-row' },
+        el('div', { class: 'stat' }, el('b', { text: ftIn(r.H) }), el('span', { text: 'Height' })),
+        el('div', { class: 'stat' }, el('b', { text: ftIn(r.W) }), el('span', { text: 'Width' })),
+        el('div', { class: 'stat' }, el('b', { text: ftIn(r.L) }), el('span', { text: 'Length' }))),
+      el('p', { class: 'note', style: 'margin:0', text: `Measured on the model as it stands now${state.craneWork ? ', with the crane working' : ''}${state.doorsOpen ? ' and the doors open' : ''}, with every piece shown. Hidden parts don't count.${state.mode === 'truck' ? ' Mirrors are on the cab model, so the width includes them.' : ''}` }));
+    if (CL.show) clVizSync();
+  };
+  const dim = (key, label) => {
+    const ft = el('input', { type: 'number', class: 'ctl', min: 0, step: 1, value: Math.floor(CL[key] / 12), id: `cl-${key}-ft`, 'aria-label': `${label}, feet` });
+    const inch = el('input', { type: 'number', class: 'ctl', min: 0, max: 11, step: 1, value: Math.round(CL[key] % 12), id: `cl-${key}-in`, 'aria-label': `${label}, inches` });
+    const upd = () => { CL[key] = Math.max(0, numIn(ft.value) * 12 + numIn(inch.value)); paint(); };
+    ft.addEventListener('input', upd); inch.addEventListener('input', upd);
+    return el('div', { class: 'ck-num' }, el('span', { text: label }), el('span', { class: 'ck-in' }, ft, el('em', { text: 'ft' }), inch, el('em', { text: 'in' })));
+  };
+  const show = el('input', { type: 'checkbox', id: 'chk-doorway' }); show.checked = CL.show;
+  show.addEventListener('change', () => { CL.show = show.checked; clVizSync(); });
+  sec.append(el('div', { class: 'ck-nums' }, dim('h', 'Door height'), dim('w', 'Door width')), out,
+    el('label', { class: 'opt', for: 'chk-doorway', style: 'grid-template-columns:20px 1fr' }, show, el('div', {}, el('b', { text: 'Show the door on the model' }), el('span', { text: 'A frame in front of the truck, green if it fits and red if not' }))));
+  paint();
+  return sec;
+}
+const _renderBuild0 = renderBuild;
+renderBuild = function renderBuildV11() {
+  _renderBuild0();
+  const box = $('build'); if (!box) return;
+  if (state.mode === 'truck' && partById.has('CRANE')) { const a = $('addons'); const s = craneSection(); if (a) a.after(s); else box.append(s); }
+  else if (CK.on) { CK.on = false; ckVizSync(); }
+  if (parts.length) box.append(clearSection());
+  if (CL.show) clVizSync();
+};
+
+// ---- quote -------------------------------------------------------------
+const STAGES = [
+  ['quoted', 'Quoted'], ['approved', 'Approved by the customer'], ['sent', 'Sent to the manufacturer'], ['scheduled', 'Scheduled'],
+  ['building', 'In production'], ['paint', 'Paint and finish'], ['qc', 'Quality check'], ['ready', 'Ready for pickup'], ['delivered', 'Delivered']
+];
+const QUOTE_DEF = { no: '', customer: '', company: '', email: '', sales: '', salesEmail: '', mfrEmail: '', validDays: 30, disc: 0, freight: 0, laborHrs: 0, laborRate: 0, tax: 0, prices: {}, notes: '', approvedBy: '', stages: {}, readyBy: '', base: null, sharedAt: '', sharedBy: '' };
+state.quote = Object.assign({}, QUOTE_DEF, stored.quote || {});
+for (const k of ['prices', 'stages']) if (!state.quote[k] || typeof state.quote[k] !== 'object') state.quote[k] = {};
+function quoteNo() {
+  if (!state.quote.no) { const d = new Date(); state.quote.no = `Q-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`; }
+  return state.quote.no;
+}
+function quoteCalc() {
+  const r = orderLines(); if (!r) return null;
+  const q = state.quote;
+  const lines = r.lines.map((l) => {
+    const own = q.prices[l.p.id];
+    const unit = own != null && own !== '' && Number.isFinite(+own) ? +own : l.price;
+    return { l, unit, own: own != null && own !== '', total: unit == null ? null : unit * l.qty };
+  });
+  const list = lines.reduce((s, x) => s + (x.total || 0), 0);
+  const disc = list * clamp(numIn(q.disc), 0, 100) / 100;
+  const labor = numIn(q.laborHrs) * numIn(q.laborRate);
+  const freight = numIn(q.freight);
+  const pre = list - disc + labor + freight;
+  const tax = (list - disc + labor) * numIn(q.tax) / 100;
+  const missing = lines.filter((x) => x.unit == null);
+  return { r, lines, list, disc, labor, freight, tax, total: pre + tax, missing };
+}
+const stageDone = (k) => !!state.quote.stages[k];
+function stageNow() { let cur = null; for (const [k, t] of STAGES) if (stageDone(k)) cur = [k, t]; return cur; }
+function markStage(k, on = true, note) {
+  const q = state.quote;
+  if (on) { q.stages[k] = { at: new Date().toISOString(), ...(note ? { note } : {}) }; for (const [kk] of STAGES) { if (kk === k) break; if (!q.stages[kk]) q.stages[kk] = { at: q.stages[k].at }; } }
+  else { let after = false; for (const [kk] of STAGES) { if (kk === k) after = true; if (after) delete q.stages[kk]; } }
+  persist();
+}
+function quoteSave(k, v) { state.quote[k] = v; persist(); qRefresh(); }
+
+// a short summary that can be compared later, to list what changed
+function buildSnap() {
+  const r = orderLines();
+  const l = {}; if (r) for (const x of r.lines.slice(1)) if (!x.auto) l[x.p.id] = x.qty;
+  return { b: state.order.body, c: state.order.chassis, l, a: { ...state.addons }, p: state.placed.filter((x) => !x.from).map((x) => x.piece).sort(), ap: !!stageDone('approved') };
+}
+function snapDiff(a, b) {
+  if (!a || !b) return [];
+  const out = [], nm = (id) => (CAT.byId.get(id)?.name || id);
+  if (a.b !== b.b) out.push(`Body changed from ${nm(a.b)} to ${nm(b.b)}`);
+  if (a.c !== b.c) { const cn = (id) => { const c = CAT.chassis.find((x) => x.id === id); return c ? chassisLabel(c) : 'none'; }; out.push(`Chassis changed from ${cn(a.c)} to ${cn(b.c)}`); }
+  for (const [id, q] of Object.entries(b.l)) { if (!(id in a.l)) out.push(`Added ${nm(id)}${q > 1 ? ` ×${q}` : ''}`); else if (a.l[id] !== q) out.push(`${nm(id)}: quantity ${a.l[id]} to ${q}`); }
+  for (const id of Object.keys(a.l)) if (!(id in b.l)) out.push(`Removed ${nm(id)}`);
+  for (const s of AD.SLOTS) if (a.a && b.a && a.a[s.id] !== b.a[s.id]) out.push(`${s.label}: ${AD.option(s.id, a.a[s.id])?.name || a.a[s.id]} to ${AD.option(s.id, b.a[s.id])?.name || b.a[s.id]}`);
+  const cnt = (arr) => arr.reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {});
+  const pa = cnt(a.p || []), pb = cnt(b.p || []);
+  for (const k of new Set([...Object.keys(pa), ...Object.keys(pb)])) {
+    const d = (pb[k] || 0) - (pa[k] || 0), n = (PIECE[k]?.name || k);
+    if (d > 0) out.push(`Placed ${d > 1 ? `${d} × ` : ''}${n}`); else if (d < 0) out.push(`Took off ${-d > 1 ? `${-d} × ` : ''}${n}`);
+  }
+  if (!a.ap && b.ap) out.push('Approved the quote');
+  if (a.ap && !b.ap) out.push('Took back the approval');
+  return out;
+}
+
+// ---- share a build: everything in the link -----------------------------
+function buildPayload() {
+  return {
+    v: 1, m: state.mode === 'imported' ? 'truck' : state.mode, o: JSON.parse(JSON.stringify(state.order)),
+    ad: { ...state.addons }, pt: { ...state.paint }, pl: JSON.parse(JSON.stringify(state.placed.filter((r) => r.piece !== 'file'))),
+    q: { ...state.quote }, pn: window.__pinsShare ? window.__pinsShare() : undefined
+  };
+}
+const b64u = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = (t) => { const b = t.replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(b + '==='.slice((b.length + 3) % 4)); return Uint8Array.from(bin, (c) => c.charCodeAt(0)); };
+async function packBuild(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
+  if (typeof CompressionStream === 'function') {
+    try { const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64u(new Uint8Array(buf)); } catch { /* fall through */ }
+  }
+  return 'j' + b64u(raw);
+}
+async function unpackBuild(code) {
+  const kind = code[0], bytes = unb64u(code.slice(1));
+  let raw = bytes;
+  if (kind === 'z') { if (typeof DecompressionStream !== 'function') throw new Error('This browser can\'t open compressed build links.'); raw = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+  else if (kind !== 'j') throw new Error('Unknown build link');
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+async function buildLink(extra = {}) {
+  const p = buildPayload(); Object.assign(p.q, extra);
+  const code = await packBuild(p);
+  const u = new URL(location.href); u.hash = `build=${code}`;
+  return hostedOnWeb() ? u.href : `#build=${code}`;
+}
+async function shareWithCustomer() {
+  if (!orderLines()) { toast('Pick a body in Order first.'); return; }
+  quoteNo();
+  if (!stageDone('quoted')) markStage('quoted');
+  state.quote.base = buildSnap(); state.quote.sharedAt = new Date().toISOString(); state.quote.sharedBy = state.quote.sales || '';
+  persist();
+  const url = await buildLink();
+  copyText(url, hostedOnWeb() ? 'Link copied. It opens this whole build, quote included. Send it to your customer.' : 'Build code copied. Add it to the end of the page address to open this build.');
+  qRefresh();
+  return url;
+}
+function mailto(to, subject, body) {
+  const href = `mailto:${encodeURIComponent(to || '').replace(/%40/g, '@')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const a = el('a', { href }); document.body.append(a); try { a.click(); } catch { /* no mail app */ } a.remove();
+  return href;
+}
+async function sendChangesBack() {
+  const q = state.quote, url = await buildLink();
+  const ch = snapDiff(q.base, buildSnap());
+  copyText(url, 'Link with your changes copied.');
+  const body = `Hi${q.sales ? ` ${q.sales.split(' ')[0]}` : ''},\n\n${ch.length ? `Here are my changes to quote ${q.no}:\n${ch.map((c) => `- ${c}`).join('\n')}` : `I looked over quote ${q.no} and have no changes.`}\n\n${url.length < 1500 ? `The build with my changes: ${url}` : 'The link to the build with my changes is copied. I pasted it here:\n'}\n`;
+  mailto(q.salesEmail, `Changes to quote ${q.no}`, body);
+  return { url, ch };
+}
+async function sendToMaker() {
+  const c = quoteCalc(); if (!c) return null;
+  const q = state.quote;
+  if (!stageDone('approved')) { toast('Get the customer\'s approval first, then send it to the manufacturer.'); return null; }
+  if (!stageDone('sent')) markStage('sent');
+  const url = await buildLink();
+  try { downloadBlob(new Blob([buildSheetStandalone()], { type: 'text/html' }), `${sheetSlug()}.html`); } catch { /* the sheet needs the 3D view */ }
+  const ch = c.r.ctx.chassis;
+  const body = [
+    `Build order for quote ${q.no}${q.customer || q.company ? `, ${[q.customer, q.company].filter(Boolean).join(', ')}` : ''}.`, '',
+    `Body: ${c.r.ctx.body.name} (${c.r.ctx.body.id})`, ch ? `Chassis: ${chassisLabel(ch)}` : 'Chassis: to be confirmed', '',
+    ...c.lines.slice(1).map((x) => `${x.l.qty} × ${x.l.p.id}  ${x.l.p.name}${x.l.side ? ` (${x.l.side})` : ''}`), '',
+    `Approved by ${q.approvedBy || 'the customer'} on ${niceDate(q.stages.approved && q.stages.approved.at)}.`,
+    q.notes ? `Notes: ${q.notes}` : '', '',
+    'The build sheet with every part, location and weight is attached.',
+    url.length < 1500 ? `The 3D build: ${url}` : 'A link to the 3D build will follow.',
+    'Please reply with the scheduled build date.'
+  ].filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n');
+  mailto(q.mfrEmail, `Build order ${q.no}: ${c.r.ctx.body.name}`, body);
+  qRefresh(); renderOrderFoot();
+  toast('Build sheet downloaded. Attach it to the email that just opened.');
+  return { url, body };
+}
+async function sendProgress() {
+  const q = state.quote, now = stageNow(), url = await buildLink();
+  copyText(url, 'Link with the progress copied.');
+  const body = `Quote ${q.no}${q.customer ? ` for ${q.customer}` : ''} is now: ${now ? now[1] : 'not started'}${q.readyBy ? `, ready by ${niceDate(q.readyBy)}` : ''}.\n\n${STAGES.filter(([k]) => stageDone(k)).map(([k, t]) => `- ${t}: ${niceDate(q.stages[k].at)}${q.stages[k].note ? ` (${q.stages[k].note})` : ''}`).join('\n')}\n\n${url.length < 1500 ? url : ''}`;
+  mailto(q.salesEmail, `Progress on ${q.no}: ${now ? now[1] : 'not started'}`, body);
+}
+let obBusy = null;
+function openBuildFromHash() { if (!obBusy) obBusy = openBuildFromHash1().finally(() => { obBusy = null; }); return obBusy; }
+async function openBuildFromHash1() {
+  const m = /[#&]build=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m) return false;
+  let o;
+  try { o = await unpackBuild(m[1]); } catch (e) { toast(`This build link couldn't be opened: ${String(e.message || e).slice(0, 80)}`); return false; }
+  if (!o || o.v !== 1 || !o.o) return false;
+  const who = o.q && (o.q.customer || o.q.company), from = o.q && o.q.sharedBy;
+  const body = CAT.byId.get(o.o.body);
+  const ask = $('modal-openbuild');
+  $('ob-text').textContent = `${from ? `${from} shared` : 'This link has'} a build${who ? ` for ${who}` : ''}${body ? `: ${body.name}` : ''}${o.q && o.q.no ? `, quote ${o.q.no}` : ''}. Opening it replaces the build on this device. Yours is kept, and Go back to my build in Order brings it back.`;
+  return await new Promise((res) => {
+    const done = async (yes) => { closeModal('modal-openbuild'); $('ob-open').onclick = $('ob-keep').onclick = null; if (yes) await applyBuild(o); else { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sandboxed */ } } res(yes); };
+    $('ob-open').onclick = () => done(true); $('ob-keep').onclick = () => done(false);
+    openModal('modal-openbuild');
+  });
+}
+async function applyBuild(o, opt = {}) {
+  if (opt.savePrev !== false) { try { localStorage.setItem('sbi:prev-build', JSON.stringify(buildPayload())); } catch { /* storage full or blocked */ } }
+  if ((o.m === 'truck' || o.m === 'body') && o.m !== state.mode) await switchModel(o.m);
+  state.order = Object.assign({}, ORDER_DEF, o.o); if (!state.order.sel || typeof state.order.sel !== 'object') state.order.sel = {};
+  if (o.ad) state.addons = AD.clean(o.ad);
+  if (o.pt) { Object.assign(state.paint, o.pt); updatePaintUniforms(); syncPaintUI(); }
+  state.placed = Array.isArray(o.pl) ? o.pl.filter((r) => r && r.piece && PIECE[r.piece] && r.piece !== 'file' && Array.isArray(r.pos)) : [];
+  state.quote = Object.assign({}, QUOTE_DEF, o.q || {}); for (const k of ['prices', 'stages']) if (!state.quote[k] || typeof state.quote[k] !== 'object') state.quote[k] = {};
+  if (window.__pinsFromShare && o.pn) window.__pinsFromShare(o.pn);
+  normalizeOrder();
+  if (state.mode === 'body' && orderBody()) state.body = orderBody().id;
+  persist(); renderOrder(); syncAddonUI();
+  rebuild({ refit: true });
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sandboxed */ }
+  qRefresh();
+  if (opt.savePrev !== false) toast('Opened the shared build. The quote is under Quote in Order.');
+}
+function restorePrevBuild() {
+  let o = null; try { o = JSON.parse(localStorage.getItem('sbi:prev-build') || 'null'); } catch { o = null; }
+  if (!o) { toast('There is no earlier build saved on this device.'); return; }
+  try { localStorage.removeItem('sbi:prev-build'); } catch { /* blocked */ }
+  return applyBuild(o, { savePrev: false }).then(() => toast('Back to your own build.'));
+}
+window.addEventListener('hashchange', () => { if (/[#&]build=/.test(location.hash)) openBuildFromHash(); });
+
+// ---- quote dialog --------------------------------------------------------
+function qRefresh() { if (!$('modal-quote').hidden) renderQuote(); renderOrderFoot(); }
+function openQuote() {
+  if (!orderLines()) { toast('Pick a body in Order first.'); return; }
+  quoteNo(); persist(); renderQuote(); openModal('modal-quote');
+}
+function renderQuote() {
+  const c = quoteCalc(), q = state.quote, box = $('quote-body');
+  if (!c) { box.replaceChildren(el('p', { class: 'note', text: 'Pick a body in Order first.' })); return; }
+  const fld = (k, label, attrs = {}) => {
+    const i = el('input', { class: 'ctl', id: `q-${k}`, value: q[k] ?? '', 'aria-label': label, ...attrs });
+    i.addEventListener('change', () => quoteSave(k, attrs.type === 'number' ? numIn(i.value) : i.value.trim()));
+    return el('label', { class: 'q-f', for: `q-${k}` }, el('span', { text: label }), i);
+  };
+  const who = el('div', { class: 'q-grid' },
+    fld('customer', 'Customer'), fld('company', 'Company'), fld('email', 'Customer email', { type: 'email' }),
+    fld('sales', 'Salesperson'), fld('salesEmail', 'Salesperson email', { type: 'email' }), fld('no', 'Quote number'),
+    fld('validDays', 'Valid for (days)', { type: 'number', min: 1, step: 1 }), fld('mfrEmail', 'Manufacturer email', { type: 'email' }));
+  const rows = c.lines.map((x) => {
+    const pin = el('input', { class: 'ctl q-price', type: 'number', min: 0, step: '0.01', value: x.own ? q.prices[x.l.p.id] : (x.l.price ?? ''), placeholder: 'Price', 'aria-label': `Unit price, ${x.l.p.name}` });
+    pin.addEventListener('change', () => { const v = pin.value.trim(); if (v === '' || (x.l.price != null && +v === x.l.price)) delete q.prices[x.l.p.id]; else q.prices[x.l.p.id] = +v; persist(); qRefresh(); });
+    return el('tr', { class: x.unit == null ? 'q-miss' : '' },
+      el('td', {}, el('b', { text: x.l.p.name }), el('span', { class: 'mono', text: `${x.l.p.id}${x.l.side ? ` · ${x.l.side}` : ''}${x.l.auto ? ' · added for fit' : ''}` })),
+      el('td', { class: 'num', text: String(x.l.qty) }), el('td', { class: 'num' }, pin), el('td', { class: 'num', text: x.total == null ? 'Needs a price' : fmtMoney(x.total) }));
+  });
+  const table = el('table', { class: 'q-lines' }, el('thead', {}, el('tr', {}, el('th', { text: 'Item' }), el('th', { class: 'num', text: 'Qty' }), el('th', { class: 'num', text: 'Unit price' }), el('th', { class: 'num', text: 'Line' }))), el('tbody', {}, ...rows));
+  const adj = el('div', { class: 'q-grid' },
+    fld('disc', 'Discount (%)', { type: 'number', min: 0, max: 100, step: '0.5' }), fld('freight', 'Freight ($)', { type: 'number', min: 0, step: 1 }),
+    fld('laborHrs', 'Install hours', { type: 'number', min: 0, step: '0.5' }), fld('laborRate', 'Labor rate ($ per hour)', { type: 'number', min: 0, step: 1 }),
+    fld('tax', 'Sales tax (%)', { type: 'number', min: 0, step: '0.01' }));
+  const tot = el('div', { class: 'q-tot' },
+    ...[['Parts at list', c.list], c.disc ? [`Discount ${numIn(q.disc)}%`, -c.disc] : null, c.labor ? ['Install labor', c.labor] : null, c.freight ? ['Freight', c.freight] : null, c.tax ? [`Sales tax ${numIn(q.tax)}%`, c.tax] : null]
+      .filter(Boolean).map(([k, v]) => el('div', {}, el('span', { text: k }), el('b', { text: fmtMoney(v) }))),
+    el('div', { class: 'q-grand' }, el('span', { text: 'Total' }), el('b', { id: 'q-total', text: fmtMoney(c.total) })),
+    c.missing.length ? el('p', { class: 'note warn', style: 'margin:0', text: `${c.missing.length} item${c.missing.length === 1 ? ' needs' : 's need'} a price before this quote is complete.` }) : null);
+  const notes = el('textarea', { class: 'ctl', id: 'q-notes', rows: 2, 'aria-label': 'Notes for the customer', placeholder: 'Notes for the customer, for example lead time or what the price includes' }); notes.value = q.notes || '';
+  notes.addEventListener('change', () => quoteSave('notes', notes.value.trim()));
+  // approval
+  const ap = el('div', { class: 'q-box', id: 'q-approval' }, el('span', { class: 'lbl', text: 'Customer approval' }));
+  if (stageDone('approved')) {
+    ap.append(el('p', { class: 'desc', style: 'margin:0' }, el('b', { text: `Approved by ${q.approvedBy || 'the customer'}` }), ` on ${niceDate(q.stages.approved.at)}.`),
+      el('button', { class: 'btn outline', type: 'button', id: 'q-unapprove', onclick: () => { markStage('approved', false); qRefresh(); toast('Approval taken back.'); } }, 'Take back the approval'));
+  } else {
+    const nm = el('input', { class: 'ctl', id: 'q-approver', placeholder: 'Name of the person approving', value: q.approvedBy || q.customer || '', 'aria-label': 'Name of the person approving' });
+    const btn = el('button', { class: 'btn primary', type: 'button', id: 'q-approve' }, icon('check'), 'Approve this quote');
+    btn.addEventListener('click', () => {
+      if (c.missing.length) { toast('Every item needs a price before the quote can be approved.'); return; }
+      if (!nm.value.trim()) { toast('Type the name of the person approving.'); nm.focus(); return; }
+      q.approvedBy = nm.value.trim(); q.approvedTotal = +c.total.toFixed(2); markStage('approved'); qRefresh(); toast(`Approved for ${fmtMoney(c.total)}.`);
+    });
+    ap.append(el('p', { class: 'note', style: 'margin:0', text: `The customer approves the build and the total of ${fmtMoney(c.total)} here, or on the link you send them.` }), el('div', { class: 'inline-form' }, nm, btn));
+  }
+  if (stageDone('approved') && q.approvedTotal != null && Math.abs(q.approvedTotal - c.total) > 0.005) ap.append(el('p', { class: 'note warn', style: 'margin:0', text: `The total changed since it was approved, from ${fmtMoney(q.approvedTotal)} to ${fmtMoney(c.total)}. Ask the customer to approve it again.` }));
+  // progress
+  const prog = el('ol', { class: 'q-steps', id: 'q-steps' });
+  const nextIdx = STAGES.findIndex(([k]) => !stageDone(k));
+  STAGES.forEach(([k, t], i) => {
+    const d = q.stages[k];
+    const li = el('li', { class: d ? 'done' : i === nextIdx ? 'next' : '' }, el('b', { text: t }), d ? el('span', { text: `${niceDate(d.at)}${d.note ? ` · ${d.note}` : ''}` }) : null);
+    if (i === nextIdx && k !== 'approved' && k !== 'sent') {
+      const b = el('button', { class: 'btn outline sm', type: 'button', 'data-stage': k, onclick: () => { markStage(k); qRefresh(); toast(`Marked ${t.toLowerCase()}.`); } }, 'Mark done');
+      li.append(b);
+    }
+    if (d && i === nextIdx - 1 && k !== 'quoted') li.append(el('button', { class: 'btn sm', type: 'button', 'data-undo': k, onclick: () => { markStage(k, false); qRefresh(); } }, 'Undo'));
+    prog.append(li);
+  });
+  const rb = el('input', { class: 'ctl', type: 'date', id: 'q-readyBy', value: q.readyBy || '', 'aria-label': 'Ready by' });
+  rb.addEventListener('change', () => quoteSave('readyBy', rb.value));
+  const progBox = el('div', { class: 'q-box' }, el('span', { class: 'lbl', text: 'Build progress' }), prog,
+    el('label', { class: 'q-f', for: 'q-readyBy' }, el('span', { text: 'Ready by (from the manufacturer)' }), rb),
+    el('div', { class: 'inline-form' },
+      el('button', { class: 'btn outline', type: 'button', id: 'q-send-maker', disabled: stageDone('approved') ? null : true, onclick: () => sendToMaker() }, icon('upload'), stageDone('sent') ? 'Send to the manufacturer again' : 'Send to the manufacturer'),
+      el('button', { class: 'btn outline', type: 'button', id: 'q-send-progress', disabled: stageDone('sent') ? null : true, onclick: () => sendProgress() }, 'Send a progress update')),
+    el('p', { class: 'note', style: 'margin:0', text: stageDone('approved') ? 'Sending opens an email to the manufacturer with the order and the link to this build, and downloads the build sheet to attach. Whoever has the link marks each step done and sends an update back.' : 'Sending to the manufacturer opens once the customer approves the quote.' }));
+  // changes since shared
+  const ch = snapDiff(q.base, buildSnap());
+  const chBox = q.base ? el('div', { class: 'q-box', id: 'q-changes' }, el('span', { class: 'lbl', text: `Changes since it was shared${q.sharedAt ? ` on ${niceDate(q.sharedAt)}` : ''}` }),
+    ch.length ? el('ul', { class: 'ad-reset-list q-ch' }, ...ch.map((t) => el('li', { class: 'more', text: t }))) : el('p', { class: 'note', style: 'margin:0', text: 'No changes yet.' }),
+    el('button', { class: 'btn outline', type: 'button', id: 'q-send-back', onclick: () => sendChangesBack() }, icon('link'), 'Send changes back')) : null;
+  box.replaceChildren(who, table, adj, tot, el('label', { class: 'q-f', for: 'q-notes' }, el('span', { text: 'Notes' }), notes), ap, progBox, chBox);
+  $('quote-print').innerHTML = quotePrintHtml(c);
+}
+function quotePrintHtml(c) {
+  const q = state.quote, ch = c.r.ctx.chassis;
+  const valid = q.stages.quoted ? new Date(+new Date(q.stages.quoted.at) + numIn(q.validDays, 30) * 864e5).toISOString() : '';
+  const row = (k, v) => `<tr><td>${esc(k)}</td><td class="num">${esc(fmtMoney(v))}</td></tr>`;
+  return `<div class="qp-head"><div><h1>Quote ${esc(q.no)}</h1><p>${esc(niceDate(new Date().toISOString()))}${valid ? ` · valid until ${esc(niceDate(valid))}` : ''}</p></div>
+  <div class="qp-who">${q.customer || q.company ? `<b>${esc([q.customer, q.company].filter(Boolean).join(', '))}</b><br>` : ''}${esc(q.email)}${q.sales ? `<br>Salesperson: ${esc(q.sales)}${q.salesEmail ? `, ${esc(q.salesEmail)}` : ''}` : ''}</div></div>
+  <p><b>${esc(c.r.ctx.body.name)}</b> (${esc(c.r.ctx.body.id)})${ch ? ` on a ${esc(chassisLabel(ch))}` : ''}</p>
+  <table class="qp-lines"><thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Line</th></tr></thead><tbody>
+  ${c.lines.map((x) => `<tr><td>${esc(x.l.p.name)}<br><small>${esc(x.l.p.id)}${x.l.side ? ` · ${esc(x.l.side)}` : ''}</small></td><td class="num">${x.l.qty}</td><td class="num">${x.unit == null ? 'TBD' : esc(fmtMoney(x.unit))}</td><td class="num">${x.total == null ? 'TBD' : esc(fmtMoney(x.total))}</td></tr>`).join('')}
+  </tbody></table>
+  <table class="qp-tot">${row('Parts', c.list)}${c.disc ? row(`Discount ${numIn(q.disc)}%`, -c.disc) : ''}${c.labor ? row('Install labor', c.labor) : ''}${c.freight ? row('Freight', c.freight) : ''}${c.tax ? row(`Sales tax ${numIn(q.tax)}%`, c.tax) : ''}<tr class="qp-grand"><td>Total</td><td class="num">${esc(fmtMoney(c.total))}</td></tr></table>
+  ${c.missing.length ? `<p class="qp-warn">${c.missing.length} item${c.missing.length === 1 ? ' has' : 's have'} no price yet.</p>` : ''}
+  ${q.notes ? `<p>${esc(q.notes)}</p>` : ''}
+  <p class="qp-small">${esc(PRICE_WARN)}</p>
+  ${stageDone('approved') ? `<p><b>Approved by ${esc(q.approvedBy)}</b> on ${esc(niceDate(q.stages.approved.at))}.</p>` : '<p class="qp-sign">Approved by: ______________________________ &nbsp; Date: ____________</p>'}`;
+}
+function printQuote() {
+  if (!stageDone('quoted')) { markStage('quoted'); }
+  renderQuote();
+  document.body.classList.add('printing-quote');
+  const done = () => { document.body.classList.remove('printing-quote'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  const t0 = performance.now();
+  try { window.print(); } catch { /* handled below */ }
+  if (performance.now() - t0 < 200) toast('If no print window opened, use Download to save the quote and print that file.');
+  setTimeout(done, 1500);
+}
+function quoteStandalone() {
+  const c = quoteCalc();
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quote ${esc(state.quote.no)}</title><style>
+body{font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#111;max-width:820px;margin:32px auto;padding:0 20px;background:#fff}
+${QP_CSS}</style></head><body>${quotePrintHtml(c)}</body></html>`;
+}
+const QP_CSS = `.qp-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:12px}
+.qp-head h1{font-size:22px;margin:0}.qp-head p{margin:2px 0 0;color:#555}.qp-who{text-align:right;font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid #ddd;vertical-align:top}
+th{font-size:12px;color:#555;font-weight:600}.num{text-align:right;white-space:nowrap}small{color:#666}
+.qp-tot{width:auto;margin-left:auto;min-width:280px}.qp-grand td{font-weight:700;font-size:16px;border-bottom:2px solid #111}
+.qp-warn{color:#a15c00}.qp-small{font-size:11px;color:#666}.qp-sign{margin-top:28px}`;
+
+// ---- dialogs and the Order footer -----------------------------------------
+$('q-print').addEventListener('click', printQuote);
+$('q-download').addEventListener('click', () => { if (!stageDone('quoted')) markStage('quoted'); downloadBlob(new Blob([quoteStandalone()], { type: 'text/html' }), `${(state.quote.no || 'quote').toLowerCase()}.html`); qRefresh(); });
+$('q-share').addEventListener('click', () => shareWithCustomer());
+const _renderOrderFoot0 = renderOrderFoot;
+renderOrderFoot = function renderOrderFootV11() {
+  _renderOrderFoot0();
+  const f = $('order-foot'); if (!f || f.classList.contains('empty')) return;
+  const bs = $('btn-buildsheet');
+  const qb = el('button', { class: 'btn outline', type: 'button', id: 'btn-quote', onclick: openQuote }, icon('sheet'), 'Quote');
+  if (bs) bs.before(qb); else f.append(qb);
+  const now = stageNow(), tot = f.querySelector('.ord-tot');
+  if (now && tot) tot.append(el('span', { class: 'ord-stage', id: 'ord-stage', text: `${state.quote.no}: ${now[1]}${state.quote.readyBy && !stageDone('ready') ? `, ready by ${niceDate(state.quote.readyBy)}` : ''}` }));
+  if (tot && (() => { try { return !!localStorage.getItem('sbi:prev-build'); } catch { return false; } })())
+    tot.append(el('button', { class: 'btn sm ord-back', type: 'button', id: 'btn-prev-build', onclick: restorePrevBuild }, 'Go back to my build'));
+};
+window.__v11 = { CK, CL, ckRead, ckGeom, ckCapacity, ckOn, clMeasure, quoteCalc, markStage, stageNow, buildSnap, snapDiff, buildPayload, packBuild, unpackBuild, buildLink, shareWithCustomer, sendChangesBack, sendToMaker, sendProgress, openBuildFromHash, applyBuild, restorePrevBuild, openQuote, renderQuote, quoteStandalone, STAGES, get ckViz() { return ckViz; }, get clViz() { return clViz; } };
+
 // ---------------------------------------------------------------------
 // Start up
 // ---------------------------------------------------------------------
@@ -10350,7 +10958,8 @@ async function start() {
   hideLoader();
   window.__sbiReady = true;
   const shared = readSharedView();
-  if (shared) setTimeout(() => applySharedView(shared), 120);
+  if (/[#&]build=/.test(location.hash || '')) setTimeout(() => openBuildFromHash(), 120);
+  else if (shared) setTimeout(() => applySharedView(shared), 120);
   else setTimeout(() => (truckIntro ? setDoors(true) : setExplodeTarget(intro)), reducedMotion() ? 0 : 650);
 }
 start().catch((err) => {
